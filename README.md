@@ -1,6 +1,13 @@
 <h1 align="center"><a href="https://aster-online.github.io/aster-expression/k151-classic.mp4"><img src="docs/k151-hero.gif" width="100%" alt="Aster Expression · Watch the K151 robot wake up and wink in Classic"></a></h1>
 
 <p align="center">
+  <a href="https://github.com/aster-online/aster-expression/actions/workflows/studio.yml"><img src="https://github.com/aster-online/aster-expression/actions/workflows/studio.yml/badge.svg?branch=main" alt="Build, tests and deployment on main"></a>
+  <a href="#license"><img src="https://img.shields.io/badge/code-MIT-21866f" alt="Code license MIT"></a>
+  <a href="docs/integration.md"><img src="https://img.shields.io/badge/engine-C%2B%2B17-21759b" alt="C++17 engine"></a>
+  <a href="https://aster-online.github.io/aster-expression/"><img src="https://img.shields.io/badge/Studio-WASM-6757c9" alt="WebAssembly Studio"></a>
+</p>
+
+<p align="center">
   <strong>Animated eyes for small robots.</strong> Preview them in your browser and run the same C++17 renderer on an RGB565 display.
 </p>
 
@@ -82,6 +89,10 @@ build/native/aster-preview k151 pixel curious 540 build/curious.ppm
 Open `build/curious.ppm` to see Pixel’s curious look at 540 ms.
 
 </details>
+
+## License
+
+The [MIT License](LICENSE) covers the code, expression definitions and runtime assets. All rights are reserved for the brand marks and promotional media, including demo images, videos and music.
 
 ## Acknowledgments
 

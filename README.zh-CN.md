@@ -1,6 +1,13 @@
 <h1 align="center"><a href="https://aster-online.github.io/aster-expression/k151-classic.mp4"><img src="docs/k151-hero.gif" width="100%" alt="Aster Expression · 点击观看 K151 用 Classic 皮肤醒来、眨眼"></a></h1>
 
 <p align="center">
+  <a href="https://github.com/aster-online/aster-expression/actions/workflows/studio.yml"><img src="https://github.com/aster-online/aster-expression/actions/workflows/studio.yml/badge.svg?branch=main" alt="主分支构建、测试与发布状态"></a>
+  <a href="#许可"><img src="https://img.shields.io/badge/code-MIT-21866f" alt="代码采用 MIT 许可"></a>
+  <a href="docs/integration.zh-CN.md"><img src="https://img.shields.io/badge/engine-C%2B%2B17-21759b" alt="C++17 引擎"></a>
+  <a href="https://aster-online.github.io/aster-expression/"><img src="https://img.shields.io/badge/Studio-WASM-6757c9" alt="WebAssembly 在线体验"></a>
+</p>
+
+<p align="center">
   <strong>给小机器人一双会动的眼睛。</strong> 在浏览器里预览表情，再用同一套 C++17 引擎在 RGB565 屏幕上播放。
 </p>
 
@@ -82,6 +89,10 @@ build/native/aster-preview k151 pixel curious 540 build/curious.ppm
 `build/curious.ppm` 是 Pixel 好奇动画第 540 毫秒的画面。
 
 </details>
+
+## 许可
+
+项目代码、表情定义和运行时资源采用 [MIT 许可证](LICENSE)。品牌标志和宣传素材（包括演示图片、视频及配乐）保留所有权利。
 
 ## 鸣谢
 
