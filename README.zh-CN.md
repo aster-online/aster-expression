@@ -81,6 +81,10 @@ build/native/aster-preview k151 pixel curious 540 build/curious.ppm
 
 </details>
 
+## 鸣谢
+
+感谢 Dennis Hoelscher 的 [FluxGarage RoboEyes](https://github.com/FluxGarage/RoboEyes) 项目。Aster 在参数化眼型、眨眼和视线移动上参考了其中的部分设计思路，布局与渲染代码由 Aster 独立实现。
+
 ---
 
 [离线版 Studio](studio/README.md#build-studio-offline) · [制作表情](studio/README.md#make-an-expression) · [屏幕适配](docs/display-adaptation.md) · [渲染对比](studio/README.md#compare-eye-renderers) · [架构](docs/architecture.md)

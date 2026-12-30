@@ -81,6 +81,10 @@ Open `build/curious.ppm` to see Pixel’s curious look at 540 ms.
 
 </details>
 
+## Acknowledgments
+
+Thanks to Dennis Hoelscher for [FluxGarage RoboEyes](https://github.com/FluxGarage/RoboEyes). Its approach to eye shapes, blinking and gaze inspired parts of Aster’s design. Aster uses its own layout and rendering code.
+
 ---
 
 [Build Studio offline](studio/README.md#build-studio-offline) · [Create an expression](studio/README.md#make-an-expression) · [Display layouts](docs/display-adaptation.md) · [Vector vs. SDF](studio/README.md#compare-eye-renderers) · [Architecture](docs/architecture.md)
