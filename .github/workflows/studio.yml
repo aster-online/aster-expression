@@ -41,6 +41,7 @@ jobs:
           node tests/integration/wasm.cjs
           mkdir -p build/site
           cp build/studio/Aster-Studio.html build/site/index.html
+          cp docs/k151-classic.mp4 build/site/
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: build/site

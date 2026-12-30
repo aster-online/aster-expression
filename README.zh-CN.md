@@ -1,17 +1,19 @@
-<h1 align="center"><img src="docs/aster-expression.svg" width="100%" alt="Aster Expression"></h1>
+<h1 align="center"><a href="https://aster-online.github.io/aster-expression/k151-classic.mp4"><img src="docs/k151-hero.gif" width="100%" alt="Aster Expression · 点击观看 K151 用 Classic 皮肤醒来、眨眼"></a></h1>
 
 <p align="center">
-  在浏览器里预览机器人的眼神，用同一套 C++17 引擎把动画画到 RGB565 屏幕上。
+  <strong>给小机器人一双会动的眼睛。</strong> 在浏览器里预览表情，再用同一套 C++17 引擎在 RGB565 屏幕上播放。
 </p>
 
 <p align="center">
   <a href="https://aster-online.github.io/aster-expression/"><strong>在线体验 ↗</strong></a> ·
-  <a href="https://aster-online.github.io/aster-expression/#wall/pixel">表情墙</a> ·
+  <a href="https://aster-online.github.io/aster-expression/k151-classic.mp4">▶ Classic 3D 短片 · 16 秒配乐版</a> ·
   <a href="docs/integration.md">固件接入</a> ·
   <a href="README.md">English</a>
 </p>
 
-[![Pixel、Classic、Amber 同步播放好奇、摸头、闹钟、得意、惊讶和害羞](docs/skins.gif)](https://aster-online.github.io/aster-expression/#curious/pixel)
+## 同一个动作，三种皮肤
+
+[![Pixel、Classic 和 Amber 的好奇表情，点击观看同步动画](docs/skins-poster.png)](docs/skins.gif)
 
 <p align="center">
   <a href="https://aster-online.github.io/aster-expression/#wall/pixel"><strong>Pixel</strong> ↗</a>&emsp;

@@ -1,17 +1,19 @@
-<h1 align="center"><img src="docs/aster-expression.svg" width="100%" alt="Aster Expression"></h1>
+<h1 align="center"><a href="https://aster-online.github.io/aster-expression/k151-classic.mp4"><img src="docs/k151-hero.gif" width="100%" alt="Aster Expression · Watch the K151 robot wake up and wink in Classic"></a></h1>
 
 <p align="center">
-  Animate robot eyes in your browser, then run the same C++17 renderer on an RGB565 display.
+  <strong>Animated eyes for small robots.</strong> Preview them in your browser and run the same C++17 renderer on an RGB565 display.
 </p>
 
 <p align="center">
-  <a href="https://aster-online.github.io/aster-expression/"><strong>Studio ↗</strong></a> ·
-  <a href="https://aster-online.github.io/aster-expression/#wall/pixel">Wall</a> ·
+  <a href="https://aster-online.github.io/aster-expression/"><strong>Open Studio ↗</strong></a> ·
+  <a href="https://aster-online.github.io/aster-expression/k151-classic.mp4">▶ Classic in 3D · 16s with music</a> ·
   <a href="docs/integration.md">Firmware</a> ·
   <a href="README.zh-CN.md">简体中文</a>
 </p>
 
-[![Pixel, Classic and Amber showing curiosity, a head pat, an alarm, pride, surprise and shyness in sync](docs/skins.gif)](https://aster-online.github.io/aster-expression/#curious/pixel)
+## Three skins, one motion
+
+[![Pixel, Classic and Amber looking curious. Play the synchronized animation](docs/skins-poster.png)](docs/skins.gif)
 
 <p align="center">
   <a href="https://aster-online.github.io/aster-expression/#wall/pixel"><strong>Pixel</strong> ↗</a>&emsp;
