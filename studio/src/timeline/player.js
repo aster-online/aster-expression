@@ -19,7 +19,7 @@ let lastTick=0,lastPaint=0,lastStep=null;
 function redraw(){
   const id=state.demo?'dialogue':state.id;
   const t=Math.min(state.ms,duration()-1);
-  render($('screen'),id,t);
+  previewFrame(id,t);
   if(state.demo && lastStep!==stepAt(t)){lastStep=stepAt(t);updateDetails(lastStep)}
   $('seek').max=duration();$('seek').value=Math.round(state.ms);
   progress($('seek'));
@@ -35,11 +35,12 @@ function animate(ts){
       else{state.ms=duration();state.playing=false;updateButtons();redraw()}
     }
   }
-  if(ts-lastPaint>=1000/60-1){
+  const interval=1000/60;
+  if(!lastPaint || ts-lastPaint>=interval-.5){
     if(state.playing) redraw();
     if(hover) render(hover.canvas,hover.id,(ts-hover.start)%Math.max(600,
       catalog.scenes[indices.get(hover.id)].duration_ms||4600),true);
-    lastPaint=ts;
+    lastPaint=!lastPaint || ts-lastPaint>=interval*2 ? ts : lastPaint+interval;
   }
   requestAnimationFrame(animate);
 }
@@ -63,7 +64,7 @@ function setupPlayer(){
     lastStep=null;refreshGallery();updateButtons();redraw();
     if(innerWidth<=760)$('player').scrollIntoView();
   };
-  document.onvisibilitychange=()=>{lastTick=0};
+  document.onvisibilitychange=()=>{lastTick=lastPaint=0};
   document.addEventListener('keydown',e=>{
     if($('options').open || e.metaKey||e.ctrlKey||e.altKey)return;
     if(e.key==='Escape' && document.body.classList.contains('expanded')){$('expand').click();return}

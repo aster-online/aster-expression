@@ -9,6 +9,6 @@
   "source": "Notification",
   "example": "Your focus session is over",
   "trigger": "A focus timer ends.",
-  "visual": "Relaxed eyes smile under a circled check.",
+  "visual": "Relaxed eyes smile as a check appears inside a marker.",
   "limit": "Yield to an incoming call or maintenance screen."
 }

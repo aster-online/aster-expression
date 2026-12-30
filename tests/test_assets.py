@@ -59,6 +59,6 @@ class ResourceTests(unittest.TestCase):
 
     def test_invalid_skin(self):
         s = self.catalog["skins"]["classic"]
-        for name, value in (("width", -1), ("accent", "blue"), ("spacing", 0)):
+        for name, value in (("width", -1), ("accent", "blue"), ("spacing", 0), ("pixel_size", 1), ("pixel_size", 8.5)):
             with self.assertRaises(ValidationError):
                 validator("skin")(s | {name: value})

@@ -30,6 +30,10 @@ struct Contour {
 };
 void eyePath(Contour& path, const Eye& eye, bool left);
 
+// An empty path selects the analytic rounded rectangle distance.
+bool analyticEye(const Eye& eye);
+void paintSdf(const Eye& eye, const Contour& path, Rect tile, uint16_t* pixels);
+
 struct Stroke {
     Point a,b;
     float radius, opacity;

@@ -16,11 +16,13 @@ struct PanelBuffer {
     uint16_t scratch[201]{};
     unsigned largest = 0, writes = 0;
     bool fail = false;
+    unsigned failAt = 0;
     int top = 32, bottom = 198;
     Surface surface() { return {this,write,scratch,200,0}; }
     static bool write(void* ptr,Rect tile,const uint16_t* source) {
         auto& self = *static_cast<PanelBuffer*>(ptr);
-        if (self.fail) return false;
+        if (self.fail || (self.failAt && self.writes==self.failAt)) return false;
+        assert(tile.width>0 && tile.height>0);
         assert(tile.x >= 0 && tile.y >= self.top && tile.x+tile.width <= 320 &&
                tile.y+tile.height <= self.bottom);
         ++self.writes;
@@ -84,24 +86,58 @@ int main() {
     assert(r.draw(f,panel.surface(),123)==Result::Presented);
     assert(panel.pixels==full.pixels);
     uint64_t time = 200;
-    for (auto t : tracks) {
-        if (t->role == Role::Setup) continue;
-        for (auto ms : {0,173,360,611,890}) {
-            auto pose = sample(*t,ms,skin_classic);
-            auto frame = layoutFace(pose,skin_classic,display_k151.face,
-                                    {ms%2 ? -1.f : 1.f,0,0,.4f});
-            frame.icon = t->icon;
-            frame.iconColor = 0xffffaa;
-            frame.phaseMs = ms;
-            assert(r.draw(frame,panel.surface(),time)==Result::Presented);
-            assert(ref.draw(frame,full.surface(),time)==Result::Presented);
-            assert(legacyRenderer.draw(frame,old.surface(),time)==Result::Presented);
-            assert(panel.pixels == full.pixels);
-            assert(std::count_if(panel.pixels.begin(),panel.pixels.end(),
-                                 [](auto px){return px!=0;}) > 100);
-            time+=60;
+    unsigned recoveries=0;
+    for (auto backend : {EyeBackend::Vector,EyeBackend::Sdf}) {
+        r.setBackend(backend);
+        ref.setBackend(backend);
+        legacyRenderer.setBackend(backend);
+        Renderer legacyRef(legacy,caps_compact,backend);
+        PanelBuffer legacyFull{};
+        legacyFull.top=41;
+        legacyFull.bottom=197;
+        for (const auto& skin : {skin_classic,skin_amber,skin_pixel}) for (auto t : tracks) {
+            if (t->role == Role::Setup) continue;
+            for (auto ms : {0,173,360,611,890,3780}) {
+                auto pose = sample(*t,ms,skin);
+                auto frame = layoutFace(pose,skin,display_k151.face,
+                                        {ms%2 ? -1.f : 1.f,0,0,.4f});
+                frame.icon = t->icon;
+                frame.iconColor = 0xffffaa;
+                frame.phaseMs = ms;
+                if(frame.pixelSize)frame.pixelGap=ms<360 ? 0 : 1;
+                assert(r.draw(frame,panel.surface(),time)==Result::Presented);
+                assert(ref.draw(frame,full.surface(),time)==Result::Presented);
+                assert(legacyRenderer.draw(frame,old.surface(),time)==Result::Presented);
+                assert(legacyRef.draw(frame,legacyFull.surface(),time)==Result::Presented);
+                assert(old.pixels==legacyFull.pixels);
+                assert(panel.pixels == full.pixels);
+                assert(std::count_if(panel.pixels.begin(),panel.pixels.end(),
+                                     [](auto px){return px!=0;}) > 100);
+                if(ms==890) {
+                    // Lose the third write, then recover immediately. Poison the
+                    // whole legacy window to catch stale tiles and partial clears.
+                    legacyRenderer.invalidate();
+                    old.failAt=old.writes+2;
+                    assert(legacyRenderer.draw(frame,old.surface(),time+1)==Result::WriteFailed);
+                    assert(old.writes==old.failAt);
+                    old.failAt=0;
+                    std::fill_n(old.pixels.begin()+41*320,320*156,0xabcd);
+                    assert(legacyRenderer.draw(frame,old.surface(),time+2)==Result::Presented);
+                    assert(old.pixels==legacyFull.pixels);
+                    frame.hidden=true;
+                    assert(legacyRenderer.draw(frame,old.surface(),time+3)==Result::Skipped);
+                    frame.hidden=false;
+                    std::fill_n(old.pixels.begin()+41*320,320*156,0xabcd);
+                    assert(legacyRenderer.draw(frame,old.surface(),time+4)==Result::Presented);
+                    assert(old.pixels==legacyFull.pixels);
+                    ++recoveries;
+                }
+                time+=60;
+            }
         }
     }
+    assert(recoveries==43*3*2);
+    assert(old.largest<=153);
     assert(panel.largest<=153 && full.largest<=200);
     assert(panel.scratch[153]==0xabcd);
     std::printf("%u matching RGB565 frames\n",unsigned((time-200)/60));

@@ -22,7 +22,23 @@ const {pathToFileURL} = require('node:url');
         const samples = [180,260,390,620,890,1320,2400,3780].filter(t=>!duration_ms||t<duration_ms);
         if(id==='interrupt') samples.push(40,77,140);
         for (const ms of samples) {
-          draw(canvas,id,ms/1000,false);
+          // The new head-pat cue keeps the reviewed curve and eye pose.
+          // Only the floating heart moves to the upper-right indicator.
+          if(id==='cuddle') {
+            const ctx=canvas.getContext('2d'), translate=ctx.translate;
+            const pulse=Math.sin(ms*.0026);
+            let moved=false;
+            ctx.translate=function(x,y) {
+              if(x===160 && Math.abs(y-(62-5*pulse))<.001) {
+                moved=true;
+                return translate.call(this,288,58-2*pulse);
+              }
+              return translate.call(this,x,y);
+            };
+            try { draw(canvas,id,ms/1000,false); }
+            finally { delete ctx.translate; }
+            if(!moved)throw Error('Missing Canvas heart anchor');
+          } else draw(canvas,id,ms/1000,false);
           const frame = {id,ms,png:canvas.toDataURL().split(',')[1]};
           // Keep the original static reference. Compare the intentional muted
           // blink against Canvas v2 with the normal eyelid motion applied.

@@ -9,6 +9,6 @@
   "source": "Device",
   "example": "A gentle tap on the head",
   "trigger": "A single touch is detected.",
-  "visual": "A pink heart floats above the center of the smiling eyes.",
+  "visual": "A pink heart appears in the upper right as the eyes smile.",
   "limit": "End after the touch timer expires."
 }

@@ -7,4 +7,4 @@ The bundler builds a self-contained wasm32-wasi reactor from the native sources 
 3. Call `compose(panel,flags,width,radius,rgb,signal,battery)` on the same panel. A return value of 1 means success. `coverage()` returns the output alpha pointer.
 4. Copy the result before another render. Buffers are shared within one instance. The binding assumes serialized calls and the bundled catalog.
 
-Flag bits 0, 1 and 2 enable signal, battery and caption. Bit 3 hides expression details.
+Flag bits 0, 1 and 2 enable signal, battery and caption. Bit 3 hides expression details. Bit 4 selects SDF eye rendering in `renderFrame`. Leave it clear for Vector. `compose` ignores the renderer choice. For Pixel skins, bits 8–11 set the design pitch (0 inherits the skin, otherwise 6–12), and bits 12–13 request a black gap of 0–2 panel pixels.

@@ -20,11 +20,11 @@ function rasterLabel(text,w,h) {
 }
 
 const hostLayers=new WeakMap();
-function render(canvas,id,ms,thumb=false){
+function render(canvas,id,ms,thumb=false,backend=state.backend){
   const p=catalog.panels[state.panel],w=p.width,h=p.height,n=w*h;
   const cached=hostLayers.get(canvas);
-  const hostKey=id.startsWith('setup_') ? [id,p.id,previewLanguage(),style.setupFrame,
-    style.border,style.color,style.width,style.radius].join('/') : null;
+  const hostKey=id.startsWith('setup_') ? [id,p.id,state.skin,previewLanguage(),style.setupFrame,
+    style.border,style.color,style.width,style.radius,style.blockSize,style.pixelGap].join('/') : null;
   if(cached){
     if(cached.key===hostKey && canvas.width===w && canvas.height===h){
       cached.draw(ms);
@@ -32,7 +32,8 @@ function render(canvas,id,ms,thumb=false){
     }
     hostLayers.delete(canvas);
   }
-  const flags=(style.signal?1:0)|(style.battery?2:0)|(style.caption?4:0)|(style.decorations?0:8);
+  const flags=(style.signal?1:0)|(style.battery?2:0)|(style.caption?4:0)|(style.decorations?0:8)|(backend==='sdf'?16:0)|
+    (catalog.skins[state.skin].pixel_size ? (style.blockSize<<8)|(style.pixelGap<<12) : 0);
   const scene=id==='dialogue'?catalog.scenes.length:indices.get(id);
   const status=wasm.renderFrame(scene,state.panel,state.skin,Math.floor(ms),flags);
   if(status!==0 && status!==1) throw Error('WASM render failed ('+status+')');
@@ -69,6 +70,7 @@ function render(canvas,id,ms,thumb=false){
     draw(ms);
   }
   if(!thumb){
+    canvas.dataset.backend=host?'host':catalog.skins[state.skin].pixel_size?'pixel':backend==='sdf'?'sdf':'vector';
     canvas.dataset.scene=current;
     canvas.dataset.renderer=host?'host':'wasm';
   }
@@ -89,7 +91,8 @@ function setupScreen(ctx,id,pixels,w,h){
   const font=previewFont();
   const layout=catalog.panels[state.panel].setup?.[id.slice(6)];
   if(setup.width!==w||setup.height!==h){setup.width=w;setup.height=h}
-  const ink='#080b13',cyan='#84faff',white='#f4f5fc';
+  const skin=catalog.skins[state.skin];
+  const ink='#080b13',cyan=skin.pixel_size?skin.primary:'#84faff',white='#f4f5fc';
   mock.fillStyle=ink;mock.fillRect(0,0,w,h);
   function box(x,y,a,b,r,color){
     mock.beginPath();mock.roundRect(x,y,a,b,r);mock.fillStyle=color;mock.fill();
@@ -160,6 +163,9 @@ function setupScreen(ctx,id,pixels,w,h){
 
 // Reuse the static, WASM-masked background. Display profiles guarantee the
 // entire shell is inside the physical panel, away from text and the code.
+function setupCell(width){
+  return Math.max(2,Math.round(width*.234*.8*style.blockSize/48));
+}
 function animateSetup(ctx,layout,qr,result,cyan){
   const [x,y,w,h]=layout.shell;
   const top=Math.ceil(Math.round(h*.115)/2),body=h-top;
@@ -168,6 +174,7 @@ function animateSetup(ctx,layout,qr,result,cyan){
   layer.width=w;layer.height=h;
   const pen=layer.getContext('2d',{willReadFrequently:true});
   const scale=.8,eyeWidth=w*.234*scale;
+  const block=catalog.skins[state.skin].pixel_size ? setupCell(w) : 0;
   // Keep the smile's height and stroke tied to the unchanged shell height.
   const smileUnit=body/3;
   const dx=qr ? layout.code[0]+layout.code[2]/2-(x+w/2) : 0;
@@ -186,6 +193,23 @@ function animateSetup(ctx,layout,qr,result,cyan){
     pen.putImageData(background,0,0);
     for(const side of [-1,1]){
       const cx=w*(.5+side*.192*scale+gazeX);
+      if(block){
+        const columns=Math.max(4,Math.round(eyeWidth/block)),ox=Math.round(cx-columns*block/2);
+        const gap=Math.min(style.pixelGap,block-2);
+        const rows=Math.max(1,Math.round(body*(side<0 ? .34 : .43)*(1-blink)/block));
+        const row=Math.round(cy-(result?1.5:rows/2)*block);
+        for(let i=0;i<columns;i++){
+          const edge=Math.min(i,columns-1-i);
+          const skip=edge===0 && rows>2 ? 1 : 0;
+          const start=result?Math.max(0,2-edge):skip;
+          for(let j=start;j<(result?start+2:rows-skip);j++){
+            const x=ox+i*block,y=row+j*block;
+            if(gap){pen.fillStyle='#000';pen.fillRect(x,y,block,block)}
+            pen.fillStyle=cyan;pen.fillRect(x,y,block-gap,block-gap);
+          }
+        }
+        continue;
+      }
       pen.beginPath();
       if(result){
         const half=eyeWidth*.40,base=cy+smileUnit*.14;

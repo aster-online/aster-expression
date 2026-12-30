@@ -12,8 +12,9 @@ inline constexpr DisplayLayout display_round{{22, 63, 196, 114}, {166, 36, 28, 2
 inline constexpr DisplayLayout display_square{{8, 56, 224, 128}, {202, 28, 28, 22}, {12, 6, 216, 18}, {16, 200, 208, 26}};
 inline constexpr DisplayCapabilities caps_compact{false, 20, 1024, 10000};
 inline constexpr DisplayCapabilities caps_k151{true, 60, 6400, 5000};
-inline constexpr Skin skin_amber{78, 86, 1, 124, 0xFFBF66, 0xFF829C, 0xFFDE94, true};
-inline constexpr Skin skin_classic{86, 96, 0.675f, 130, 0x84F7FF, 0x78F5CC, 0x84F7FF, false};
+inline constexpr Skin skin_amber{78, 86, 1, 124, 0xFFBF66, 0xFF829C, 0xFFDE94, true, 0};
+inline constexpr Skin skin_classic{86, 96, 0.675f, 130, 0x84F7FF, 0x78F5CC, 0x84F7FF, false, 0};
+inline constexpr Skin skin_pixel{80, 96, 0.49f, 128, 0x71FFBC, 0x5CE6FF, 0x71FFBC, false, 8};
 using ::aster::Panel;
 inline const Panel* findDisplay(std::string_view id) {
     static constexpr Rect holes_cutout[] = {{124, 0, 72, 36}, {278, 84, 42, 68}};
@@ -32,6 +33,7 @@ inline const Panel* findDisplay(std::string_view id) {
 inline const Skin* findSkin(std::string_view id) {
     if (id == "amber") return &skin_amber;
     if (id == "classic") return &skin_classic;
+    if (id == "pixel") return &skin_pixel;
     return nullptr;
 }
 inline constexpr Keyframe keys_alarm[] = {

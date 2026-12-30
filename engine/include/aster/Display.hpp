@@ -17,6 +17,7 @@ struct DisplayOptions {
     bool decorations = true;
     uint32_t borderColor = 0x83efdb;
     int borderWidth = 0, cornerRadius = 0;
+    uint8_t pixelSize = 0, pixelGap = 0; // Pixel skins only. Zero size inherits the skin.
 };
 
 struct Status {

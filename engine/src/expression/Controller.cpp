@@ -140,6 +140,10 @@ FaceFrame ExpressionEngine::frame(uint64_t now, Controls inputs, DisplayOptions 
     if (role != Role::Speaking) inputs.voice = 0;
     if (protectedState(role)) inputs = {};
     FaceFrame result = layoutFace(mixed(clock_), skin_, layout_.face, inputs);
+    if (result.pixelSize) {
+        if (style.pixelSize) result.pixelSize = std::clamp<int>(style.pixelSize,6,12);
+        result.pixelGap = std::min<int>(style.pixelGap,2);
+    }
     const auto& active = overlay_.track ? overlay_ : base_;
     result.revision = revision_;
     result.icon = style.decorations ? active.track->icon : Icon::None;

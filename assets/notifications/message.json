@@ -9,6 +9,6 @@
   "source": "Notification",
   "example": "A new message arrived",
   "trigger": "A message is ready to read.",
-  "visual": "One eye rises as an envelope bounces.",
+  "visual": "One eye rises as an envelope opens and closes.",
   "limit": "Yield to an incoming call or maintenance screen."
 }

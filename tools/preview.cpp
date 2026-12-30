@@ -9,8 +9,8 @@ using namespace aster;
 using namespace aster::assets;
 
 int main(int argc, char** argv) {
-    if (argc != 6) {
-        std::fprintf(stderr,"Usage: aster-preview DISPLAY SKIN TRACK MS OUTPUT.ppm\n");
+    if (argc != 6 && !(argc == 7 && std::strcmp(argv[6],"--sdf")==0)) {
+        std::fprintf(stderr,"Usage: aster-preview DISPLAY SKIN TRACK MS OUTPUT.ppm [--sdf]\n");
         return 1;
     }
     const auto* panel = findDisplay(argv[1]);
@@ -21,7 +21,8 @@ int main(int argc, char** argv) {
     if (!panel || !skin || (!demo && !track)) return 2;
     const uint64_t now = std::strtoull(argv[4],nullptr,10);
     std::vector<uint16_t> pixels(panel->width*panel->height);
-    if (preview::render(panel,skin,track,now,pixels.data()) > 1) return 4;
+    const auto backend = argc == 7 ? EyeBackend::Sdf : EyeBackend::Vector;
+    if (preview::render(panel,skin,track,now,pixels.data(),{},backend) > 1) return 4;
     auto* out = std::fopen(argv[5],"wb");
     if (!out) return 5;
     std::fprintf(out,"P6\n%d %d\n255\n",panel->width,panel->height);

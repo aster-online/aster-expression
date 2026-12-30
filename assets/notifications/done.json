@@ -9,6 +9,6 @@
   "source": "Notification",
   "example": "Your task is complete",
   "trigger": "A task reports success.",
-  "visual": "Smiling eyes lift under a green check mark.",
+  "visual": "Smiling eyes lift as a green check draws itself.",
   "limit": "Yield to an incoming call or maintenance screen."
 }

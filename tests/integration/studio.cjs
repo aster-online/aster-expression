@@ -12,6 +12,64 @@ const assert = require('node:assert/strict');
     page.on('pageerror', error=>errors.push(error.message));
     await page.goto(pathToFileURL(path.resolve('build/studio/Aster-Studio.html')).href);
     await page.waitForFunction(()=>document.querySelector('#ready').textContent.includes('ready'));
+    // Reduced motion keeps the pose frozen while we change renderers.
+    assert.equal(await page.getAttribute('#screen','data-backend'),'pixel');
+    assert.equal(await page.textContent('#pixelSize'),'8 × 8 px');
+    assert.equal(await page.inputValue('#pixelGap'),'0');
+    await page.selectOption('#skin',{label:'Classic'});
+    const vector=await page.evaluate(()=>$('screen').toDataURL());
+    const initialTime=await page.inputValue('#seek');
+    await page.click('[data-backend="compare"]');
+    const measured=()=>page.waitForFunction(()=>!$('measure').disabled &&
+      ['vectorTime','sdfTime'].every(id=>parseFloat($(id).value)>0));
+    await measured();
+    const sdf=await page.evaluate(()=>$('sdfCanvas').toDataURL());
+    assert.notEqual(vector,sdf);
+    assert.equal(await page.evaluate(()=>$('screen').toDataURL()),vector);
+    assert.equal(await page.getAttribute('#sdfCanvas','data-scene'),await page.getAttribute('#screen','data-scene'));
+    await page.selectOption('#skin',{label:'Pixel'});
+    assert.equal(await page.getAttribute('#screen','data-backend'),'pixel');
+    assert.equal(await page.textContent('#pixelSize'),'8 × 8 px');
+    const solid=await page.evaluate(()=>$('screen').toDataURL());
+    await page.locator('#pixelGap').press('ArrowRight');
+    assert.equal(await page.textContent('#gapValue'),'1 px');
+    assert.notEqual(await page.evaluate(()=>$('screen').toDataURL()),solid);
+    await page.locator('#blockSize').press('End');
+    assert.equal(await page.textContent('#pixelSize'),'12 × 12 px');
+    await page.click('#settings');
+    await page.click('#reset');
+    await page.click('#done');
+    assert.equal(await page.evaluate(()=>$('screen').toDataURL()),solid);
+    assert.ok(await page.isHidden('#backendBar') && await page.isHidden('#timings'));
+    assert.ok(await page.isHidden('#comparison'));
+    assert.equal(await page.inputValue('#seek'),initialTime);
+    await page.selectOption('#skin',{label:'Classic'});
+    await measured();
+    const box=await page.locator('#split').boundingBox();
+    await page.mouse.move(box.x+box.width/2,box.y+box.height/2);
+    await page.mouse.down();
+    await page.mouse.move(box.x+box.width*.27,box.y+box.height/2,{steps:6});
+    await page.mouse.up();
+    assert.ok(Number(await page.inputValue('#split'))<40);
+    await page.click('#detailZoom');
+    assert.ok(await page.locator('#stage.detail').count());
+    await page.click('[data-backend="sdf"]');
+    assert.equal(await page.evaluate(()=>$('screen').toDataURL()),sdf);
+    assert.equal(await page.inputValue('#seek'),initialTime);
+    await page.click('[data-backend="compare"]');
+    await page.click('#detailZoom');
+    const panel=await page.inputValue('#panel');
+    await page.click('#measure');
+    await page.selectOption('#panel',{index:panel==='0'?1:0});
+    await measured();
+    await page.selectOption('#panel',panel);
+    await page.click('#measure');
+    await page.click('#tabs button:last-child');
+    assert.ok(await page.isHidden('#timings'));
+    assert.ok(await page.isHidden('#backendBar'));
+    await page.click('#tabs button:first-child');
+    await page.click('[data-backend="vector"]');
+    assert.equal(await page.getAttribute('#screen','data-backend'),'vector');
     for (const [lang,name] of Object.entries({
       en:'Look around', zh:'环视', ja:'見回す', ko:'둘러보기', es:'Mirar alrededor'
     })) {
@@ -67,7 +125,7 @@ const assert = require('node:assert/strict');
       }
     });
     assert.deepEqual(errors,[]);
-    console.log('Studio localization and setup animation passed');
+    console.log('Studio rendering, benchmarks, localization and setup animation passed');
   } finally {
     await browser.close();
   }

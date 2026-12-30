@@ -54,6 +54,11 @@
       "type": "string",
       "pattern": "^#[a-fA-F0-9]{6}$"
     },
+    "pixel_size": {
+      "type": "integer",
+      "minimum": 6,
+      "maximum": 12
+    },
     "use_accent": {
       "type": "boolean"
     }

@@ -23,11 +23,11 @@ struct Sink {
     }
 };
 
-int run(bool partial) {
+int run(bool partial, EyeBackend backend) {
     using Clock = std::chrono::steady_clock;
     auto caps = caps_k151;
     caps.partialRefresh = partial;
-    Renderer renderer(display_k151,caps);
+    Renderer renderer(display_k151,caps,backend);
     std::array<uint16_t,3200> scratch{};
     Sink sink;
     const Surface output{&sink,Sink::copy,scratch.data(),scratch.size()};
@@ -52,12 +52,16 @@ int run(bool partial) {
     }
     std::sort(samples.begin(),samples.end());
     const auto count = samples.size();
-    std::printf("%s frames=%zu p50_us=%.1f p95_us=%.1f p99_us=%.1f "
-                "avg_bytes=%.0f checksum=%u\n",partial ? "partial" : "full",
+    std::printf("%s %s frames=%zu p50_us=%.1f p95_us=%.1f p99_us=%.1f "
+                "avg_bytes=%.0f checksum=%u\n",backend==EyeBackend::Sdf ? "SDF" : "Vector",partial ? "partial" : "full",
                 count,samples[count/2],samples[count*95/100],samples[count*99/100],
                 double(2*sink.pixels)/count,sink.hash);
     return 0;
 }
 } // namespace
 
-int main() { return run(false) || run(true); }
+int main() {
+    for (auto backend : {EyeBackend::Vector,EyeBackend::Sdf})
+        if (run(false,backend) || run(true,backend)) return 1;
+    return 0;
+}

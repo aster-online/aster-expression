@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "pixel",
+  "width": 80,
+  "height": 96,
+  "radius": 0.49,
+  "spacing": 128,
+  "primary": "#71FFBC",
+  "accent": "#5CE6FF",
+  "indicator": "#71FFBC",
+  "pixel_size": 8
+}

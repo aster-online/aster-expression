@@ -21,6 +21,7 @@ struct FaceFrame {
     uint32_t phaseMs = 0;
     uint32_t revision = 0; // urgent state changes bypass frame pacing
     bool hidden = false;
+    uint8_t pixelSize = 0, pixelGap = 0;
 };
 
 struct Controls {

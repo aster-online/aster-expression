@@ -9,6 +9,6 @@
   "source": "Notification",
   "example": "Your briefing is ready",
   "trigger": "A new digest becomes available.",
-  "visual": "The eyes scan two lines beside a page icon.",
+  "visual": "Lines appear on the page as the eyes scan across.",
   "limit": "Yield to an incoming call or maintenance screen."
 }

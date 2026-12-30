@@ -9,6 +9,6 @@
   "source": "Notification",
   "example": "Meeting in five minutes",
   "trigger": "A scheduled meeting approaches.",
-  "visual": "The eyes glance toward a small clock.",
+  "visual": "The eyes glance toward a clock with moving hands.",
   "limit": "Yield to an incoming call or maintenance screen."
 }

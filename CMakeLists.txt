@@ -1,18 +1,12 @@
 cmake_minimum_required(VERSION 3.18)
 project(aster_expression VERSION 0.2.0 LANGUAGES CXX)
 
-add_library(aster-expression-engine STATIC
-    engine/src/animation/Timeline.cpp
-    engine/src/expression/Controller.cpp
-    engine/src/layout/Layout.cpp
-    engine/src/renderer/Display.cpp
-    engine/src/renderer/Contour.cpp
-    engine/src/renderer/Effects.cpp
-    engine/src/renderer/Renderer.cpp)
+include(engine/sources.cmake)
+add_library(aster-expression-engine STATIC ${ASTER_EXPRESSION_SOURCES})
 add_library(aster::expression ALIAS aster-expression-engine)
 target_compile_features(aster-expression-engine PUBLIC cxx_std_17)
 target_include_directories(aster-expression-engine PUBLIC
-    "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/engine/include>")
+    "$<BUILD_INTERFACE:${ASTER_EXPRESSION_INCLUDE_DIR}>")
 
 if(CMAKE_SOURCE_DIR STREQUAL PROJECT_SOURCE_DIR)
     add_executable(aster-preview tools/preview.cpp)
@@ -21,7 +15,9 @@ if(CMAKE_SOURCE_DIR STREQUAL PROJECT_SOURCE_DIR)
     target_link_libraries(render_bench PRIVATE aster::expression)
     include(CTest)
     if(BUILD_TESTING)
-        foreach(name IN ITEMS rendering/layout animation/controller rendering/renderer rendering/display)
+        add_test(NAME standalone_sources COMMAND ${CMAKE_COMMAND}
+            -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/integration/sources.cmake")
+        foreach(name IN ITEMS rendering/layout animation/controller rendering/renderer rendering/display rendering/pacing rendering/sdf rendering/pixel)
             get_filename_component(target "${name}" NAME)
             add_executable(${target}_test tests/${name}.cpp)
             target_link_libraries(${target}_test PRIVATE aster::expression)

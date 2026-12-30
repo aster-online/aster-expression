@@ -33,7 +33,10 @@ def compile_engine(data):
         "constexpr const char* panels[] = {" + ",".join(map(packed, panels)) + "};\n"
         "constexpr const char* skins[] = {" + ",".join(map(packed, skins)) + "};\n"
         "}\n", encoding="utf-8")
-    sources = re.findall(r"engine/src/[\w/]+\.cpp", (ROOT / "CMakeLists.txt").read_text())
+    manifest = (ROOT / "engine/sources.cmake").read_text(encoding="utf-8")
+    sources = ["engine/" + name for name in re.findall(r'\$\{CMAKE_CURRENT_LIST_DIR\}/(src/[\w/]+\.cpp)"', manifest)]
+    if not sources or len(sources) != manifest.count(".cpp"):
+        raise SystemExit("Unrecognized source entry in engine/sources.cmake")
     env = dict(os.environ, ZIG_GLOBAL_CACHE_DIR=str(DEST / "zig-global"),
                ZIG_LOCAL_CACHE_DIR=str(DEST / "zig-local"))
     subprocess.run([sys.executable, "-m", "ziglang", "c++", "-target", "wasm32-wasi",
@@ -64,7 +67,7 @@ def package(data):
                    skins=[data["skins"][key] for key in sorted(data["skins"])],
                    labels=data["labels"])
     html = (SRC / "index.html").read_text()
-    files = ["simulator/wasm.js", "gallery/gallery.js", "timeline/player.js", "studio.js"]
+    files = ["simulator/wasm.js", "gallery/gallery.js", "timeline/player.js", "simulator/comparison.js", "studio.js"]
     script = "\n".join((SRC / name).read_text() for name in files)
     html = html.replace("/*STYLE*/", (SRC / "studio.css").read_text())
     html = html.replace("/*SCRIPT*/", script).replace("/*CATALOG*/", packed(catalog))

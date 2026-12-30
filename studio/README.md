@@ -12,6 +12,20 @@ Studio provides sample signal and battery values, and rasterizes a title into an
 
 During setup, the browser caches the masked page for each canvas and redraws the eye area at the playback time. Changing the panel, scene, language or frame settings rebuilds the page. The code, buttons and labels stay fixed during eye motion. The setup animation is a browser preview and does not measure firmware performance.
 
+## Pixel skin
+
+Studio opens with **Pixel** and an 8 × 8 grid pitch on K151. Use **Block size** to adjust the pitch from 6 to 12 design units. **Black gap** adds 0, 1 or 2 black pixels within that pitch. The readouts show the effective eye settings on the selected panel. Compact panels and setup avatars may map two slider positions to the same pitch. Small cells cap the gap to preserve at least two lit pixels when possible. Reset in Display settings restores 8 and 0. Positions and sizes change in discrete steps. Blinks retain a solid horizontal line, and the question mark stays fixed. Classic and Amber restore the previous smooth backend and comparison controls.
+
+The setup mock uses block eyes with the same palette. Labels, setup controls, panel masks and display chrome retain their original resolution.
+
+## Compare eye renderers
+
+Choose **Vector** (default), **SDF** or **Compare** in the preview toolbar. Compare draws Vector on the left and SDF on the right at the same timestamp. Drag the divider across an eye or pause and use **3×** to inspect individual pixels. Try a blink, a rounded eye and a curved eyelid. Effects and display layers stay the same. The three host-owned setup pages have no renderer controls.
+
+Compare starts a benchmark for the current scene, panel, skin and expression details. **Benchmark** repeats it in any engine view. Each backend renders 240 timestamps across the entire timeline, in alternating batches of 12 after warm-up. The bars show mean milliseconds per frame. The percentage is time saved relative to the slower backend. Changing any benchmark input invalidates the old result.
+
+Timing includes the WASM call, replay, buffer clear and full RGB565 face drawing. It excludes display composition, browser image conversion, Canvas, pacing and panel transfer. Run several times in a foreground tab when differences are small. Use the [native benchmark](../tests/benchmarks/README.md) for partial redraws and measure actual display throughput on the device.
+
 ## Development
 
 - `python tools/build_studio.py` builds the module and bundles the page.
@@ -19,6 +33,6 @@ During setup, the browser caches the masked page for each canvas and redraws the
 - `python tools/build_studio.py --wasm-only` produces just the binary.
 - `node tests/integration/wasm.cjs` checks the bundled module against a native build.
 
-With playwright-core available, run `CHROME_BIN=/path/to/chrome node tests/integration/studio.cjs` from the repository root to check gallery localization, continuous eye motion, cached backgrounds and language changes.
+With playwright-core available, run `CHROME_BIN=/path/to/chrome node tests/integration/studio.cjs` from the repository root to check renderer switching, split view, benchmark changes, gallery localization, continuous eye motion, cached backgrounds and language changes.
 
 See the [WASM interface](../engine/bindings/wasm/README.md) and [display contract](../docs/display-adaptation.md).

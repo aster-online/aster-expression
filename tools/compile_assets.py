@@ -63,7 +63,7 @@ def render(data):
     for name, skin in sorted(data["skins"].items()):
         values = fields(*(skin[k] for k in ("width", "height", "radius", "spacing",
                                              "primary", "accent", "indicator")),
-                        skin.get("use_accent", False))
+                        skin.get("use_accent", False), skin.get("pixel_size", 0))
         lines.append(f"inline constexpr Skin skin_{name}{values};")
     lines.extend(["using ::aster::Panel;",
                   "inline const Panel* findDisplay(std::string_view id) {"])

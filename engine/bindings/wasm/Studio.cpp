@@ -10,6 +10,8 @@ aster::DisplayOptions options(unsigned flags) {
     style.battery = flags & 2;
     style.caption = flags & 4;
     style.decorations = !(flags & 8);
+    style.pixelSize = (flags >> 8) & 15;
+    style.pixelGap = (flags >> 12) & 3;
     return style;
 }
 }
@@ -27,7 +29,8 @@ int renderFrame(unsigned scene, unsigned panel, unsigned skin, unsigned timeMs, 
     if (!profile || !palette || profile->width*profile->height > int(studio::maxPixels)) return -1;
     const auto* track = scene == std::size(aster::assets::tracks)
                        ? nullptr : aster::assets::tracks[scene];
-    return aster::preview::render(profile,palette,track,timeMs,pixels,options(flags));
+    const auto backend = (flags & 16) ? aster::EyeBackend::Sdf : aster::EyeBackend::Vector;
+    return aster::preview::render(profile,palette,track,timeMs,pixels,options(flags),backend);
 }
 
 uint8_t* glyphs() { return text; }

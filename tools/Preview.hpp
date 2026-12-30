@@ -36,7 +36,8 @@ inline void dialogue(ExpressionEngine& engine, uint64_t now) {
 }
 
 inline int render(const Panel* panel, const Skin* skin, const Track* track,
-                  uint64_t now, uint16_t* pixels, DisplayOptions style = {}) {
+                  uint64_t now, uint16_t* pixels, DisplayOptions style = {},
+                  EyeBackend backend = EyeBackend::Vector) {
     const bool demo = !track;
     ExpressionEngine engine(*skin,panel->layout,track_idle,track_listening);
     Controls inputs{};
@@ -56,7 +57,7 @@ inline int render(const Panel* panel, const Skin* skin, const Track* track,
     Image image{panel->width, pixels};
     std::fill_n(pixels,panel->width*panel->height,0);
     uint16_t scratch[3200];
-    Renderer renderer(panel->layout,caps_k151);
+    Renderer renderer(panel->layout,caps_k151,backend);
     auto frame = engine.frame(now,inputs,style);
     if (!frame.hidden &&
         renderer.draw(frame,{&image,Image::write,scratch,3200,0},now)

@@ -35,7 +35,7 @@ int main() {
     }
     unsigned samples = 0;
     for (auto panel : {display_k151,display_round,display_square,display_cutout,display_portrait}) {
-        for (auto skin : {skin_classic,skin_amber}) {
+        for (auto skin : {skin_classic,skin_amber,skin_pixel}) {
             for (auto track : tracks) {
                 auto end = track->keys[track->count-1].atMs;
                 for (uint32_t ms=0; ms<end+16; ms+=16) {

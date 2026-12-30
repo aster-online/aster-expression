@@ -9,6 +9,6 @@
   "source": "Notification",
   "example": "The build failed",
   "trigger": "A build returns an error.",
-  "visual": "The eyes lower under an amber cross.",
+  "visual": "The eyes lower as an amber cross shakes briefly.",
   "limit": "Yield to an incoming call or maintenance screen."
 }

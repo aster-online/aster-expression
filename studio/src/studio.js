@@ -1,11 +1,16 @@
 const $=id=>document.getElementById(id);
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const state={lang:'en',id:'happy',ms:260,playing:!reduced,loop:true,speed:1,demo:false,
-  panel:catalog.panels.findIndex(v=>v.id==='k151'),skin:catalog.skins.findIndex(v=>v.id==='classic')};
-const defaults={battery:false,caption:false,signal:false,decorations:true,setupFrame:true,border:false,
+const state={backend:'vector',lang:'en',id:'happy',ms:260,playing:!reduced,loop:true,speed:1,demo:false,
+  panel:catalog.panels.findIndex(v=>v.id==='k151'),skin:catalog.skins.findIndex(v=>v.id==='pixel')};
+const defaults={blockSize:8,pixelGap:0,battery:false,caption:false,signal:false,decorations:true,setupFrame:true,border:false,
   color:'#83efdb',width:3,radius:18};
 const style={...defaults};
 const messages={
+  blockSize:['Block size','像素块大小'],pixelGap:['Black gap','黑色间隙'],
+  compare:['Compare','对比'],benchmark:['Benchmark','跑分'],cost:['WASM · Mean time per frame','WASM · 平均每帧耗时'],
+  sampling:['Measuring…','测量中…'],timingNote:['240 frames each · Excludes display composition and canvas','各 240 帧 · 不含显示合成和画布绘制'],
+  zoomEye:['Magnify left eye','放大左眼'],splitLabel:['Drag to compare Vector and SDF','拖动对比 Vector 和 SDF'],
+  lower:['less time','耗时更短'],equalTime:['Within 1%','相差不到 1%'],
   title:['Expression Gallery','表情图鉴'],library:['Library','表情库'],shortcuts:['Shortcuts','快捷键'],
   search:['Search expressions','搜索表情'],prev:['Previous','上一个表情'],next:['Next','下一个表情'],
   toggle:['Play / Pause','播放 / 暂停'],demo:['Play dialogue','模拟对话'],stop:['Exit dialogue','退出对话'],
@@ -28,6 +33,7 @@ const msg=id=>messages[id][state.lang==='zh'?1:0];
 const tabs=[['Expressions','Call states','Interactions','Motion','Alerts','Setup'],
             ['对话表情','通话状态','本机互动','动作配合','通知提示','配网']];
 const icons={
+  timer:'<circle cx="12" cy="14" r="8"/><path d="M12 10v4l3-2M9 2h6m-3 0v4m6 2 2-2"/>',
   monitor:'<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4M7 21h10"/>',
   down:'<path d="m5 9 7 7 7-7"/>',expand:'<path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/>',
   collapse:'<path d="M3 8h5V3M21 8h-5V3M8 21v-5H3M16 21v-5h5"/>',
@@ -69,7 +75,7 @@ function localize(){
     {square:'Square',round:'Round',cutout:'Cutout',portrait:'Portrait'};
   $('panel').replaceChildren(...catalog.panels.map((p,i)=>new Option((names[p.id]||'K151')+' · '+p.width+' × '+p.height,i)));
   $('panel').value=state.panel;
-  refreshGallery();updateButtons();redraw();
+  localizeComparison();refreshGallery();updateButtons();redraw();
 }
 function updateStyle(){
   const panel=catalog.panels[state.panel];
@@ -83,11 +89,12 @@ function updateStyle(){
       if(key==='radius' && panel.outline==='circle'){
         el.style.setProperty('--progress','100%');
       }else progress(el);
-      el.nextElementSibling.value=el.value+' px';
+      if(key!=='blockSize' && key!=='pixelGap')el.nextElementSibling.value=el.value+' px';
     }
   }
   $('borderTools').disabled=!style.border;
   $('radius').disabled=catalog.panels[state.panel].outline==='circle';
+  document.body.classList.toggle('pixel',!!catalog.skins[state.skin].pixel_size);
   $('swatch').style.background=catalog.skins[state.skin].primary;
   paintTiles();redraw();
 }
@@ -126,7 +133,7 @@ async function boot(){
   const {instance}=await WebAssembly.instantiate(bytes,{});
   wasm=instance.exports;wasm._initialize();
   document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=svg(el.dataset.icon));
-  setupOptions();setupGallery();setupPlayer();localize();updateStyle();
+  setupOptions();setupGallery();setupPlayer();setupComparison();localize();updateStyle();
   requestAnimationFrame(animate);
 }
 boot().catch(err=>{

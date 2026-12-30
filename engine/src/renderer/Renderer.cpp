@@ -1,4 +1,5 @@
 #include "Vector.hpp"
+#include "Pixel.hpp"
 #include <algorithm>
 #include <cmath>
 
@@ -52,52 +53,89 @@ Result Renderer::draw(const FaceFrame& frame, Surface target, uint64_t now, Mode
     if (!target.scratch || !target.write || !capacity || !rate ||
         !inside(frame.left.bounds,layout_.face) || !inside(frame.right.bounds,layout_.face))
         return Result::Invalid;
+    // Accumulate fractional deadlines instead of restarting a rounded-up
+    // interval at each host tick. Present at most one frame after a stall.
+    unsigned phase = 0;
+    if (valid_ && now < last_) return Result::Skipped;
     if (valid_ && previous_.revision == frame.revision && previous_.icon == frame.icon &&
-        (now < last_ || (now-last_) < (1000+rate-1)/rate)) return Result::Skipped;
+        previous_.pixelSize == frame.pixelSize && previous_.pixelGap == frame.pixelGap) {
+        const unsigned elapsed = unsigned(std::min<uint64_t>(now-last_,1000));
+        const unsigned progress = elapsed*rate + (rate == lastRate_ ? phase_ : 0);
+        if (progress < 1000) return Result::Skipped;
+        if (progress < 2000) phase = progress-1000;
+    }
 
-    vector::Contour left,right;
-    vector::eyePath(left,frame.left,true);
-    vector::eyePath(right,frame.right,false);
-    vector::Effects effects;
-    effects.build(frame,layout_,target.background);
-    const auto flush = [&](Rect box) {
-        if (box.width<=0 || box.height<=0) return true;
-        const int width = std::min<size_t>(capacity,box.width);
-        const int height = std::min<size_t>(capacity/width,box.height);
-        for (int y=box.y; y<box.y+box.height; y+=height) {
-            for (int x=box.x; x<box.x+box.width; x+=width) {
-                Rect tile{x,y,std::min(width,box.x+box.width-x),
-                              std::min(height,box.y+box.height-y)};
-                std::fill_n(target.scratch,tile.width*tile.height,target.background);
-                left.paint(tile,target.scratch,frame.left.bounds,
-                           vector::pixel(frame.left.color),frame.left.opacity);
-                right.paint(tile,target.scratch,frame.right.bounds,
-                            vector::pixel(frame.right.color),frame.right.opacity);
-                effects.paint(tile,target.scratch);
-                if (!target.write(target.context,tile,target.scratch)) return false;
+    Rect leftBox=frame.left.bounds,rightBox=frame.right.bounds,effectsBox{};
+    const auto present = [&](auto paint) {
+        const auto flush = [&](Rect box) {
+            if (box.width<=0 || box.height<=0) return true;
+            const int width = std::min<size_t>(capacity,box.width);
+            const int height = std::min<size_t>(capacity/width,box.height);
+            for (int y=box.y; y<box.y+box.height; y+=height) {
+                for (int x=box.x; x<box.x+box.width; x+=width) {
+                    Rect tile{x,y,std::min(width,box.x+box.width-x),
+                                  std::min(height,box.y+box.height-y)};
+                    std::fill_n(target.scratch,tile.width*tile.height,target.background);
+                    paint(tile,target.scratch);
+                    if (!target.write(target.context,tile,target.scratch)) return false;
+                }
             }
-        }
-        return true;
+            return true;
+        };
+        const bool full = !valid_ || !caps_.partialRefresh || background_ != target.background ||
+                          previous_.pixelSize != frame.pixelSize || previous_.pixelGap != frame.pixelGap;
+        // Every damaged tile gets both eye paths and current effects. Old
+        // decoration extents may be nowhere near the new indicator position.
+        return full ?
+            (layout_.artwork.width ? flush(layout_.artwork) :
+                                    flush(layout_.face) && flush(layout_.indicator)) :
+            ((unchanged(previous_.left,frame.left) ||
+              flush(united(previous_.left.bounds,leftBox))) &&
+             (unchanged(previous_.right,frame.right) ||
+              flush(united(previous_.right.bounds,rightBox))) &&
+             flush(oldEffects_) && flush(effectsBox));
     };
-    const bool full = !valid_ || !caps_.partialRefresh || background_ != target.background;
-    // Every damaged tile gets both eye paths and current effects. Old
-    // decoration extents may be nowhere near the new indicator position.
-    const bool ok = full ?
-        (layout_.artwork.width ? flush(layout_.artwork) :
-                                flush(layout_.face) && flush(layout_.indicator)) :
-        ((unchanged(previous_.left,frame.left) ||
-          flush(united(previous_.left.bounds,frame.left.bounds))) &&
-         (unchanged(previous_.right,frame.right) ||
-          flush(united(previous_.right.bounds,frame.right.bounds))) &&
-         flush(oldEffects_) && flush(effects.bounds));
+    bool ok;
+    if (frame.pixelSize) {
+        pixel::Scene scene;
+        scene.build(frame,layout_);
+        leftBox=scene.left.bounds;
+        rightBox=scene.right.bounds;
+        effectsBox=scene.bounds;
+        ok=present([&](Rect tile,uint16_t* pixels){scene.paint(tile,pixels);});
+    } else {
+        vector::Contour left,right;
+        const bool sdf = backend_ == EyeBackend::Sdf;
+        if (!sdf || !vector::analyticEye(frame.left)) vector::eyePath(left,frame.left,true);
+        if (!sdf || !vector::analyticEye(frame.right)) vector::eyePath(right,frame.right,false);
+        vector::Effects effects;
+        effects.build(frame,layout_,target.background);
+        effectsBox=effects.bounds;
+        ok=present([&](Rect tile,uint16_t* pixels) {
+            if (sdf) {
+                vector::paintSdf(frame.left,left,tile,pixels);
+                vector::paintSdf(frame.right,right,tile,pixels);
+            } else {
+                left.paint(tile,pixels,frame.left.bounds,
+                           vector::pixel(frame.left.color),frame.left.opacity);
+                right.paint(tile,pixels,frame.right.bounds,
+                            vector::pixel(frame.right.color),frame.right.opacity);
+            }
+            effects.paint(tile,pixels);
+        });
+    }
     if (!ok) {
         invalidate(); // A partial write requires full recovery.
         return Result::WriteFailed;
     }
     background_ = target.background;
-    oldEffects_ = effects.bounds;
+    oldEffects_ = effectsBox;
+    phase_ = phase;
+    lastRate_ = rate;
     last_ = now;
     previous_ = frame;
+    previous_.left.bounds = leftBox;
+    previous_.right.bounds = rightBox;
     valid_ = true;
     return Result::Presented;
 }

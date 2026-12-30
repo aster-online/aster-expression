@@ -72,6 +72,7 @@ FaceFrame layoutFace(const Pose& p, const Skin& skin, Rect slot, Controls c) {
         return fit.center_y + std::clamp(y-fit.center_y+(offset-2*normalized(c.voice,-1))*scale,-room,room);
     };
     FaceFrame result{};
+    result.pixelSize = skin.pixelSize;
     result.left = place(left, x-gap*scale*0.5f, lifted(p.left.rise,left), scale, slot);
     result.right = place(right, x+gap*scale*0.5f, lifted(p.right.rise,right), scale, slot);
     return result;

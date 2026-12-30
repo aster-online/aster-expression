@@ -62,10 +62,12 @@ void Effects::build(const FaceFrame& f, DisplayLayout layout, uint16_t backgroun
         if (joined) fill.line(origin);
     };
     auto tick=[&](float x,float y,float s) {
-        line(x-12*s,y,x-3*s,y+9*s,5*s,lime);
-        line(x-3*s,y+9*s,x+14*s,y-10*s,5*s,lime);
+        const float a=.12f+.88f*ramp(t,0,.14f),b=ramp(t,.14f,.36f);
+        line(x-12*s,y,x+(-12+9*a)*s,y+9*a*s,5*s,lime);
+        if(b>0)line(x-3*s,y+9*s,x+(-3+17*b)*s,y+(9-19*b)*s,5*s,lime);
     };
     const float nx=wide?-3:0,ny=wide?2:0;
+    const float cue=(f.phaseMs%2500)*.001f;
     switch(f.icon) {
     case Icon::Spinner:
         for(int i=0;i<12;++i) {
@@ -117,16 +119,25 @@ void Effects::build(const FaceFrame& f, DisplayLayout layout, uint16_t backgroun
         q.line({-13,-12});
         q.curve({-12,-32},{15,-30},{14,-13},14);
         q.curve({13,-3},{0,-5},{0,6});
-        float a=.22f+.10f*pulse,k=wide?1.f:.61f;
+        // Reserve the swept bounds once. Fitting each rotated pose to an
+        // integer clip would shift the entire mark by a pixel at the edge.
+        const float k=std::min({scale,(area.height-3)/56.f,(area.width-3)/40.f});
+        if (k<=0) break;
+        const float pivotX=std::clamp(ax-(wide?10:5.5f)*k,area.x+1+13*k,area.x+area.width-1-24*k);
+        const float pivotY=std::clamp(ay+(wide?33:22.5f)*k,area.y+1+51*k,area.y+area.height-1-5*k);
+        // Keep the dot still. Tilt with the glance, then settle before replay.
+        const float tilt=ramp(t,0,.60f)*(1-ramp(t,.60f,1.46f));
+        const float a=.23f+.08f*tilt,c=std::cos(a)*k,s=std::sin(a)*k;
         auto rot=[&](Point p) {
-            return Point{(wide?-4.f:0.f)+k*(p.x*std::cos(a)-p.y*std::sin(a)),
-                         (wide?11.f:2.f)+k*(3*pulse+p.x*std::sin(a)+p.y*std::cos(a))};
+            return Point{pivotX+p.x*c-(p.y-20)*s, pivotY+p.x*s+(p.y-20)*c};
         };
+        auto p=rot(q.points[0]);
         for(int i=1;i<q.count;++i) {
-            auto p=rot(q.points[i-1]),b=rot(q.points[i]);
-            line(p.x,p.y,b.x,b.y,8*k,gold);
+            const auto b=rot(q.points[i]);
+            add(p.x,p.y,b.x,b.y,8*k,gold);
+            p=b;
         }
-        auto p=rot({0,20});dot(p.x,p.y,4.7f*k,gold);
+        add(pivotX,pivotY,pivotX,pivotY,9.4f*k,gold);
         break;
     }
     case Icon::Star: star(-4,wide?9:2,10+5*bounce);star(wide?-22:-13,-7,4+2*pulse);break;
@@ -134,12 +145,12 @@ void Effects::build(const FaceFrame& f, DisplayLayout layout, uint16_t backgroun
         star(wide?-249+4*pulse:-9,2+5*std::sin(6*t),10);
         star(wide?-7-4*pulse:9,2-5*std::sin(6*t),9);break;
     case Icon::Heart: {
-        // Center on the eye pair, including on panels with an off-center face slot.
-        const float heartScale=fit.scale*(wide?1.f:.84f);
-        const float y=fit.y((wide?-57.f:-51.f)-5*pulse);
+        // Leave room for the whole float cycle inside the upper-right slot.
+        const float heartScale=std::min({scale,(area.width-3)/36.f,(area.height-3)/35.f});
+        const float y=ay+((wide?7.f:2.f)-2*pulse)*heartScale;
         fillColor=pink;
         auto pt=[&](float dx,float dy) {
-            return Point{fit.center_x+dx*heartScale,y+dy*heartScale};
+            return Point{ax+dx*heartScale,y+dy*heartScale};
         };
         fill.line(pt(0,12));fill.curve(pt(-37,-12),pt(-7,-23),pt(0,-10),16);
         fill.curve(pt(7,-23),pt(37,-12),pt(0,12),16);
@@ -176,6 +187,7 @@ void Effects::build(const FaceFrame& f, DisplayLayout layout, uint16_t backgroun
     case Icon::Alert:
     case Icon::Server: {
         float s=f.icon==Icon::Server?.78f:1.f,x=s<1?nx:0,y=s<1?ny:0;
+        if(f.icon==Icon::Server) y-=3*std::pow(std::sin(cue*10),2.f)*(1-ramp(cue,.50f,.63f));
         line(x,y-13*s,x,y+2*s,6*s,gold);dot(x,y+11*s,3*s,gold);break;
     }
     case Icon::Broken:
@@ -188,8 +200,10 @@ void Effects::build(const FaceFrame& f, DisplayLayout layout, uint16_t backgroun
         line(wide?-8:3,-8,wide?8:16,8,4,gold);
         line(wide?-8:3,8,wide?8:16,-8,4,gold);break;
     }
-    case Icon::Cross:
-        line(nx-6,ny-6,nx+6,ny+6,3.2f,gold);line(nx-6,ny+6,nx+6,ny-6,3.2f,gold);break;
+    case Icon::Cross: {
+        const float x=nx+3*std::sin(cue*24)*(1-ramp(cue,.14f,.50f));
+        line(x-6,ny-6,x+6,ny+6,3.2f,gold);line(x-6,ny+6,x+6,ny-6,3.2f,gold);break;
+    }
     case Icon::Battery:
         box(-16,-8,30,16,4,gold);box(-13,-5,24,10,2,background);
         box(-11,-3,5,6,2,gold);line(15,-2,15,2,3,gold);break;
@@ -228,9 +242,12 @@ void Effects::build(const FaceFrame& f, DisplayLayout layout, uint16_t backgroun
         }
         break;
     }
-    case Icon::Clock:
-        ring(nx,ny,11,2.34f,gold);line(nx,ny-6,nx,ny,2.34f,gold);
+    case Icon::Clock: {
+        const float a=2*pi*cue/2.5f;
+        ring(nx,ny,11,2.34f,gold);
+        line(nx,ny,nx+6*std::sin(a),ny-6*std::cos(a),2.34f,gold);
         line(nx,ny,nx+5.5f,ny+2.34f,2.34f,gold);break;
+    }
     case Icon::Sun:
         dot(nx,ny,5.46f,gold);
         for(int j=0;j<8;++j) {
@@ -240,13 +257,23 @@ void Effects::build(const FaceFrame& f, DisplayLayout layout, uint16_t backgroun
         break;
     case Icon::Page:
         box(nx-10,ny-12.5f,20,26,3,ice);box(nx-8,ny-10,16,21,1.8f,background);
-        for(int j=0;j<3;++j) line(nx-5,ny-5.5f+5.46f*j,nx+(j==2?1:5),ny-5.5f+5.46f*j,1.6f,ice);
+        for(int j=0;j<3;++j) {
+            const float w=ramp(cue,.19f*j,.19f*(j+1));
+            if(w>0)line(nx-5,ny-5.5f+5.46f*j,nx-5+(j==2?6:10)*w,ny-5.5f+5.46f*j,1.6f,ice);
+        }
         break;
     case Icon::Mail: {
         float y=ny-4.68f*bounce;
         box(nx-12.5f,y-7.8f,25,16.4f,3,gold);
-        line(nx-10,y-4.68f,nx,y+1.56f,2.34f,background);
-        line(nx,y+1.56f,nx+10,y-4.68f,2.34f,background);break;
+        const float open=ramp(cue,.5f,.75f)*(1-ramp(cue,1.1f,1.35f));
+        const float flap=y+1.56f-8.5f*open;
+        line(nx-10,y-4.68f,nx,flap,2.34f,background);
+        line(nx,flap,nx+10,y-4.68f,2.34f,background);
+        if(open>0) {
+            line(nx-12,y-6,nx,y-6-8*open,2.5f,gold);
+            line(nx,y-6-8*open,nx+12,y-6,2.5f,gold);
+        }
+        break;
     }
     case Icon::Sleep:
         for(int j=0;j<2;++j) {
@@ -260,8 +287,7 @@ void Effects::build(const FaceFrame& f, DisplayLayout layout, uint16_t backgroun
     }
     // A single clip per effect keeps moving decorations off labels and cutouts.
     Rect clip=area;
-    if(!wide && (f.icon==Icon::Blush || f.icon==Icon::Tickle || f.icon==Icon::Drop ||
-                 f.icon==Icon::Heart))
+    if(!wide && (f.icon==Icon::Blush || f.icon==Icon::Tickle || f.icon==Icon::Drop))
         clip=layout.face;
     int x0=clip.x+clip.width,y0=clip.y+clip.height,x1=clip.x,y1=clip.y;
     for(int i=0;i<count;++i) {

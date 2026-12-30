@@ -43,6 +43,7 @@ struct Skin {
     float width, height, radius, spacing;
     uint32_t primary, accent, indicator; // 0xRRGGBB
     bool useAccent = false;
+    uint8_t pixelSize = 0; // cell size in design units, zero for smooth eyes
 };
 
 // Factors are relative to the chosen skin. Radius is a fraction of half the

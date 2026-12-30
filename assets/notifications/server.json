@@ -9,6 +9,6 @@
   "source": "Notification",
   "example": "A service needs attention",
   "trigger": "A monitored service raises an alert.",
-  "visual": "Uneven eyes look out under a warning mark.",
+  "visual": "An amber warning mark pulses above uneven eyes.",
   "limit": "Yield to an incoming call or maintenance screen."
 }

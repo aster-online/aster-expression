@@ -2,6 +2,19 @@
 
 Include the repository with `add_subdirectory` and link `aster::expression`. Use the generated table from the same revision as the engine. Validate external input before mapping it to a local track. See [event ordering](animation-engine.md).
 
+## Embed just the engine
+
+An existing firmware build can vendor the `engine/` directory alone. The source list is relocatable and can be included before `project()`. It defines no targets and needs no network access. Attach it to your existing C++17 target.
+
+```cmake
+include("${CMAKE_CURRENT_LIST_DIR}/engine/sources.cmake")
+target_sources(robot PRIVATE ${ASTER_EXPRESSION_SOURCES})
+target_include_directories(robot PRIVATE "${ASTER_EXPRESSION_INCLUDE_DIR}")
+target_compile_features(robot PRIVATE cxx_std_17)
+```
+
+For a K151 host that reserves rows 0–40 and 197–239, copy `display_k151` and set `layout.artwork = {0,41,320,156}` before constructing the engine and renderer. Both must receive the same layout. Keep the generated catalog from this revision. The default Studio skin is `skin_pixel`. Existing native callers keep their explicit choice of skin.
+
 ## Face-only output
 
 ```cpp
@@ -11,7 +24,7 @@ Include the repository with `add_subdirectory` and link `aster::expression`. Use
 using namespace aster;
 using namespace aster::assets;
 
-ExpressionEngine face(skin_classic, display_k151, track_idle, track_listening);
+ExpressionEngine face(skin_pixel, display_k151, track_idle, track_listening);
 Renderer renderer(display_k151, caps_k151);
 uint16_t scratch[3200];
 DisplayOptions options;
@@ -29,7 +42,13 @@ Result tick(uint64_t now, void* context,
 
 Copy each tile before the callback returns. Asynchronous DMA needs its own buffer. See [the native preview](../tools/Preview.hpp) for an example of assembling a full scene surface.
 
+Classic and Amber use `EyeBackend::Vector` by default. Pixel always draws its own cell masks. Select `EyeBackend::Sdf` as the third constructor argument or call `renderer.setBackend(EyeBackend::Sdf)` between draws. A change forces the next draw to refresh the full artwork, even at the same timestamp. The native preview accepts a trailing `--sdf`, for example `build/native/aster-preview k151 classic happy 260 happy.ppm --sdf`.
+
+Call `tick` regularly with monotonic milliseconds. At 16 ms per tick, the 30 FPS target normally alternates between two and three ticks per presentation. Pass `Mode::Expressive` to `draw` for the 60 FPS target. Count actual panel completions separately, since unchanged frames can return `Result::Presented` with no pixel writes.
+
 ## Optional display layers
+
+For Pixel skins, set `options.pixelSize` to 6–12 design units or leave it at zero to inherit the skin. Set `options.pixelGap` to 0–2 physical pixels. The gaps occupy the trailing edges inside each cell. Smaller glyphs limit the gap to remain legible. Changing either setting triggers a full artwork refresh, including when the animation clock is paused.
 
 Keep `DisplayOptions` per device. Pass it to `frame` to control expression details and to `Display` for final composition. The host supplies live readings and rasterizes the caption with its own font. The engine places and draws the selected layers.
 
