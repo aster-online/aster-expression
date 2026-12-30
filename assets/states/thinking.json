@@ -2,13 +2,13 @@
   "version": 1,
   "group": "states",
   "id": "thinking",
-  "title": "思考",
+  "title": "Thinking",
   "class_id": null,
   "requires_classifier": false,
   "duration_ms": 0,
-  "source": "会话",
-  "example": "话音结束，回复还在准备",
-  "trigger": "有明确等待回复事件且持续超过 450 毫秒。",
-  "visual": "双眼看向右上方的三个光点，光点依次亮起。",
-  "limit": "首帧、打断、失败即停。没有可靠事件时维持聆听。"
+  "source": "Session",
+  "example": "Waiting for a reply",
+  "trigger": "A confirmed response delay exceeds 450 ms.",
+  "visual": "The eyes look up at three pulsing dots.",
+  "limit": "Clear on first audio, interruption or error."
 }

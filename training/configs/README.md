@@ -1,3 +1,3 @@
-# training/configs
+# Training configuration
 
-预留实验配置，包括语言范围、随机种子、数据版本、训练预算和分类阈值。
+Reserved for reproducible data splits, tokenizer, model and evaluation settings.

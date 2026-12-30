@@ -2,13 +2,13 @@
   "version": 1,
   "group": "notifications",
   "id": "focus",
-  "title": "专注结束",
+  "title": "Focus complete",
   "class_id": null,
   "requires_classifier": false,
   "duration_ms": 5000,
-  "source": "通知",
-  "example": "本轮专注完成",
-  "trigger": "收到 focus。",
-  "visual": "放松笑眼配圆形完成标志。",
-  "limit": "被通话或维护打断时让位。"
+  "source": "Notification",
+  "example": "Your focus session is over",
+  "trigger": "A focus timer ends.",
+  "visual": "Relaxed eyes smile under a circled check.",
+  "limit": "Yield to an incoming call or maintenance screen."
 }

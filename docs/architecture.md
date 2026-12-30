@@ -1,50 +1,35 @@
-# 架构与边界
+# Architecture
 
-目标是让一份表情在设备、浏览器预览中使用相同的时序和几何，让语言模型只承担少量语义判断。设备离线时，唤醒、连接、低电量和配网仍应独立工作。
+Aster shares a catalog and a C++17 engine across native and browser targets. Each robot owns its controller, renderer and style. Immutable tracks and profiles can be shared. The host serializes events, supplies a monotonic clock and handles device I/O.
 
 ```mermaid
 flowchart TB
-    Schema[契约与标签] --> Author[表情资产与屏幕配置]
-    Author --> Pack[离线验证与编译]
-    Pack --> Core[C++ 动画与布局]
-    Core --> Native[固件内的原生库]
-    Core --> Wasm[浏览器 WASM]
-    Wasm --> Studio[Studio 编辑与模拟]
-    Studio -->|导出草稿| Author
-    Schema --> Train[多语言训练与评测]
-    Train --> Model[独立模型包]
-    Model --> SDK[Python 推理 SDK]
-    SDK --> Server[Aster Server]
-    Server -.会话级语义提示.-> Device[ESP32 设备适配层]
-    Device -->|状态、提示、时钟| Native
-    Native -->|局部像素与脏区| Device
-    Device --> LCD[显示驱动]
+    A[Scenes, tracks, skins and panels] --> B[Python validation and code generation]
+    B --> T[Read-only C++ catalog]
+    T --> C[ExpressionEngine]
+    E[Local events and controls] --> C
+    C --> R[Layout and RGB565 renderer]
+    R --> D[Optional Display compositor]
+    H[DisplayOptions and host readings] --> D
+    D --> N[Native surface]
+    D --> W[Studio WASM preview]
 ```
 
-箭头描述目标数据流。构建时从引擎和选中的资产生成固件或 WASM，运行时设备无需 Python、浏览器或模型。三个产物独立发版。
+## Responsibilities
 
-| 产物 | 输入与输出 | 边界 |
-|---|---|---|
-| `aster-expression-engine` | 本机事件、表情提示、单调时间、显示配置 → 眼型、装饰与局部像素 | C++17，核心无 ESP-IDF、LVGL、音频、网络及文件系统依赖 |
-| `aster-expression-studio` | 可编辑资源 → 实时预览、时间轴与评审包 | 浏览器调用同一核心的 WASM 构建。界面负责选择、编辑和回放 |
-| `aster-emotion` | 已完成短句、说话者和有限上下文 → 标签、置信度和有效期 | Python 库由 Server 加载。模型、分词器单独分发，无须单独常驻服务 |
+| Component | Owns |
+|---|---|
+| [Assets](expression-spec.md) | Meaning, timing, shape, palette, display slots and capability limits |
+| [Engine](animation-engine.md) | Arbitration, transitions, bounds, vector drawing and output budgets |
+| [Display](display-adaptation.md) | Visibility, placement, panel masks, status icons, glyph blending and frame geometry |
+| [Studio](../studio/README.md) | Browser controls, locale, timeline, sample data and host page illustrations |
+| Device adapter | Physical readings, text and fonts, display driver, input events, authorized motion and setup |
+| Server adapter | Device identity, conversation and optional short-lived semantic hints |
 
-## 仓库之间如何协作
+The device and server adapters are integration targets. The engine has no dependency on LVGL, ESP-IDF, network access, Python or an inference runtime. The native preview and WASM share [event replay](../tools/Preview.hpp). Each seek reconstructs the scene from its start so jumping backward is deterministic.
 
-- 本仓库维护眼睛的表达、动画、布局、安全区与标签。设计师改动 `assets/` 后跑校验。评审快照保留原样，用作视觉基线。
-- `aster-esp32` 选择屏幕配置，负责电量、网络状态、字幕字体、二维码、旋转、总线及刷新调度。只有设备能决定是否进入通话、执行动作或显示系统页面。
-- `aster-server` 管理设备身份与能力、对话和通知，决定是否投递短时提示。它无需知道屏幕形状或像素坐标。
-- 参考 RoboEyes 一类项目的眨眼、视线和参数化眼型思路。当前独立编写布局代码，未引入其源码或依赖。
+Parametric eyes, gaze and blinking draw inspiration from projects such as RoboEyes. The implementation has its own layout, contours and renderer. It has no RoboEyes source dependency.
 
-## 实施顺序
+## Release boundaries
 
-| 阶段 | 交付 | 通过条件 |
-|---|---|---|
-| P0 当前 | 目录、契约、设计稿、五种屏幕、C++ 等比布局与工具 | 标签映射一致，越界、遮挡和冲突能被发现 |
-| P1 | 原生时间轴、事件控制器、绘制器与资源编译 | 先覆盖连接、思考、打断和通知，测试中断、脏区擦除和逐帧越界，再补全 45 项 |
-| P2 | WASM 与 Studio | 同一组输入在浏览器和原生端抽样核对，逐项复审美观、连贯和语义 |
-| P3 | ESP32 适配 | K151 实屏检查帧耗时、峰值内存、音频并发、字幕和回退 |
-| P4 | 多语言训练与 ONNX 模型 | 八类盲评，测量误触发、包体、延迟和 RSS |
-| P5 | Server 可选接入 | 协商能力、隔离会话、丢弃过时结果和验证老固件 |
-
-保留按阶段退出的能力。没有模型也能用设备状态和显式事件驱动整套表情。
+Pin engine and generated assets together for a device build. The portable Studio bundle embeds matching assets. The optional Python emotion package exposes a label contract and has its own release cycle. See [integration](integration.md) and [future work](extensions.md).

@@ -2,13 +2,13 @@
   "version": 1,
   "group": "reactions",
   "id": "dizzy",
-  "title": "晕眩",
+  "title": "Dizzy",
   "class_id": null,
   "requires_classifier": false,
   "duration_ms": 2000,
-  "source": "惯性",
-  "example": "短时间多次晃动",
-  "trigger": "固件判定 dizzy。",
-  "visual": "视线左右错动，两颗小星错位摇摆。",
-  "limit": "静止后按本机策略回落，不驱动舵机。"
+  "source": "Device",
+  "example": "Several shakes in quick succession",
+  "trigger": "Motion sensors detect repeated jolts.",
+  "visual": "The eyes bob in opposite directions under two stars.",
+  "limit": "Do not trigger motor movements."
 }

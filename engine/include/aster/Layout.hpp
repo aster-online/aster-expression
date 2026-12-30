@@ -9,6 +9,7 @@ struct Rect {
 
 struct DisplayLayout {
     Rect face, indicator, status, caption;
+    Rect artwork{}; // Optional validated overlay area for original-size effects
 };
 
 struct FaceTransform {

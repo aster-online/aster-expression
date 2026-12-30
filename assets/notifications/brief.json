@@ -2,13 +2,13 @@
   "version": 1,
   "group": "notifications",
   "id": "brief",
-  "title": "每日简报",
+  "title": "Daily brief",
   "class_id": null,
   "requires_classifier": false,
   "duration_ms": 5000,
-  "source": "通知",
-  "example": "简报已就绪",
-  "trigger": "收到 brief。",
-  "visual": "视线逐行平移，配纸页图标。",
-  "limit": "被通话或维护打断时让位。"
+  "source": "Notification",
+  "example": "Your briefing is ready",
+  "trigger": "A new digest becomes available.",
+  "visual": "The eyes scan two lines beside a page icon.",
+  "limit": "Yield to an incoming call or maintenance screen."
 }

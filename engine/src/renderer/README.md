@@ -1,3 +1,3 @@
-# engine/src/renderer
+# RGB565 rendering
 
-EyeRenderer 和 DecorationRenderer 负责区域裁剪、RGB565 像素和脏区计算。
+Renderer.cpp handles eye and effect updates, tile budgets, cleanup and frame pacing. Display.cpp composes optional status, text, borders and masks. Copy callback data before asynchronous DMA.

@@ -1,3 +1,3 @@
-# studio/src/inspector
+# Inspector
 
-查看眼型、装饰参数、裁剪告警和实际绘制边界。
+Reserved for shape parameters, clipping warnings and actual draw bounds.

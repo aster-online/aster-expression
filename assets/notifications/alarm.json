@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "group": "notifications",
+  "id": "alarm",
+  "title": "Alarm",
+  "class_id": null,
+  "requires_classifier": false,
+  "duration_ms": 5000,
+  "source": "Notification",
+  "example": "Time to wake up!",
+  "trigger": "A scheduled alarm goes off.",
+  "visual": "The eyes pop open as a twin-bell alarm clock rings in the corner.",
+  "limit": "Visual cue only. The host owns scheduling, audio and dismissal."
+}

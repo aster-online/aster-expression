@@ -2,13 +2,13 @@
   "version": 1,
   "group": "notifications",
   "id": "meeting",
-  "title": "会议提醒",
+  "title": "Meeting",
   "class_id": null,
   "requires_classifier": false,
   "duration_ms": 5000,
-  "source": "通知",
-  "example": "会议即将开始",
-  "trigger": "收到 meeting。",
-  "visual": "双眼侧看小钟。",
-  "limit": "被通话或维护打断时让位。"
+  "source": "Notification",
+  "example": "Meeting in five minutes",
+  "trigger": "A scheduled meeting approaches.",
+  "visual": "The eyes glance toward a small clock.",
+  "limit": "Yield to an incoming call or maintenance screen."
 }

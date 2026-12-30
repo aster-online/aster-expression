@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "k151",
+  "pixel_format": "RGB565",
+  "partial_refresh": true,
+  "max_fps": 60,
+  "max_buffer_bytes": 6400,
+  "frame_budget_us": 5000
+}

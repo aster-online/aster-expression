@@ -2,13 +2,13 @@
   "version": 1,
   "group": "motions",
   "id": "nod",
-  "title": "点头",
+  "title": "Nod",
   "class_id": null,
   "requires_classifier": false,
   "duration_ms": 0,
-  "source": "动作",
-  "example": "点头动作执行中",
-  "trigger": "收到本机 nod 节拍。",
-  "visual": "眼睛向下轻压，再抬回正中。",
-  "limit": "动作结束、取消或保护触发时退出。"
+  "source": "Motion controller",
+  "example": "A nod is in progress",
+  "trigger": "The movement controller confirms a nod.",
+  "visual": "Both eyes compress, dip and return.",
+  "limit": "The preview does not move hardware."
 }

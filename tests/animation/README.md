@@ -1,3 +1,3 @@
-# tests/animation
+# Animation tests
 
-计划验证时间插值、帧率变化、随机种子复现以及打断时从当前姿态过渡。
+Controller tests exercise interruption, ordering, expiration, priority and skipped frames.

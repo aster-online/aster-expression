@@ -1,45 +1,63 @@
 # Aster Expression
 
-Aster 机器人的表情设计、屏幕适配、动画引擎与语义分类共用这一份仓库。表情定义表达什么，屏幕配置决定画在哪里，设备掌握何时显示。
+A C++17 animation engine and an offline gallery for robot eyes. Aster Studio compiles the same renderer to WebAssembly so you can review expressions before integrating a display.
 
-![五种屏幕上的连接中布局](docs/display-profiles.png)
+[Studio](studio/README.md) · [Architecture](docs/architecture.md) · [Integration](docs/integration.md) · [Display profiles](docs/display-adaptation.md) · [Visual review](docs/visual-review.md) · [中文设计记录](README.zh-CN.md)
 
-[整体架构](docs/architecture.md) · [屏幕适配](docs/display-adaptation.md) · [表情规范](docs/expression-spec.md) · [动画引擎](docs/animation-engine.md) · [情绪模型](docs/emotion-model.md) · [接入与版本](docs/integration.md)
+![K151 dialogue replay](docs/dialogue.gif)
 
-## 当前可以使用
+The 7.4-second demo moves from connecting to listening, thinking and speaking, adds surprise and joy, then interrupts and returns to listening. The replay uses synthetic voice energy. The GIF includes host labels.
 
-- 45 个场景的设计稿、8 个固定分类标签、5 个屏幕配置、1 个连接中眼型轨道样例。见 [assets](assets) 和 [schema](schema)。
-- [K151 离线动效图鉴](docs/prototypes/k151/Aster-Faces.html) 可下载后在浏览器打开，包含原版与第二版对比。[逐项审核](docs/prototypes/k151/review.md) 记录了通知留白和表情调整。
-- [C++17 布局头文件](engine/include/aster/Layout.hpp)、Python 标签枚举、资源校验、评审包与静态布局图生成工具。
+## Open Studio
 
-图鉴是已有 Canvas 评审快照。上图是五个配置的静态排版验证。完整 C++ 动画、Studio/WASM、固件接入、模型训练和服务端推理仍在规划中。
-
-## 本地检查
-
-从仓库根目录运行。Python 3.13 开发依赖仅供工具使用，C++ 部分需要 CMake 和 C++17 编译器。
+Build the standalone file once with Python 3.13. The build installs a pinned Zig compiler in your virtual environment.
 
 ```sh
 uv venv --python 3.13
 source .venv/bin/activate
-uv pip install -e '.[dev]' cmake
-python tools/validate_assets.py
-python tools/compile_assets.py
-python tools/generate_preview.py
-python -m unittest discover -s tests
+uv pip install -e '.[dev,studio]' cmake
+python tools/build_studio.py
+```
+
+Open `build/studio/Aster-Studio.html` in a browser. You can move that one file anywhere and run it offline. English is the default. Choose Chinese in the footer.
+
+- Browse 43 animations and three illustrative setup screens. Search names in English, Simplified Chinese, Japanese, Korean or Spanish.
+- Switch between Classic and Amber on five panels. Scrub a single track or play the demo.
+- Open **Display settings** to choose signal, battery, caption, expression details and a custom frame. Studio uses sample readings and the current scene title.
+- Use **Eyes only** to hide all five layers. Reset restores the expression details.
+
+![Five display profiles](docs/display-profiles.png)
+
+## Build the native library
+
+The generated catalog ships with the source. A C++17 compiler and CMake are sufficient for the native build.
+
+```sh
 cmake -S . -B build/native
 cmake --build build/native
 ctest --test-dir build/native --output-on-failure
 ```
 
-评审包输出到 `build/catalog.json`。示意图输出到 `docs/display-profiles.png`，包含五个参考配置。加入新屏幕时先按[适配流程](docs/display-adaptation.md)验证配置，执行 `python tools/generate_preview.py --display round` 时把 round 换成新配置的 id。
+## Change an expression
 
-## 仓库入口
+Edit the [scenes and tracks](docs/expression-spec.md) in `assets/`, update the [Chinese translations](locales/zh-CN/scenes.json) and the Japanese, Korean and Spanish titles under `locales/`. Keep the [gallery order](studio/src/gallery/order.json) in sync. With the development environment active, run the following from the repository root. The last check uses Node.js.
 
-| 目录 | 职责 |
-|---|---|
-| [schema](schema) · [assets](assets) | 跨语言契约、作画意图、时间轨和屏幕配置 |
-| [engine](engine) | 可编入固件和 WASM 的 C++ 核心 |
-| [studio](studio) | 浏览器编辑、预览与批量导出 |
-| [emotion](emotion) · [training](training) | Python 推理接口、独立训练与评测 |
-| [tools](tools) · [tests](tests) | 离线工具、回归和资源预算 |
-| [docs](docs) | 设计决定与原型存档 |
+```sh
+python tools/validate_assets.py
+python tools/compile_assets.py
+python tools/compile_assets.py --check
+python -m unittest discover -s tests
+cmake --build build/native
+ctest --test-dir build/native --output-on-failure
+python tools/compare_reference.py --quick
+python tools/build_studio.py
+node tests/integration/wasm.cjs
+```
+
+For one still, run `python tools/generate_preview.py --display round --skin amber --scene happy --ms 260`. The result goes to `build/round.png`. Running without arguments replaces the documentation stills. Use `--dialogue` to regenerate the GIF.
+
+![Native frames from both skins](docs/native-frames.png)
+
+## Implementation status
+
+The [controller](docs/animation-engine.md), layout, RGB565 renderer, optional display compositor and browser gallery run locally. See the [benchmark](tests/benchmarks/README.md) and [comparison with the original HTML](docs/visual-review.md) for test scope. Firmware integration, asset editing and a trained [emotion classifier](docs/emotion-model.md) remain on the [roadmap](docs/extensions.md).

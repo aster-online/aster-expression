@@ -22,13 +22,52 @@ class CatalogTest(unittest.TestCase):
 
     def test_scenarios(self):
         entries = self.data["expressions"]
-        self.assertEqual(len(entries), 45)
+        self.assertEqual(len(entries), 46)
         self.assertEqual(sum(e["requires_classifier"] for e in entries.values()), 8)
         self.assertIn("connecting", self.data["animations"])
 
     def test_profiles(self):
         self.assertTrue({"k151", "square", "portrait", "round", "cutout"}
                         <= self.data["displays"].keys())
+
+    def test_setup_profiles(self):
+        for panel in self.data["displays"].values():
+            self.assertEqual(set(panel["setup"]), {"wait", "qr", "result"})
+            pages = panel["setup"]
+            self.assertEqual(pages["wait"]["shell"][2:], pages["result"]["shell"][2:])
+            for layout in pages.values():
+                width, height = layout["shell"][2:]
+                self.assertLessEqual(abs(width - height * 110 / 78), 1)
+            qr = pages["qr"]
+            self.assertEqual(qr["code"][2], qr["code"][3])
+            self.assertGreaterEqual(qr["code"][2], 128)
+            self.assertIn("bluetooth", qr)
+            self.assertIn("exit", qr)
+        for page in self.profile("portrait")["setup"].values():
+            for name in ("wifi", "bluetooth", "exit"):
+                if name in page:
+                    self.assertGreaterEqual(page[name][3], 40)
+
+    def test_setup_cutouts_and_curves(self):
+        for profile, item, rect in [
+            ("cutout", "shell", [186, 12, 82, 51]),
+            ("cutout", "bluetooth", [208, 125, 84, 41]),
+            ("round", "shell", [4, 9, 58, 34]),
+        ]:
+            p = self.profile(profile)
+            p["setup"]["qr"][item] = rect
+            with self.assertRaisesRegex(ValueError, "obscured"):
+                check_display(p)
+
+    def test_setup_code(self):
+        p = self.profile("portrait")
+        p["setup"]["qr"]["code"][3] -= 1
+        with self.assertRaisesRegex(ValueError, "square"):
+            check_display(p)
+        p = self.profile("portrait")
+        p["setup"]["qr"]["exit"][1] = 245
+        with self.assertRaisesRegex(ValueError, "overlaps"):
+            check_display(p)
 
     def test_round_corner(self):
         p = self.profile("round")

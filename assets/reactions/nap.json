@@ -2,13 +2,13 @@
   "version": 1,
   "group": "reactions",
   "id": "nap",
-  "title": "睡眠",
+  "title": "Sleepy",
   "class_id": null,
   "requires_classifier": false,
   "duration_ms": 0,
-  "source": "光照",
-  "example": "空闲且持续昏暗",
-  "trigger": "现有暗环境策略判定入睡。",
-  "visual": "两条暗色短眼缓慢呼吸。",
-  "limit": "唤醒、接近、触摸或环境变亮时退出。"
+  "source": "Device",
+  "example": "The room has been dark and quiet",
+  "trigger": "The device is idle in sustained low light.",
+  "visual": "Thin, dim eyelids breathe slowly beside two Zs.",
+  "limit": "Wake on light, proximity, touch or speech."
 }

@@ -1,0 +1,370 @@
+{
+  "caring": {
+    "title": "关心",
+    "example": "这两天我真的好累。",
+    "trigger": "对方受挫、害怕、疲惫，需要被安慰。",
+    "visual": "双眼略微倾斜并靠近，轻缓下沉。",
+    "limit": "对方难过时优先关心，不能让机器人自顾自委屈。",
+    "source": "用户"
+  },
+  "curious": {
+    "title": "好奇",
+    "example": "猜猜我给你带了什么？",
+    "trigger": "邀请猜测、卖关子，或助手有意追问线索。",
+    "visual": "大小眼向一侧探看，问号轻摆。",
+    "limit": "普通问句保留自然。连线等待使用转圈。",
+    "source": "用户"
+  },
+  "happy": {
+    "title": "开心",
+    "example": "我的驾照终于考过了！",
+    "trigger": "用户分享好消息，或助手明确祝贺。",
+    "visual": "笑眼上扬，轻快弹起两次。",
+    "limit": "意外强于喜悦时先判惊讶。坏消息里的“太棒了”不笑。",
+    "source": "用户"
+  },
+  "neutral": {
+    "title": "自然",
+    "example": "明天出门要带伞吗？",
+    "trigger": "客观问答、指令、引用、反话不明或证据不足。",
+    "visual": "保持当前状态，撤下上一种情绪。",
+    "limit": "“播放一首开心的歌”不是分享喜悦。",
+    "source": "用户"
+  },
+  "proud": {
+    "title": "得意",
+    "example": "嘿嘿，这回我可算对了！",
+    "trigger": "助手轻松自夸，或对方认可机器人的具体表现。",
+    "visual": "一眼俏皮眯起，另一眼抬高，星光一闪。",
+    "limit": "工具成功由事件提示。普通的“已完成”不贴得意。",
+    "source": "助手"
+  },
+  "sad": {
+    "title": "委屈",
+    "example": "唉，我又把自己的台词忘了。",
+    "trigger": "机器人用轻松语气自嘲或失落。",
+    "visual": "双眼垂低靠拢，眼角短暂挂一滴泪。",
+    "limit": "用户的痛苦归关心。纠错、严肃道歉及用户批评时保持自然。",
+    "source": "助手"
+  },
+  "shy": {
+    "title": "害羞",
+    "example": "你笑起来真好看。",
+    "trigger": "对机器人直接表达亲近或赞美。",
+    "visual": "视线略避开，收成小笑眼，脸颊浮起粉色短线。",
+    "limit": "夸别人或要求停止称赞时不触发。",
+    "source": "用户"
+  },
+  "surprised": {
+    "title": "惊讶",
+    "example": "我家猫居然自己开门了！",
+    "trigger": "有明确意外、反转或难以置信的事实。",
+    "visual": "双眼快速睁圆，右上三条短线弹出后收回。",
+    "limit": "“惊讶用英语怎么说”只是提问。危险或伤病优先关心。",
+    "source": "用户"
+  },
+  "dance": {
+    "title": "跳舞",
+    "example": "舞蹈动作执行中",
+    "trigger": "收到本机 dance 节拍。",
+    "visual": "笑眼踩拍，交替上抬，音符轻跳。",
+    "limit": "动作结束、取消或保护触发时退出。",
+    "source": "动作"
+  },
+  "nod": {
+    "title": "点头",
+    "example": "点头动作执行中",
+    "trigger": "收到本机 nod 节拍。",
+    "visual": "眼睛向下轻压，再抬回正中。",
+    "limit": "动作结束、取消或保护触发时退出。",
+    "source": "动作"
+  },
+  "shake": {
+    "title": "摇头",
+    "example": "摇头动作执行中",
+    "trigger": "收到本机 shake 节拍。",
+    "visual": "双眼一起左右摆两次。",
+    "limit": "动作结束、取消或保护触发时退出。",
+    "source": "动作"
+  },
+  "survey": {
+    "title": "环视",
+    "example": "环视动作执行中",
+    "trigger": "收到本机 survey 节拍。",
+    "visual": "视线先左后右，停顿后回中。",
+    "limit": "动作结束、取消或保护触发时退出。",
+    "source": "动作"
+  },
+  "brief": {
+    "title": "每日简报",
+    "example": "简报已就绪",
+    "trigger": "收到 brief。",
+    "visual": "视线逐行平移，配纸页图标。",
+    "limit": "被通话或维护打断时让位。",
+    "source": "通知"
+  },
+  "build": {
+    "title": "构建通过",
+    "example": "构建成功",
+    "trigger": "收到 build。",
+    "visual": "眼睛轻抬，尖括号内出现对勾。",
+    "limit": "被通话或维护打断时让位。",
+    "source": "通知"
+  },
+  "done": {
+    "title": "任务完成",
+    "example": "任务完成",
+    "trigger": "收到 done。",
+    "visual": "笑眼配对勾。",
+    "limit": "被通话或维护打断时让位。",
+    "source": "通知"
+  },
+  "fail": {
+    "title": "构建失败",
+    "example": "构建失败",
+    "trigger": "收到 fail。",
+    "visual": "眼睛收低，橙色叉号。",
+    "limit": "被通话或维护打断时让位。",
+    "source": "通知"
+  },
+  "focus": {
+    "title": "专注结束",
+    "example": "本轮专注完成",
+    "trigger": "收到 focus。",
+    "visual": "放松笑眼配圆形完成标志。",
+    "limit": "被通话或维护打断时让位。",
+    "source": "通知"
+  },
+  "alarm": {
+    "title": "闹钟",
+    "example": "该起床啦！",
+    "trigger": "设定的闹钟到点。",
+    "visual": "双眼弹开，角落的双铃闹钟轻轻摇动。",
+    "limit": "仅显示提醒。计时、响铃和关闭由宿主控制。",
+    "source": "通知"
+  },
+  "meeting": {
+    "title": "会议提醒",
+    "example": "会议即将开始",
+    "trigger": "收到 meeting。",
+    "visual": "双眼侧看小钟。",
+    "limit": "被通话或维护打断时让位。",
+    "source": "通知"
+  },
+  "message": {
+    "title": "新消息",
+    "example": "收到消息",
+    "trigger": "收到 message。",
+    "visual": "单眼挑高，信封轻跳。",
+    "limit": "被通话或维护打断时让位。",
+    "source": "通知"
+  },
+  "rest": {
+    "title": "休息提醒",
+    "example": "该活动一下了",
+    "trigger": "收到 break，对应固件 rest。",
+    "visual": "双眼慢慢伸展，配小太阳。",
+    "limit": "被通话或维护打断时让位。",
+    "source": "通知"
+  },
+  "server": {
+    "title": "检查服务",
+    "example": "有服务需要检查",
+    "trigger": "收到 server。",
+    "visual": "大小眼配琥珀色提示，不替换真实联网状态。",
+    "limit": "被通话或维护打断时让位。",
+    "source": "通知"
+  },
+  "charge": {
+    "title": "开始充电",
+    "example": "连接外部电源",
+    "trigger": "开始充电沿。",
+    "visual": "双眼由半睁到明亮，绿色闪电轻跳。",
+    "limit": "提示到时恢复，不循环打扰。",
+    "source": "电源"
+  },
+  "cuddle": {
+    "title": "摸头",
+    "example": "头顶轻触",
+    "trigger": "正常轻触，睡醒轻触可延长到 4 秒。",
+    "visual": "两道弯眼缓缓上抬，粉色爱心在双眼正上方浮动。",
+    "limit": "松手后按本机定时退出。",
+    "source": "触摸"
+  },
+  "dizzy": {
+    "title": "晕眩",
+    "example": "短时间多次晃动",
+    "trigger": "固件判定 dizzy。",
+    "visual": "视线左右错动，两颗小星错位摇摆。",
+    "limit": "静止后按本机策略回落，不驱动舵机。",
+    "source": "惯性"
+  },
+  "hello": {
+    "title": "靠近问候",
+    "example": "检测到有人靠近",
+    "trigger": "空闲并首次越过接近阈值。",
+    "visual": "睁眼后单眼眨一下。",
+    "limit": "离开后再次靠近才重新触发。",
+    "source": "接近"
+  },
+  "lift": {
+    "title": "被抱起",
+    "example": "检测到明显的加速度变化",
+    "trigger": "固件判定 lift。",
+    "visual": "双眼轻轻上浮，出现向上箭头。",
+    "limit": "回稳后退出，连续晃动转为晕眩。",
+    "source": "惯性"
+  },
+  "low": {
+    "title": "低电量",
+    "example": "未充电且电量降至 15% 或以下",
+    "trigger": "首次越过电量阈值。",
+    "visual": "双眼半合，琥珀色电池只剩一格。",
+    "limit": "提示结束后保留电量读数，遵守现有防抖。",
+    "source": "电源"
+  },
+  "nap": {
+    "title": "睡眠",
+    "example": "空闲且持续昏暗",
+    "trigger": "现有暗环境策略判定入睡。",
+    "visual": "两条暗色短眼缓慢呼吸。",
+    "limit": "唤醒、接近、触摸或环境变亮时退出。",
+    "source": "光照"
+  },
+  "tickle": {
+    "title": "挠痒",
+    "example": "手指划过头顶",
+    "trigger": "触摸横跨两侧。",
+    "visual": "眯眼快速笑动，两侧各有一对小短线。",
+    "limit": "触摸结束后按本机定时退出。",
+    "source": "触摸"
+  },
+  "touch_shy": {
+    "title": "连摸害羞",
+    "example": "短时间内连续触摸三次",
+    "trigger": "触发固件 shy 反应。",
+    "visual": "复用害羞表情，视线向旁边躲开。",
+    "limit": "触摸结束后按本机定时退出。",
+    "source": "触摸"
+  },
+  "setup_qr": {
+    "title": "扫码引导",
+    "example": "热点、蓝牙或网页认领",
+    "trigger": "页面正在显示二维码。",
+    "visual": "小眼睛看向码区。横屏左右分栏，竖屏和圆屏将码区居中。",
+    "limit": "切页即退。示意图不可扫码。",
+    "source": "配网页"
+  },
+  "setup_result": {
+    "title": "配网结果",
+    "example": "展示配网处理结果",
+    "trigger": "收到配网成功或失败结果。",
+    "visual": "小眼框内的双眼弯起，确认 Wi-Fi 已保存。",
+    "limit": "由固件结果页控制，示意为成功分支。",
+    "source": "配网页"
+  },
+  "setup_wait": {
+    "title": "等待配置",
+    "example": "等待用户操作",
+    "trigger": "配网等待页或 USB 维护页。",
+    "visual": "缩小双眼置于页面上半部。",
+    "limit": "切页即退，给说明文字和按钮留位。",
+    "source": "配网页"
+  },
+  "announcement": {
+    "title": "主动播报",
+    "example": "已接受本次主动播报",
+    "trigger": "机器人进入播报态。",
+    "visual": "一侧显示声波，双眼随播报节奏起伏。",
+    "limit": "取消、结束或失败立即退出，不假装正在收音。",
+    "source": "本机"
+  },
+  "audio_error": {
+    "title": "音频不可用",
+    "example": "本机音频设备不可用",
+    "trigger": "音频能力不可用。",
+    "visual": "低位平眼，扬声器带叉。",
+    "limit": "仅音频恢复或进入维护页时退出。",
+    "source": "本机"
+  },
+  "call_error": {
+    "title": "连接失败",
+    "example": "语音连接未能建立",
+    "trigger": "已有网关连接，但本次通话失败。",
+    "visual": "两眼短暂下垂，琥珀色感叹号。",
+    "limit": "跟随机身故障提示计时或新一轮连接。",
+    "source": "本机"
+  },
+  "connecting": {
+    "title": "连接中",
+    "example": "唤醒后正在建立通话",
+    "trigger": "通话进入 starting。",
+    "visual": "保留完整大小眼。电量下方转圈，底部显示 Connecting。",
+    "limit": "接通、失败、取消立即停圈，不等待动画结束。",
+    "source": "本机"
+  },
+  "ending": {
+    "title": "结束通话",
+    "example": "收到通话结束事件",
+    "trigger": "通话进入 ending。",
+    "visual": "平眼轻轻合拢一次，平稳放松。",
+    "limit": "通话释放即退，不等待眨眼完成。",
+    "source": "本机"
+  },
+  "idle": {
+    "title": "待机",
+    "example": "空闲，等待唤醒",
+    "trigger": "空闲且没有更高优先级提示。",
+    "visual": "自然呼吸、缓慢侧看后回中。",
+    "limit": "收到唤醒或其他事件退出。",
+    "source": "本机"
+  },
+  "interrupt": {
+    "title": "打断",
+    "example": "用户插话或按下停止键",
+    "trigger": "确认插话或停止播放。",
+    "visual": "立即清除旧表情，眼睛短促一收再睁开。",
+    "limit": "直接进入聆听或结束，不阻塞停播。",
+    "source": "本机"
+  },
+  "listening": {
+    "title": "聆听",
+    "example": "通话就绪，等待说话",
+    "trigger": "连接可用，正在等输入。",
+    "visual": "双眼平视并稍微放大，保持专注。",
+    "limit": "输入结束、开始播放或挂断时切换。",
+    "source": "本机"
+  },
+  "muted": {
+    "title": "静音",
+    "example": "麦克风已静音",
+    "trigger": "本机静音标志有效。",
+    "visual": "暖橙色平眼自然眨动，划线麦克风保持可见。",
+    "limit": "解除静音前不得被语义表情覆盖。",
+    "source": "本机"
+  },
+  "offline": {
+    "title": "离线",
+    "example": "服务器连接已断开",
+    "trigger": "设备长连接断开。",
+    "visual": "蓝灰低位眼，划线云朵保持可见。",
+    "limit": "重连成功退出，清除断开前的语义事件。",
+    "source": "本机"
+  },
+  "speaking": {
+    "title": "说话",
+    "example": "扬声器正在播放回复",
+    "trigger": "检测到实际播放。",
+    "visual": "双眼随音量小幅伸缩，可叠加对话表情。",
+    "limit": "音频排空或被打断后切回聆听。",
+    "source": "本机"
+  },
+  "thinking": {
+    "title": "思考",
+    "example": "话音结束，回复还在准备",
+    "trigger": "有明确等待回复事件且持续超过 450 毫秒。",
+    "visual": "双眼看向右上方的三个光点，光点依次亮起。",
+    "limit": "首帧、打断、失败即停。没有可靠事件时维持聆听。",
+    "source": "会话"
+  }
+}

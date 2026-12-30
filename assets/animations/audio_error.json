@@ -1,0 +1,26 @@
+{
+  "version": 2,
+  "id": "audio_error",
+  "repeat": false,
+  "decoration": "broken",
+  "breathing": true,
+  "blink": true,
+  "pose": {
+    "both": {
+      "height": 0.46875,
+      "radius": 0.84444,
+      "rise": 5
+    }
+  },
+  "keyframes": [
+    {
+      "at_ms": 0,
+      "easing": "linear"
+    },
+    {
+      "at_ms": 1600,
+      "easing": "linear"
+    }
+  ],
+  "color": "#91B0CA"
+}

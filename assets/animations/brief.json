@@ -1,0 +1,247 @@
+{
+  "version": 2,
+  "id": "brief",
+  "repeat": true,
+  "decoration": "page",
+  "breathing": true,
+  "blink": true,
+  "pose": {
+    "both": {
+      "radius": 0.67442
+    }
+  },
+  "keyframes": [
+    {
+      "at_ms": 0,
+      "easing": "linear",
+      "both": {
+        "rise": -7
+      },
+      "shift": -9
+    },
+    {
+      "at_ms": 116,
+      "easing": "linear",
+      "both": {
+        "rise": -7
+      },
+      "shift": -8.48752
+    },
+    {
+      "at_ms": 244,
+      "easing": "linear",
+      "both": {
+        "rise": -7
+      },
+      "shift": -6.9129
+    },
+    {
+      "at_ms": 396,
+      "easing": "linear",
+      "both": {
+        "rise": -7
+      },
+      "shift": -4.06685
+    },
+    {
+      "at_ms": 720,
+      "easing": "linear",
+      "both": {
+        "rise": -7
+      },
+      "shift": 3.33219
+    },
+    {
+      "at_ms": 864,
+      "easing": "linear",
+      "both": {
+        "rise": -7
+      },
+      "shift": 6.21387
+    },
+    {
+      "at_ms": 1012,
+      "easing": "linear",
+      "both": {
+        "rise": -7
+      },
+      "shift": 8.28461
+    },
+    {
+      "at_ms": 1148,
+      "easing": "linear",
+      "both": {
+        "rise": -7
+      },
+      "shift": 8.99984
+    },
+    {
+      "at_ms": 1176,
+      "easing": "linear",
+      "both": {
+        "rise": -6.75841
+      },
+      "shift": 8.45643
+    },
+    {
+      "at_ms": 1204,
+      "easing": "linear",
+      "both": {
+        "rise": -6.0415
+      },
+      "shift": 6.84337
+    },
+    {
+      "at_ms": 1236,
+      "easing": "linear",
+      "both": {
+        "rise": -4.81126
+      },
+      "shift": 4.07533
+    },
+    {
+      "at_ms": 1304,
+      "easing": "linear",
+      "both": {
+        "rise": -1.63297
+      },
+      "shift": -3.07581
+    },
+    {
+      "at_ms": 1336,
+      "easing": "linear",
+      "both": {
+        "rise": -0.30443
+      },
+      "shift": -6.06504
+    },
+    {
+      "at_ms": 1368,
+      "easing": "linear",
+      "both": {
+        "rise": 0.64034
+      },
+      "shift": -8.19076
+    },
+    {
+      "at_ms": 1400,
+      "easing": "linear",
+      "both": {
+        "rise": 1
+      },
+      "shift": -9
+    },
+    {
+      "at_ms": 1536,
+      "easing": "linear",
+      "both": {
+        "rise": 1
+      },
+      "shift": -8.30432
+    },
+    {
+      "at_ms": 1688,
+      "easing": "linear",
+      "both": {
+        "rise": 1
+      },
+      "shift": -6.17869
+    },
+    {
+      "at_ms": 1828,
+      "easing": "linear",
+      "both": {
+        "rise": 1
+      },
+      "shift": -3.37611
+    },
+    {
+      "at_ms": 2156,
+      "easing": "linear",
+      "both": {
+        "rise": 1
+      },
+      "shift": 4.1092
+    },
+    {
+      "at_ms": 2308,
+      "easing": "linear",
+      "both": {
+        "rise": 1
+      },
+      "shift": 6.9442
+    },
+    {
+      "at_ms": 2440,
+      "easing": "linear",
+      "both": {
+        "rise": 1
+      },
+      "shift": 8.53744
+    },
+    {
+      "at_ms": 2556,
+      "easing": "linear",
+      "both": {
+        "rise": 0.9864
+      },
+      "shift": 8.96939
+    },
+    {
+      "at_ms": 2584,
+      "easing": "linear",
+      "both": {
+        "rise": 0.59634
+      },
+      "shift": 8.09177
+    },
+    {
+      "at_ms": 2616,
+      "easing": "linear",
+      "both": {
+        "rise": -0.37831
+      },
+      "shift": 5.89881
+    },
+    {
+      "at_ms": 2644,
+      "easing": "linear",
+      "both": {
+        "rise": -1.54251
+      },
+      "shift": 3.27936
+    },
+    {
+      "at_ms": 2712,
+      "easing": "linear",
+      "both": {
+        "rise": -4.72413
+      },
+      "shift": -3.8793
+    },
+    {
+      "at_ms": 2744,
+      "easing": "linear",
+      "both": {
+        "rise": -5.97561
+      },
+      "shift": -6.69512
+    },
+    {
+      "at_ms": 2772,
+      "easing": "linear",
+      "both": {
+        "rise": -6.72142
+      },
+      "shift": -8.3732
+    },
+    {
+      "at_ms": 2800,
+      "easing": "linear",
+      "both": {
+        "rise": -7
+      },
+      "shift": -9
+    }
+  ]
+}

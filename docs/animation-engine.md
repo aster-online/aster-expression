@@ -1,26 +1,31 @@
-# 动画引擎设计
+# Animation and event handling
 
-当前已有 [Layout.hpp](../engine/include/aster/Layout.hpp)。以下是后续核心实现的约定。
+Use one [ExpressionEngine](../engine/include/aster/ExpressionEngine.hpp) per robot. The host submits an ordered event stream and samples the controller with monotonic milliseconds. The engine creates no threads.
 
-## 每个实例只负责一张脸
+## State and arbitration
 
-宿主传入已校验的布局、资源表、单调毫秒时间、可复现随机种子和绘制目标。每台设备独占一个实例，Studio 同时预览五块屏幕也创建五个实例。没有全局时间、共享眨眼计时器或显示线程。一个渲染任务消费宿主已排序的事件，音频任务只送归一化能量。
+1. A local base state opens an epoch. Advance it for a new turn, connection lifecycle or interruption. Use a single increasing sequence per epoch. Stale events, future issue times and time reversal are rejected.
+2. Setup, mute, offline, faults, ending, waiting and interruption protect the base pose. Interruption returns to listening after 180 ms. Setup yields the display to the host.
+3. The controller holds one overlay. Confirmed motion outranks local reactions, notifications and semantic cues in that order. Notifications require idle. Semantic cues require listening or speaking. Suppressed cues are consumed. Neutral clears a semantic cue. Cancel clears the current overlay. Motor cancellation remains with firmware.
+4. The shorter nonzero design duration or supplied TTL limits an overlay from its issue time. An overlay with neither expires on cancellation or state change. Convert remote times to local remaining lifetime before submitting.
+5. Base and overlay interpolate independently and blend by strength. Ordinary transitions take 140 ms. Within a turn, listening and speaking can retain the cue. Urgent changes and new epochs discard the old pose. Skipped frames respect actual expiry time.
 
-| 接口计划 | 职责 |
-|---|---|
-| `ExpressionEvent.hpp` | 状态进入与退出、瞬时反应、语义提示、音量及撤销事件 |
-| `ExpressionEngine.hpp` | 接受事件，按绝对时间采样，生成当前帧并交付脏区 |
-| `EyePose.hpp` | 眼中心、宽高、圆角、倾斜、弧度、眼睑、颜色 |
-| `FaceFrame.hpp` | 两眼、角标、装饰、可见性、前后帧边界 |
+## Sampling and drawing
 
-## 帧生成顺序
+[Timeline](../engine/src/animation/Timeline.cpp) resolves the skin and pose. [Layout](../engine/src/layout/Layout.cpp) applies gaze, blink and voice energy. Only speaking and announcements modulate eye height with voice, by at most 8%. [Contours](../engine/src/renderer/Contour.cpp) use five cubic Bézier segments and scanline coverage.
 
-1. Controller 先清理过期事件和旧话轮。配网页、故障、静音等系统约束优先。连接中保留原本眼型，普通听说态才接收语义覆盖。动作只在本机确认开始后配合，通知与普通对话冲突时由宿主决定延后或放弃。
-2. Mixer 选定基础姿态，叠加短时语义及一次性反应，限制每层能修改的参数。切换时从**当前已采样姿态**过渡到新目标，常规过渡建议 100–175 ms。打断立即撤去旧角标和旧语义。
-3. Timeline 按时间插值。Blink、Gaze、Breathing、Speaking 分别调制眼睑、视线、呼吸和有声强度。没有播放能量时不自动切笑眼。
-4. Layout 将眼睛成对等比映射到安全区，再约束视线和装饰。渲染器交付两帧覆盖范围的并集，旧位置擦除后再画。状态栏和标题留给宿主合成。
-5. 宿主决定帧率。先以 16 ms 为目标采样间隔做基准，忙时跳到当前时间，避免积压。使用调用方传入的 RGB565 行缓冲或分块缓冲，热路径避免堆分配。整屏 320 × 240 × 2 为 153600 字节，320 × 16 × 2 为 10240 字节，实际峰值还需计入 DMA 和双缓冲。
+The renderer merges old and new eye bounds, redraws intersecting shapes and clears retired effects against a solid background. A synchronized frame may require zero writes. A failed write forces a full redraw next time. Optional status and frame pixels use a separate [composition pass](integration.md).
 
-## 必测连续场景
+## Budget
 
-待机 → 连接 → 聆听 → 思考 → 说话 → 被打断 → 聆听。覆盖连接途中失败、语义到达晚于打断、重复撤销、连续通知、长时间掉帧、角标切换与配网页面恢复。固定种子和输入时间，检查状态与关键帧几何，再对照静态图和动图。
+| Mode | Maximum FPS |
+|---|---:|
+| Sleep | 3 |
+| Idle | 15 |
+| Normal | 30 |
+| Expressive | 60 |
+| Degraded | 12 |
+
+The active cap is the smaller of the mode and hardware limits. Millisecond intervals round up. Call `reportCost` with measured microseconds after a successful draw. Exceeding the frame budget limits animation to 12 FPS until eight consecutive reports fit the budget. Urgent changes may refresh immediately. These are scheduling targets.
+
+A tile uses at most the smaller of the supplied pixel capacity and half the byte budget. The K151 scratch budget is 6,400 bytes. Allow separate space for host buffers, glyphs, DMA and LVGL. See [benchmarks](../tests/benchmarks/README.md).

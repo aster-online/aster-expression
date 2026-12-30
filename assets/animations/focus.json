@@ -1,0 +1,27 @@
+{
+  "version": 2,
+  "id": "focus",
+  "repeat": false,
+  "decoration": "focus",
+  "breathing": false,
+  "blink": true,
+  "pose": {
+    "both": {
+      "height": 0.48958,
+      "radius": 1,
+      "curvature": 0.75,
+      "rise": -3
+    }
+  },
+  "keyframes": [
+    {
+      "at_ms": 0,
+      "easing": "linear"
+    },
+    {
+      "at_ms": 5000,
+      "easing": "linear"
+    }
+  ],
+  "color": "#84F5DD"
+}

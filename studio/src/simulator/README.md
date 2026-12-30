@@ -1,3 +1,3 @@
-# studio/src/simulator
+# Simulator
 
-按时间重放事件，使用 WASM 同步比较不同屏幕，叠加安全区与脏区。
+The synchronous WASM bridge presents RGB565 frames, supplies font masks and illustrates three host pages. See the [binding](../../../engine/bindings/wasm/README.md).

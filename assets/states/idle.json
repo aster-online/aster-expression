@@ -2,13 +2,13 @@
   "version": 1,
   "group": "states",
   "id": "idle",
-  "title": "待机",
+  "title": "Idle",
   "class_id": null,
   "requires_classifier": false,
   "duration_ms": 0,
-  "source": "本机",
-  "example": "空闲，等待唤醒",
-  "trigger": "空闲且没有更高优先级提示。",
-  "visual": "自然呼吸、缓慢侧看后回中。",
-  "limit": "收到唤醒或其他事件退出。"
+  "source": "Session",
+  "example": "Waiting for a wake word",
+  "trigger": "The device is available without an active call.",
+  "visual": "The eyes slowly look around, pause and return to center.",
+  "limit": "Leave on wake or interaction."
 }

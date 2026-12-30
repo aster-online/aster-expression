@@ -1,0 +1,21 @@
+# Visual regression
+
+![Original HTML, first native port and revised renderer](visual-comparison.png)
+
+The columns show the K151 HTML v2 reference, the initial port and the revised renderer. Rows show happy at 260 ms, shy at 390, sad at 620, thinking at 390, connecting at 260, proud at 390, curious at 620 and surprised at 180. The crop spans rows 32–197.
+
+## Historical baseline
+
+The [reference](prototypes/k151/Aster-Faces.html) and native preview used Classic on black at 320 × 240 without host labels. Across 301 frames from 42 tracks, the mean intersection over union of foreground masks at luminance 95 improved from 64.90% to 97.85%. The lowest revised score was about 74.71% for survey at 3,780 ms. Thin closed eyelids are sensitive to antialiasing. This metric excludes color, continuity, setup pages and device behavior.
+
+```sh
+python tools/compare_reference.py --quick
+node tools/capture_reference.cjs
+python tools/compare_reference.py
+```
+
+The quick check uses stored frames. The original muted pose never blinked. Full capture keeps that historical frame and also produces a revised muted reference at 3,780 ms using the original Canvas idle eyelid motion. The current comparison uses the revised blink at that timestamp and the original references elsewhere. Alarm has no historical equivalent. Full capture requires playwright-core and a Chromium executable at `CHROME_BIN`. Full results go to `build/reference/scores.json`. The full thresholds are 96.5% mean and 70% per frame. Quick checks require 93% except for the closed-eye case at 70%.
+
+## Studio parity
+
+Run `node tests/integration/wasm.cjs` after building both targets. It checks the actual embedded binary and compares RGB565 output before host composition for each scene and the dialogue on every skin and panel. The three setup cases check that the engine yields a blank surface. The test permits up to eight differing pixels per frame for cross-target rounding. CTest covers status and frame composition separately. Review the gallery in a browser to inspect captions, masks and motion. Hardware validation remains separate.

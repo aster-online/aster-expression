@@ -2,13 +2,13 @@
   "version": 1,
   "group": "notifications",
   "id": "build",
-  "title": "构建通过",
+  "title": "Build passed",
   "class_id": null,
   "requires_classifier": false,
   "duration_ms": 5000,
-  "source": "通知",
-  "example": "构建成功",
-  "trigger": "收到 build。",
-  "visual": "眼睛轻抬，尖括号内出现对勾。",
-  "limit": "被通话或维护打断时让位。"
+  "source": "Notification",
+  "example": "The build passed",
+  "trigger": "A build completes successfully.",
+  "visual": "A check mark appears between angle brackets.",
+  "limit": "Yield to an incoming call or maintenance screen."
 }

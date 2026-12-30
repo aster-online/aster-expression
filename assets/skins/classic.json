@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "id": "classic",
+  "width": 86,
+  "height": 96,
+  "radius": 0.675,
+  "spacing": 130,
+  "primary": "#84F7FF",
+  "accent": "#78F5CC",
+  "indicator": "#84F7FF"
+}

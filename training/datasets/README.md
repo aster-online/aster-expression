@@ -1,3 +1,3 @@
-# training/datasets
+# Datasets
 
-仅提交可再分发样本与来源清单。原始语料放在忽略目录 raw/，训练与评估按语义来源划分。
+Use synthetic or authorized material. Keep private conversations out of source control and split translations by their semantic origin.

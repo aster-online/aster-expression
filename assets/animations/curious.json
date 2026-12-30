@@ -1,0 +1,108 @@
+{
+  "version": 2,
+  "id": "curious",
+  "repeat": true,
+  "decoration": "question",
+  "breathing": true,
+  "blink": true,
+  "pose": {
+    "left": {
+      "height": 0.71875,
+      "radius": 0.92754
+    },
+    "right": {
+      "height": 1.05208,
+      "radius": 0.74419
+    }
+  },
+  "keyframes": [
+    {
+      "at_ms": 0,
+      "easing": "linear",
+      "left": {
+        "rise": 5
+      },
+      "right": {
+        "rise": -5
+      },
+      "shift": -9
+    },
+    {
+      "at_ms": 340,
+      "easing": "linear",
+      "left": {
+        "rise": 7.31984
+      },
+      "right": {
+        "rise": -7.31984
+      },
+      "shift": -11.31984
+    },
+    {
+      "at_ms": 604,
+      "easing": "linear",
+      "left": {
+        "rise": 8
+      },
+      "right": {
+        "rise": -8
+      },
+      "shift": -12
+    },
+    {
+      "at_ms": 888,
+      "easing": "linear",
+      "left": {
+        "rise": 7.21944
+      },
+      "right": {
+        "rise": -7.21944
+      },
+      "shift": -11.21944
+    },
+    {
+      "at_ms": 1468,
+      "easing": "linear",
+      "left": {
+        "rise": 3.12482
+      },
+      "right": {
+        "rise": -3.12482
+      },
+      "shift": -7.12482
+    },
+    {
+      "at_ms": 1732,
+      "easing": "linear",
+      "left": {
+        "rise": 2.0654
+      },
+      "right": {
+        "rise": -2.0654
+      },
+      "shift": -6.0654
+    },
+    {
+      "at_ms": 2036,
+      "easing": "linear",
+      "left": {
+        "rise": 2.4926
+      },
+      "right": {
+        "rise": -2.4926
+      },
+      "shift": -6.4926
+    },
+    {
+      "at_ms": 2417,
+      "easing": "linear",
+      "left": {
+        "rise": 5
+      },
+      "right": {
+        "rise": -5
+      },
+      "shift": -9
+    }
+  ]
+}

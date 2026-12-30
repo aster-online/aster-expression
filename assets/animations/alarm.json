@@ -1,0 +1,78 @@
+{
+  "version": 2,
+  "id": "alarm",
+  "repeat": false,
+  "decoration": "alarm",
+  "breathing": true,
+  "blink": true,
+  "pose": {
+    "both": {
+      "radius": 0.9
+    }
+  },
+  "keyframes": [
+    {
+      "at_ms": 0,
+      "both": {
+        "height": 0.61,
+        "rise": 0
+      }
+    },
+    {
+      "at_ms": 160,
+      "both": {
+        "height": 1.17,
+        "rise": -6
+      }
+    },
+    {
+      "at_ms": 310,
+      "both": {
+        "height": 0.98,
+        "rise": 0
+      }
+    },
+    {
+      "at_ms": 440,
+      "both": {
+        "height": 1.1,
+        "rise": -3
+      }
+    },
+    {
+      "at_ms": 620,
+      "both": {
+        "height": 1,
+        "rise": 0
+      }
+    },
+    {
+      "at_ms": 1160,
+      "both": {
+        "height": 1,
+        "rise": 0
+      }
+    },
+    {
+      "at_ms": 1310,
+      "both": {
+        "height": 1.14,
+        "rise": -4
+      }
+    },
+    {
+      "at_ms": 1480,
+      "both": {
+        "height": 1,
+        "rise": 0
+      }
+    },
+    {
+      "at_ms": 5000,
+      "both": {
+        "height": 1,
+        "rise": 0
+      }
+    }
+  ]
+}

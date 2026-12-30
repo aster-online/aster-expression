@@ -1,0 +1,81 @@
+{
+  "version": 2,
+  "id": "meeting",
+  "repeat": false,
+  "decoration": "clock",
+  "breathing": true,
+  "blink": true,
+  "pose": {
+    "both": {
+      "radius": 0.67442,
+      "rise": -3
+    }
+  },
+  "keyframes": [
+    {
+      "at_ms": 0,
+      "easing": "linear",
+      "shift": 0
+    },
+    {
+      "at_ms": 60,
+      "easing": "linear",
+      "shift": 0.02988
+    },
+    {
+      "at_ms": 96,
+      "easing": "linear",
+      "shift": 0.57681
+    },
+    {
+      "at_ms": 140,
+      "easing": "linear",
+      "shift": 1.94825
+    },
+    {
+      "at_ms": 264,
+      "easing": "linear",
+      "shift": 6.87608
+    },
+    {
+      "at_ms": 300,
+      "easing": "linear",
+      "shift": 7.74417
+    },
+    {
+      "at_ms": 332,
+      "easing": "linear",
+      "shift": 8
+    },
+    {
+      "at_ms": 1068,
+      "easing": "linear",
+      "shift": 7.92691
+    },
+    {
+      "at_ms": 1140,
+      "easing": "linear",
+      "shift": 6.45752
+    },
+    {
+      "at_ms": 1296,
+      "easing": "linear",
+      "shift": 1.08557
+    },
+    {
+      "at_ms": 1332,
+      "easing": "linear",
+      "shift": 0.31164
+    },
+    {
+      "at_ms": 1368,
+      "easing": "linear",
+      "shift": 0.00093
+    },
+    {
+      "at_ms": 5000,
+      "easing": "linear",
+      "shift": 0
+    }
+  ]
+}

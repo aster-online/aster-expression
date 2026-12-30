@@ -1,0 +1,138 @@
+{
+  "version": 2,
+  "id": "happy",
+  "repeat": false,
+  "decoration": "none",
+  "breathing": true,
+  "blink": true,
+  "pose": {
+    "both": {
+      "width": 1.02326,
+      "height": 0.57292,
+      "radius": 1,
+      "curvature": 1
+    }
+  },
+  "keyframes": [
+    {
+      "at_ms": 0,
+      "easing": "linear",
+      "both": {
+        "rise": -4.03372
+      }
+    },
+    {
+      "at_ms": 64,
+      "easing": "linear",
+      "both": {
+        "rise": -4.37619
+      }
+    },
+    {
+      "at_ms": 108,
+      "easing": "linear",
+      "both": {
+        "rise": -5.3335
+      }
+    },
+    {
+      "at_ms": 148,
+      "easing": "linear",
+      "both": {
+        "rise": -7.19164
+      }
+    },
+    {
+      "at_ms": 220,
+      "easing": "linear",
+      "both": {
+        "rise": -11.8863
+      }
+    },
+    {
+      "at_ms": 240,
+      "easing": "linear",
+      "both": {
+        "rise": -12.71029
+      }
+    },
+    {
+      "at_ms": 260,
+      "easing": "linear",
+      "both": {
+        "rise": -13.00767
+      }
+    },
+    {
+      "at_ms": 292,
+      "easing": "linear",
+      "both": {
+        "rise": -12.30069
+      }
+    },
+    {
+      "at_ms": 364,
+      "easing": "linear",
+      "both": {
+        "rise": -8.0681
+      }
+    },
+    {
+      "at_ms": 400,
+      "easing": "linear",
+      "both": {
+        "rise": -6.77104
+      }
+    },
+    {
+      "at_ms": 436,
+      "easing": "linear",
+      "both": {
+        "rise": -6.74106
+      }
+    },
+    {
+      "at_ms": 512,
+      "easing": "linear",
+      "both": {
+        "rise": -8.73362
+      }
+    },
+    {
+      "at_ms": 548,
+      "easing": "linear",
+      "both": {
+        "rise": -8.98311
+      }
+    },
+    {
+      "at_ms": 584,
+      "easing": "linear",
+      "both": {
+        "rise": -8.26226
+      }
+    },
+    {
+      "at_ms": 672,
+      "easing": "linear",
+      "both": {
+        "rise": -5.18465
+      }
+    },
+    {
+      "at_ms": 736,
+      "easing": "linear",
+      "both": {
+        "rise": -4.209
+      }
+    },
+    {
+      "at_ms": 1600,
+      "easing": "linear",
+      "both": {
+        "rise": -4
+      }
+    }
+  ],
+  "color": "#84F5DD"
+}

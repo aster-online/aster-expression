@@ -1,0 +1,55 @@
+{
+  "version": 2,
+  "id": "sad",
+  "repeat": false,
+  "decoration": "drop",
+  "breathing": true,
+  "blink": true,
+  "pose": {
+    "spacing": 0.90769,
+    "both": {
+      "width": 0.84884,
+      "height": 0.6875,
+      "radius": 0.72727,
+      "cut": 25
+    }
+  },
+  "keyframes": [
+    {
+      "at_ms": 0,
+      "easing": "linear",
+      "both": {
+        "rise": 11
+      }
+    },
+    {
+      "at_ms": 344,
+      "easing": "linear",
+      "both": {
+        "rise": 12.55967
+      }
+    },
+    {
+      "at_ms": 616,
+      "easing": "linear",
+      "both": {
+        "rise": 12.99905
+      }
+    },
+    {
+      "at_ms": 888,
+      "easing": "linear",
+      "both": {
+        "rise": 12.47963
+      }
+    },
+    {
+      "at_ms": 1250,
+      "easing": "linear",
+      "both": {
+        "rise": 10.78361
+      }
+    }
+  ],
+  "color": "#88C4FF"
+}

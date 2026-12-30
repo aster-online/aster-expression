@@ -1,0 +1,81 @@
+{
+  "version": 2,
+  "id": "caring",
+  "repeat": false,
+  "decoration": "none",
+  "breathing": true,
+  "blink": true,
+  "pose": {
+    "spacing": 0.89231,
+    "both": {
+      "width": 0.97674,
+      "height": 0.91667,
+      "radius": 0.90476
+    },
+    "left": {
+      "rotation": -7.44845
+    },
+    "right": {
+      "rotation": 7.44845
+    }
+  },
+  "keyframes": [
+    {
+      "at_ms": 0,
+      "easing": "linear",
+      "both": {
+        "rise": 2.08279
+      }
+    },
+    {
+      "at_ms": 240,
+      "easing": "linear",
+      "both": {
+        "rise": 2.60838
+      }
+    },
+    {
+      "at_ms": 584,
+      "easing": "linear",
+      "both": {
+        "rise": 4.63933
+      }
+    },
+    {
+      "at_ms": 720,
+      "easing": "linear",
+      "both": {
+        "rise": 5
+      }
+    },
+    {
+      "at_ms": 840,
+      "easing": "linear",
+      "both": {
+        "rise": 4.71526
+      }
+    },
+    {
+      "at_ms": 1140,
+      "easing": "linear",
+      "both": {
+        "rise": 2.88427
+      }
+    },
+    {
+      "at_ms": 1324,
+      "easing": "linear",
+      "both": {
+        "rise": 2.23983
+      }
+    },
+    {
+      "at_ms": 2200,
+      "easing": "linear",
+      "both": {
+        "rise": 2
+      }
+    }
+  ],
+  "color": "#94EBF4"
+}

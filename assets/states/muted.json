@@ -2,13 +2,13 @@
   "version": 1,
   "group": "states",
   "id": "muted",
-  "title": "静音",
+  "title": "Muted",
   "class_id": null,
   "requires_classifier": false,
   "duration_ms": 0,
-  "source": "本机",
-  "example": "麦克风已静音",
-  "trigger": "本机静音标志有效。",
-  "visual": "暖橙色平眼，配划线麦克风。",
-  "limit": "解除静音前不得被语义表情覆盖。"
+  "source": "Session",
+  "example": "Microphone muted",
+  "trigger": "Local microphone privacy mode is active.",
+  "visual": "Amber eyes blink slowly. The crossed-out microphone stays visible.",
+  "limit": "Do not allow emotion overlays while muted."
 }

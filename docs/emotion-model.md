@@ -1,27 +1,20 @@
-# 多语言表情分类
+# Optional emotion classification
 
-任务是给机器人选择合适的回应表情。只有八个输出，对应 [固定枚举](../emotion/src/aster_emotion/__init__.py)。七个标签会改变眼型，neutral 清除情绪覆盖，保留本机状态。连接、通知、配对、动作不走分类器。
+The Python package defines the [eight labels](../schema/labels.json). A trained classifier remains future work. Device states, authorized motion, touch, notifications and setup follow explicit events.
 
-| 索引 | 标签 | 边界 |
-|---:|---|---|
-| 0 | neutral | 普通事实、指令、引用、证据不足 |
-| 1 | happy | 分享好消息或明确喜悦 |
-| 2 | caring | 用户遇到困难、害怕、受伤，优先关心 |
-| 3 | surprised | 明确出乎意料的事实 |
-| 4 | curious | 期待进一步线索 |
-| 5 | shy | 亲昵夸奖 |
-| 6 | proud | 机器人完成具体任务并受到认可 |
-| 7 | sad | 机器人自己的轻松小失落，避免在用户难过或结束对话时施压 |
+| ID | Cue | Usage |
+|---|---|---|
+| 0 | neutral | Clear semantic styling when uncertain |
+| 1 | happy | Celebrate good news |
+| 2 | caring | Offer support |
+| 3 | surprised | Respond to unexpected news |
+| 4 | curious | Invite more detail |
+| 5 | shy | Receive a compliment |
+| 6 | proud | Acknowledge a completed task |
+| 7 | sad | Convey mild disappointment without pressuring the user |
 
-## 输入与策略
+Consider a stable phrase, speaker and optionally the previous turn in the same session. Skip quoted instructions, tool output, verbatim reading and unstable fragments. Calibrate by class, expire stale work and isolate policy state by device, session and turn. Keep inference off the audio path.
 
-输入一条稳定短句、说话者及可选的同一会话前一轮。优先跳过明确指令、工具输出、逐字朗读和过短碎片。按类别校准置信度，处理低置信度、重复标签、最短保持时间和过期。推理拥塞先丢过时结果，不阻塞音频。只让当前机器人、当前会话、当前话轮消费结果。
+Compare multilingual encoders, distillation and quantized ONNX with a provisional distribution target near 50 MB. Report weights, tokenizer size, resident memory, peak concurrency, cold start, p50/p95 latency, per-language macro-F1, class recall, confusion and fallback rates. Split translations by semantic source. Use synthetic or authorized samples and review ambiguous labels.
 
-## 模块与训练计划
-
-- `tokenizer.py` 封装分词和截断，`predictor.py` 执行 ONNX，`policy.py` 处理置信度和时效，`classifier.py` 提供公共入口。默认仅加载枚举，推理依赖按需安装。
-- 训练侧先写多语言对照样本，覆盖否定、反问、翻译、引用、谐音与上下文变化。按语义来源分组划分训练、验证、测试，避免同句翻译泄漏。分歧交人工复核。
-- 对比小型多语言编码器、蒸馏学生模型和量化 ONNX。先以约 50 MB 分发包为目标，分别报告权重、词表、常驻内存和并发峰值。未选定模型，未承诺包体或效果。
-- 报告分语言 macro-F1、每类召回与混淆、误触发率、低置信回退率、冷启动及 p50/p95 延迟。用静默观察验证，再按设备灰度。测试数据使用合成或获授权材料，不提交私人对话。
-
-模型包独立记录模型版本、标签顺序、分词器、量化参数、阈值、评测摘要和校验和。加载时发现不一致则禁用推理，保留设备状态动画。
+Version label order, tokenizer, quantization, thresholds, evaluation and checksum together. A mismatch should disable inference while preserving local animations.

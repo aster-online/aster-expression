@@ -2,13 +2,13 @@
   "version": 1,
   "group": "reactions",
   "id": "low",
-  "title": "低电量",
+  "title": "Low battery",
   "class_id": null,
   "requires_classifier": false,
   "duration_ms": 6000,
-  "source": "电源",
-  "example": "未充电且电量降至 15% 或以下",
-  "trigger": "首次越过电量阈值。",
-  "visual": "双眼半合，琥珀色电池只剩一格。",
-  "limit": "提示结束后保留电量读数，遵守现有防抖。"
+  "source": "Device",
+  "example": "Battery at 15%",
+  "trigger": "The charge drops to 15% or less while unplugged.",
+  "visual": "Heavy amber eyelids sink under a battery outline.",
+  "limit": "Keep the battery reading after the cue ends."
 }

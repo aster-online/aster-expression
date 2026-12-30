@@ -1,42 +1,54 @@
-"""Draw a static connecting layout diagram from the five sample profiles."""
+"""Generate reference panels with the native renderer and host labels."""
 import argparse
+import subprocess
+import tempfile
+from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
-from validate_assets import FACE, ROOT, validate, visible
+from validate_assets import ROOT, validate, visible
 
 BG = "#edf2f6"
 INK = "#172d43"
 MINT = "#76ecdc"
-CYAN = "#84f7ff"
+NATIVE = ROOT / "build/native/aster-preview"
 
 
 def label(draw, xy, text, size, color):
     draw.text(xy, text, font=ImageFont.load_default(size=size), fill=color, anchor="mm")
 
 
-def panel(p, pose):
+def panel(p, skin, scene, ms, caption):
     w, h = p["width"], p["height"]
-    image = Image.new("RGB", (w, h), BG)
-    draw = ImageDraw.Draw(image)
-    for y in range(h):
+    with tempfile.TemporaryDirectory() as folder:
+        ppm = Path(folder) / "panel.ppm"
+        subprocess.run([NATIVE, p["id"], skin, scene, str(ms), ppm], check=True)
+        with Image.open(ppm) as source:
+            image = source.copy()
+    if image.size != (w, h):
+        raise ValueError("rebuild the native catalog before preview")
+    for y in (range(h) if p["outline"] != "rect" or p["cutouts"] else ()):
         for x in range(w):
-            if visible(p, x, y):
-                image.putpixel((x, y), (6, 21, 37))
+            if not visible(p, x, y):
+                image.putpixel((x, y), (237, 242, 246))
+    if scene.startswith("setup_"):
+        return image
+    draw = ImageDraw.Draw(image)
     slots = p["slots"]
-    x, y, a, b = slots["face"]
-    s = min(a / FACE[0], b / FACE[1])
-    for side, openness in [(-1, pose["left_open"]), (1, pose["right_open"])]:
-        u, v = x + a / 2 + side * 65 * s, y + b / 2
-        dx, dy = 43 * s, 54 * s * openness
-        draw.rounded_rectangle((round(u-dx), round(v-dy), round(u+dx)-1, round(v+dy)-1),
-                               radius=round(29*s), fill=CYAN)
-    x, y, a, b = slots["indicator"]
-    d = min(a, b)
-    if d < 12:
-        raise ValueError("spinner needs at least 12 x 12 pixels")
-    x, y = x + (a - d) // 2, y + (b - d) // 2
-    draw.arc((x+1, y+1, x+d-2, y+d-2), 295, 568, fill=MINT, width=3)
+    if p["id"] == "k151":
+        # Match the host treatment used in the approved 320 x 240 mockup.
+        font_path = Path("/System/Library/Fonts/Supplemental/Arial Bold.ttf")
+        def font(size):
+            if font_path.exists():
+                return ImageFont.truetype(str(font_path), size=size)
+            return ImageFont.load_default(size=size)
+        color = "#93b1b8"
+        draw.text((14,16),"OFFLINE" if scene == "offline" else "ONLINE",
+                  anchor="lm",font=font(12),fill=color)
+        draw.text((306,16),"14%" if scene == "low" else "86%",
+                  anchor="rm",font=font(12),fill=color)
+        draw.text((160,218),caption,anchor="mm",font=font(16),fill=color)
+        return image
     x, y, a, b = slots["status"]
     if a < 38 or b < 14:
         raise ValueError("sample status bar needs 38 x 14 pixels")
@@ -45,7 +57,7 @@ def panel(p, pose):
     draw.rounded_rectangle((x+a-22, y+4, x+a-3, y+13), 2, outline="#8eadc4")
     draw.rectangle((x+a-19, y+7, x+a-10, y+10), fill=MINT)
     x, y, a, b = slots["caption"]
-    for text in ("Connecting", "..."):
+    for text in (caption, "..."):
         font = ImageFont.load_default(size=max(10, min(18, b-5)))
         center = (x+a//2, y+b//2)
         l, t, r, bottom = draw.textbbox(center, text, font=font, anchor="mm")
@@ -57,25 +69,65 @@ def panel(p, pose):
     return image
 
 
+def comparison(data):
+    scenes = [("connecting", 320), ("thinking", 440), ("happy", 260),
+              ("caring", 470), ("surprised", 180), ("interrupt", 60)]
+    chart = Image.new("RGB", (1300, 700), BG)
+    draw = ImageDraw.Draw(chart)
+    label(draw, (650, 30), "ASTER    /    NATIVE RGB565     +     TWO SKINS", 23, INK)
+    for i, (scene, ms) in enumerate(scenes):
+        x, y = 20+(i%3)*425, 66+(i//3)*310
+        label(draw, (x+202, y+12), scene.upper(), 16, INK)
+        for j, skin in enumerate(("classic","amber")):
+            im = panel(data["displays"]["round"], skin, scene, ms, skin.capitalize())
+            chart.paste(im.resize((196,196), Image.Resampling.LANCZOS), (x+j*210, y+42))
+        label(draw,(x+202,y+262),f"{ms} ms",16,INK)
+    chart.save(ROOT / "docs/native-frames.png")
+
+
+def dialogue(data):
+    captions = [(0, "Connecting"), (1600, "Listening"), (2600, "Thinking"),
+                (4000, "Speaking"), (6200, "Listening")]
+    frames = []
+    for ms in range(0, 7400, 50):
+        text = next(label for time, label in reversed(captions) if ms >= time)
+        frames.append(panel(data["displays"]["k151"], "classic", "dialogue", ms, text))
+    frames[0].save(ROOT / "docs/dialogue.gif", save_all=True, append_images=frames[1:],
+                   duration=50, loop=0, disposal=1)
+
+
 if __name__ == "__main__":
     data = validate()
-    pose = data["animations"]["connecting"]["keyframes"][0]
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dialogue", action="store_true")
     parser.add_argument("--display", choices=sorted(data["displays"]))
-    key = parser.parse_args().display
+    parser.add_argument("--skin", choices=sorted(data["skins"]), default="classic")
+    parser.add_argument("--scene", choices=sorted(data["animations"]), default="connecting")
+    parser.add_argument("--ms", type=int, default=320)
+    args = parser.parse_args()
+    if args.ms < 0:
+        parser.error("time must be nonnegative")
+    if not NATIVE.exists():
+        parser.error("build aster-preview under build/native first")
+    if args.dialogue:
+        dialogue(data)
+        raise SystemExit(0)
+    key = args.display
     if key:
         target = ROOT / "build" / f"{key}.png"
         target.parent.mkdir(exist_ok=True)
-        panel(data["displays"][key], pose).save(target)
+        panel(data["displays"][key], args.skin, args.scene, args.ms,
+              args.scene.capitalize()).save(target)
         print(target)
         raise SystemExit(0)
+    comparison(data)
     samples = [("k151", "K151"), ("square", "Square"), ("round", "Circle"),
                ("portrait", "Portrait"), ("cutout", "Cutouts")]
     chart = Image.new("RGB", (1610, 472), BG)
     draw = ImageDraw.Draw(chart)
     label(draw, (805, 34), "ASTER    /    CONNECTING     +     DISPLAY PROFILES", 23, INK)
     for center, (key, name) in zip([196, 512, 794, 1048, 1414], samples, strict=True):
-        screen = panel(data["displays"][key], pose)
+        screen = panel(data["displays"][key], "classic", "connecting", 320, "Connecting")
         w, h = screen.size
         chart.paste(screen, (center-w//2, 230-h//2))
         label(draw, (center, 417), name, 22, INK)

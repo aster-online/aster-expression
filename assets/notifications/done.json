@@ -2,13 +2,13 @@
   "version": 1,
   "group": "notifications",
   "id": "done",
-  "title": "任务完成",
+  "title": "Task done",
   "class_id": null,
   "requires_classifier": false,
   "duration_ms": 5000,
-  "source": "通知",
-  "example": "任务完成",
-  "trigger": "收到 done。",
-  "visual": "笑眼配对勾。",
-  "limit": "被通话或维护打断时让位。"
+  "source": "Notification",
+  "example": "Your task is complete",
+  "trigger": "A task reports success.",
+  "visual": "Smiling eyes lift under a green check mark.",
+  "limit": "Yield to an incoming call or maintenance screen."
 }

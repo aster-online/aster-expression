@@ -1,3 +1,3 @@
-# engine/src/layout
+# Layout
 
-基础等比变换位于 engine/include/aster/Layout.hpp。此处扩展运动边界、遮挡和角标定位。
+Layout.cpp constrains rotation, spacing and gaze to the remaining space in a validated face slot.

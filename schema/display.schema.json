@@ -181,6 +181,120 @@
           "maxItems": 4
         }
       }
+    },
+    "artwork": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4096
+        },
+        {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4096
+        }
+      ],
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "setup": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "wait",
+        "qr",
+        "result"
+      ],
+      "properties": {
+        "wait": {
+          "type": "object",
+          "required": [
+            "shell",
+            "title",
+            "wifi",
+            "bluetooth",
+            "exit"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "shell": {
+              "$ref": "#/properties/slots/properties/face"
+            },
+            "title": {
+              "$ref": "#/properties/slots/properties/face"
+            },
+            "note": {
+              "$ref": "#/properties/slots/properties/face"
+            },
+            "wifi": {
+              "$ref": "#/properties/slots/properties/face"
+            },
+            "bluetooth": {
+              "$ref": "#/properties/slots/properties/face"
+            },
+            "exit": {
+              "$ref": "#/properties/slots/properties/face"
+            }
+          }
+        },
+        "qr": {
+          "type": "object",
+          "required": [
+            "shell",
+            "code",
+            "bluetooth",
+            "exit"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "shell": {
+              "$ref": "#/properties/slots/properties/face"
+            },
+            "title": {
+              "$ref": "#/properties/slots/properties/face"
+            },
+            "code": {
+              "$ref": "#/properties/slots/properties/face"
+            },
+            "bluetooth": {
+              "$ref": "#/properties/slots/properties/face"
+            },
+            "exit": {
+              "$ref": "#/properties/slots/properties/face"
+            }
+          }
+        },
+        "result": {
+          "type": "object",
+          "required": [
+            "shell",
+            "title",
+            "exit"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "shell": {
+              "$ref": "#/properties/slots/properties/face"
+            },
+            "title": {
+              "$ref": "#/properties/slots/properties/face"
+            },
+            "exit": {
+              "$ref": "#/properties/slots/properties/face"
+            }
+          }
+        }
+      }
     }
   }
 }

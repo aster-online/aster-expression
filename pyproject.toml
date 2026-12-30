@@ -10,6 +10,7 @@ requires-python = ">=3.13"
 
 [project.optional-dependencies]
 dev = ["jsonschema>=4.21,<5", "Pillow>=10,<14"]
+studio = ["ziglang==0.14.1", "jsonschema>=4.21,<5"]
 
 [tool.setuptools.packages.find]
 where = ["emotion/src"]

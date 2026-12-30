@@ -2,13 +2,13 @@
   "version": 1,
   "group": "emotions",
   "id": "caring",
-  "title": "关心",
+  "title": "Caring",
   "class_id": 2,
   "requires_classifier": true,
   "duration_ms": 2200,
-  "source": "用户",
-  "example": "这两天我真的好累。",
-  "trigger": "对方受挫、害怕、疲惫，需要被安慰。",
-  "visual": "双眼略微倾斜并靠近，轻缓下沉。",
-  "limit": "对方难过时优先关心，不能让机器人自顾自委屈。"
+  "source": "Conversation",
+  "example": "I’ve been so tired lately.",
+  "trigger": "Someone feels hurt, scared or overwhelmed.",
+  "visual": "Soft rounded eyes draw closer and dip gently.",
+  "limit": "Offer care when the user is upset."
 }

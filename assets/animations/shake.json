@@ -1,0 +1,136 @@
+{
+  "version": 2,
+  "id": "shake",
+  "repeat": true,
+  "decoration": "none",
+  "breathing": true,
+  "blink": true,
+  "pose": {
+    "both": {
+      "height": 0.80208,
+      "radius": 0.72727
+    }
+  },
+  "keyframes": [
+    {
+      "at_ms": 0,
+      "easing": "linear",
+      "shift": 0
+    },
+    {
+      "at_ms": 68,
+      "easing": "linear",
+      "shift": 9.1624
+    },
+    {
+      "at_ms": 120,
+      "easing": "linear",
+      "shift": 14.74042
+    },
+    {
+      "at_ms": 144,
+      "easing": "linear",
+      "shift": 16.62651
+    },
+    {
+      "at_ms": 168,
+      "easing": "linear",
+      "shift": 17.98955
+    },
+    {
+      "at_ms": 192,
+      "easing": "linear",
+      "shift": 18.78666
+    },
+    {
+      "at_ms": 212,
+      "easing": "linear",
+      "shift": 18.99996
+    },
+    {
+      "at_ms": 236,
+      "easing": "linear",
+      "shift": 18.7078
+    },
+    {
+      "at_ms": 260,
+      "easing": "linear",
+      "shift": 17.82712
+    },
+    {
+      "at_ms": 284,
+      "easing": "linear",
+      "shift": 16.38561
+    },
+    {
+      "at_ms": 312,
+      "easing": "linear",
+      "shift": 14.05645
+    },
+    {
+      "at_ms": 364,
+      "easing": "linear",
+      "shift": 8.22999
+    },
+    {
+      "at_ms": 472,
+      "easing": "linear",
+      "shift": -6.5366
+    },
+    {
+      "at_ms": 516,
+      "easing": "linear",
+      "shift": -11.89984
+    },
+    {
+      "at_ms": 564,
+      "easing": "linear",
+      "shift": -16.30828
+    },
+    {
+      "at_ms": 588,
+      "easing": "linear",
+      "shift": -17.77407
+    },
+    {
+      "at_ms": 608,
+      "easing": "linear",
+      "shift": -18.56986
+    },
+    {
+      "at_ms": 636,
+      "easing": "linear",
+      "shift": -18.99966
+    },
+    {
+      "at_ms": 660,
+      "easing": "linear",
+      "shift": -18.72091
+    },
+    {
+      "at_ms": 688,
+      "easing": "linear",
+      "shift": -17.65299
+    },
+    {
+      "at_ms": 716,
+      "easing": "linear",
+      "shift": -15.82991
+    },
+    {
+      "at_ms": 744,
+      "easing": "linear",
+      "shift": -13.32965
+    },
+    {
+      "at_ms": 772,
+      "easing": "linear",
+      "shift": -10.25917
+    },
+    {
+      "at_ms": 849,
+      "easing": "linear",
+      "shift": 0
+    }
+  ]
+}

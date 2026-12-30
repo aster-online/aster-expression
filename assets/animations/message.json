@@ -1,0 +1,77 @@
+{
+  "version": 2,
+  "id": "message",
+  "repeat": false,
+  "decoration": "mail",
+  "breathing": true,
+  "blink": true,
+  "pose": {
+    "left": {
+      "height": 0.88542,
+      "radius": 0.8,
+      "rise": -3
+    },
+    "right": {
+      "height": 1.05208,
+      "radius": 0.7907
+    }
+  },
+  "keyframes": [
+    {
+      "at_ms": 0,
+      "easing": "linear",
+      "right": {
+        "rise": -3.21202
+      }
+    },
+    {
+      "at_ms": 96,
+      "easing": "linear",
+      "right": {
+        "rise": -4.06268
+      }
+    },
+    {
+      "at_ms": 256,
+      "easing": "linear",
+      "right": {
+        "rise": -7.40622
+      }
+    },
+    {
+      "at_ms": 320,
+      "easing": "linear",
+      "right": {
+        "rise": -8
+      }
+    },
+    {
+      "at_ms": 384,
+      "easing": "linear",
+      "right": {
+        "rise": -7.40622
+      }
+    },
+    {
+      "at_ms": 560,
+      "easing": "linear",
+      "right": {
+        "rise": -3.84507
+      }
+    },
+    {
+      "at_ms": 712,
+      "easing": "linear",
+      "right": {
+        "rise": -3.04357
+      }
+    },
+    {
+      "at_ms": 5000,
+      "easing": "linear",
+      "right": {
+        "rise": -3
+      }
+    }
+  ]
+}

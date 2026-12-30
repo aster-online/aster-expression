@@ -1,3 +1,3 @@
-# studio/src/gallery
+# Gallery
 
-按组浏览、筛选及批量检查全部场景。旧版图鉴保存在 docs/prototypes/k151。
+Browse by group, search in two languages and select a scene. Keep order.json synchronized with all scene IDs.

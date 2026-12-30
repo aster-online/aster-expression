@@ -1,0 +1,113 @@
+{
+  "version": 2,
+  "id": "shy",
+  "repeat": false,
+  "decoration": "blush",
+  "breathing": true,
+  "blink": true,
+  "pose": {
+    "both": {
+      "width": 0.86047,
+      "height": 0.44792,
+      "radius": 1,
+      "curvature": 0.98
+    },
+    "left": {
+      "rotation": 5.15662
+    },
+    "right": {
+      "rotation": -5.15662
+    }
+  },
+  "keyframes": [
+    {
+      "at_ms": 0,
+      "easing": "linear",
+      "both": {
+        "rise": 7.24871
+      },
+      "shift": 0
+    },
+    {
+      "at_ms": 40,
+      "easing": "linear",
+      "both": {
+        "rise": 7.39868
+      },
+      "shift": -0.28
+    },
+    {
+      "at_ms": 88,
+      "easing": "linear",
+      "both": {
+        "rise": 7.66279
+      },
+      "shift": -1.23904
+    },
+    {
+      "at_ms": 292,
+      "easing": "linear",
+      "both": {
+        "rise": 9.84014
+      },
+      "shift": -8.20666
+    },
+    {
+      "at_ms": 340,
+      "easing": "linear",
+      "both": {
+        "rise": 10.38825
+      },
+      "shift": -9.3925
+    },
+    {
+      "at_ms": 380,
+      "easing": "linear",
+      "both": {
+        "rise": 10.73998
+      },
+      "shift": -9.9275
+    },
+    {
+      "at_ms": 448,
+      "easing": "linear",
+      "both": {
+        "rise": 10.99978
+      },
+      "shift": -10
+    },
+    {
+      "at_ms": 516,
+      "easing": "linear",
+      "both": {
+        "rise": 10.76799
+      },
+      "shift": -10
+    },
+    {
+      "at_ms": 752,
+      "easing": "linear",
+      "both": {
+        "rise": 8.14478
+      },
+      "shift": -10
+    },
+    {
+      "at_ms": 880,
+      "easing": "linear",
+      "both": {
+        "rise": 7.31662
+      },
+      "shift": -10
+    },
+    {
+      "at_ms": 1400,
+      "easing": "linear",
+      "both": {
+        "rise": 7.00002
+      },
+      "shift": -10
+    }
+  ],
+  "color": "#A2F8E8"
+}

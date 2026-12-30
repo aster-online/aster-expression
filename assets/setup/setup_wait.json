@@ -2,13 +2,13 @@
   "version": 1,
   "group": "setup",
   "id": "setup_wait",
-  "title": "等待配置",
+  "title": "Wi-Fi setup",
   "class_id": null,
   "requires_classifier": false,
   "duration_ms": 0,
-  "source": "配网页",
-  "example": "等待用户操作",
-  "trigger": "配网等待页或 USB 维护页。",
-  "visual": "缩小双眼置于页面上半部。",
-  "limit": "切页即退，给说明文字和按钮留位。"
+  "source": "Setup screen",
+  "example": "Waiting for a setup method",
+  "trigger": "The local setup page opens.",
+  "visual": "Small curious eyes leave space for setup options.",
+  "limit": "Host screen simulation. Controls do not connect to a device."
 }

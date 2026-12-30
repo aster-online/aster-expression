@@ -2,41 +2,41 @@
   {
     "id": "neutral",
     "class_id": 0,
-    "title": "自然"
+    "title": "Neutral"
   },
   {
     "id": "happy",
     "class_id": 1,
-    "title": "开心"
+    "title": "Happy"
   },
   {
     "id": "caring",
     "class_id": 2,
-    "title": "关心"
+    "title": "Caring"
   },
   {
     "id": "surprised",
     "class_id": 3,
-    "title": "惊讶"
+    "title": "Surprised"
   },
   {
     "id": "curious",
     "class_id": 4,
-    "title": "好奇"
+    "title": "Curious"
   },
   {
     "id": "shy",
     "class_id": 5,
-    "title": "害羞"
+    "title": "Shy"
   },
   {
     "id": "proud",
     "class_id": 6,
-    "title": "得意"
+    "title": "Proud"
   },
   {
     "id": "sad",
     "class_id": 7,
-    "title": "委屈"
+    "title": "Sheepish"
   }
 ]

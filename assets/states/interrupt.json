@@ -2,13 +2,13 @@
   "version": 1,
   "group": "states",
   "id": "interrupt",
-  "title": "打断",
+  "title": "Interrupted",
   "class_id": null,
   "requires_classifier": false,
   "duration_ms": 180,
-  "source": "本机",
-  "example": "用户插话或按下停止键",
-  "trigger": "确认插话或停止播放。",
-  "visual": "立即清除旧表情，眼睛短促一收再睁开。",
-  "limit": "直接进入聆听或结束，不阻塞停播。"
+  "source": "Session",
+  "example": "You cut in during an answer",
+  "trigger": "A voice or button interruption stops playback.",
+  "visual": "A quick blink clears the last expression.",
+  "limit": "Stop audio immediately, independently of the blink."
 }

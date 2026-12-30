@@ -2,13 +2,13 @@
   "version": 1,
   "group": "notifications",
   "id": "rest",
-  "title": "休息提醒",
+  "title": "Stretch break",
   "class_id": null,
   "requires_classifier": false,
   "duration_ms": 5000,
-  "source": "通知",
-  "example": "该活动一下了",
-  "trigger": "收到 break，对应固件 rest。",
-  "visual": "双眼慢慢伸展，配小太阳。",
-  "limit": "被通话或维护打断时让位。"
+  "source": "Notification",
+  "example": "Time to stretch",
+  "trigger": "A scheduled break begins.",
+  "visual": "The eyes stretch open beside a turning sun.",
+  "limit": "Yield to an incoming call or maintenance screen."
 }

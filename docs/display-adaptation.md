@@ -1,43 +1,41 @@
-# 屏幕适配
+# Display profiles
 
-同一个 `connecting` 场景在所有屏幕上都保留一大一小两只眼。转圈是独立提示，跟随可用角落。圆屏顶部窄，状态栏要内收。竖屏多出的高度留给提示，眼睛保持原比例。缺口会迫使整对眼睛偏离物理中心。
+Select geometry independently of skin and [hardware budgets](../assets/capabilities). Profiles use upright logical pixels with the origin at the upper left. Rectangles use `[x,y,width,height]` with exclusive right and bottom edges. Drivers handle rotation, mirroring, offsets, row stride, color order and alignment.
 
-![五种屏幕的连接状态](display-profiles.png)
-
-## 三个坐标空间
-
-1. **表情空间**。以双眼中点为原点，眼睛活动设计框为 248 × 142。初始左右眼中心偏移分别为 −65 和 +65，常态眼宽 86、高 96。连接时左右眼高约 77 和 108。在这个空间做插值、眨眼、视线移动与呼吸。
-2. **显示空间**。以人眼所见的正向屏幕左上角为原点，向右和向下为正。每个配置指定整数像素宽高和四块独立区域。矩形用 `[x,y,width,height]`，包含左上边，不包含右下边。以像素中心判断圆角可见性。
-3. **驱动空间**。适配层映射到物理旋转、镜像、屏幕偏移、颜色排列、行跨度和 DMA 对齐。装配方向变化后先定义正向布局，驱动只做一次方向变换。
-
-[K151 参考配置](../assets/displays/k151.json) 的眼区为 `[36,48,248,142]`。计算 `scale = min(slot.width / 248, slot.height / 142)`，将左右偏移乘同一比例加到眼区中心。结果为 (95,119) 和 (225,119)。宽、高、圆角、视线和位移一起缩放，最后绘制时再取整。布局头文件只接受已校验的矩形。
-
-## 四块安全区域
-
-| 区域 | 归属 | 样式约束 |
+| Profile | Dimensions | Outline |
 |---|---|---|
-| `face` | 引擎 | 包含眼型和运动的完整范围，双眼配对移动，禁止把注视偏移推到边缘之外 |
-| `indicator` | 引擎 | 转圈、思考点或通知小图标独占，优先眼睛右上方，不能盖眼、挡电量或在两眼下方形成嘴 |
-| `status` | 设备 | 信号、电池等常驻信息，可缩短并移动到可见区域 |
-| `caption` | 设备 | 量字宽后使用短标题，必要时省略或换页，文字最后绘制，独立裁剪 |
+| [K151](../assets/displays/k151.json) | 320 × 240 | Landscape |
+| [Square](../assets/displays/square.json) | 240 × 240 | Square |
+| [Round](../assets/displays/round.json) | 240 × 240 | Circle |
+| [Portrait](../assets/displays/portrait.json) | 172 × 320 | Rounded rectangle |
+| [Cutout](../assets/displays/cutout.json) | 320 × 240 | Rounded rectangle with two rectangular exclusions |
 
-配置是设计者确认过的固定排版，可在构建时选择。校验整个区域的每一个像素，四区两两不得重叠。当前最小眼区比例 0.5 是首版设计阈值，遇到更小屏幕时先设计紧凑版。槽位通过校验不保证任意字体或动态轨迹都合适，仍需检查实际绘制边界。
+![Connecting across five panels](display-profiles.png)
 
-## 已提供的配置
+## Geometry
 
-| 配置 | 逻辑分辨率 | 处理方式 |
-|---|---|---|
-| [k151](../assets/displays/k151.json) | 320 × 240 | 保留原有眼距，转圈放在电量下方 |
-| [square](../assets/displays/square.json) | 240 × 240 | 眼区等比缩放，上下留白 |
-| [round](../assets/displays/round.json) | 240 × 240 | 按圆计算每行可见范围，短标题和状态栏内收 |
-| [portrait](../assets/displays/portrait.json) | 172 × 320 | 圆角竖屏，眼高随宽度缩放 |
-| [cutout](../assets/displays/cutout.json) | 320 × 240 | 顶部凹槽和右侧开口分别避让，眼区左移 |
+Scale the 248 × 142 design area uniformly to fit the face slot. The K151 slot `[27,48,266,142]` places eye centers at (95,119) and (225,119). At rest each eye is 86 pixels wide, leaving 25 pixels of horizontal travel on either side. [Layout](../engine/src/layout/Layout.cpp) computes rotated bounds, preserves a three-unit gap, scales oversized poses together and maps gaze to the remaining travel.
 
-当前支持矩形、圆、圆角矩形外轮廓，并扣除任意多个矩形遮挡，包含内部孔洞。外壳遮边、摄像头和缺口均可用保守外接矩形预留。对任意曲线、分离屏和多边形，后续扩展为离线生成的逐行可见区间，每行允许多段。布局验证、Studio 和固件共用同一掩码版本。首版未实现任意轮廓导入和自动排版。
+The validator checks four disjoint visible slots. `face` covers eye travel. `indicator` holds corner effects such as the connecting spinner. `status` holds signal and battery. `caption` holds glyph coverage. Optional `artwork` contains the first two slots and stays clear of the latter two. Without artwork, compact effects fit local bounds. The current minimum face scale is 0.5.
 
-## 新增一块屏幕
+## Display options
 
-1. 测量装配后真实可见范围。复制相近的 `assets/displays/*.json`，文件名与 id 一致，设置轮廓、半径、遮挡。圆屏要求宽高相同且等于两倍半径。
-2. 先预留文字和状态栏，选连续的眼区，再放角标。空间不够先减装饰、缩标题、收视线幅度，再等比缩眼。仍不足则切专用页面。扫码与结果页单独布局，保留二维码静区。
-3. 运行 `python tools/validate_assets.py` 和单元测试。运行 `python tools/generate_preview.py --display round` 输出 `build/round.png`，将 round 替换为新配置的 id。当前示意图使用默认英文字体。
-4. 后续接入时对所有关键帧、插值中间帧和极端视线做像素越界检查。验证中文长标题、上下边界、旋转、打断与脏区回收。上板复核外壳遮挡、最小字号、亮度和刷新。
+[DisplayOptions](../engine/include/aster/Display.hpp) selects the layers independently of readings. The default draws eyes and their decorations. Set `decorations=false` to remove the accents while keeping the eye motion. Signal, battery and caption default to hidden. A border width of zero disables the stroke. The compositor accepts 1–5 px strokes in RGB24, quantized to RGB565. Set both width and corner radius to zero for the native outline. A requested radius of up to 36 px can increase rounding. It cannot expose hidden pixels on a physical panel. The frame follows cutouts.
+
+Supply `Status` with 0–4 signal bars, 0–100 percent charge and an optional row-major 8-bit opacity mask exactly the size of the caption slot. Negative values hide unknown readings. Missing or short text buffers suppress the caption. The host shapes and fits text. The compositor applies the ink color and mask. Optional output alpha requires one byte per tile pixel.
+
+## Setup pages
+
+The host takes over the entire page. Studio reads optional `setup.wait`, `setup.qr` and `setup.result` rectangles from each display profile. The validator checks for overlaps, a square code region and at least two pixels of clearance from the panel edge and cutouts. The eye shell includes the orange dot. Its border never extends around the screen. The code symbol has no payload and stays fixed as the eyes move.
+
+| Profile | Layout in Studio |
+|---|---|
+| K151 | A 110 × 78 avatar on entry and confirmation, and a 70 × 50 avatar beside the 198 px code |
+| Portrait | Stacked 44 px buttons on entry, a centered 148 px code and two 40 px buttons below |
+| Square | Compact header above a centered 144 px code |
+| Round | A centered avatar and 128 px code, with the action row inset from the curved edge |
+| Cutout | Title left of the top notch, 168 px code on the left, actions clear of the right cutout |
+
+All setup pages use the same 110:78 shell proportions, rounded to whole pixels. The entry and confirmation pages share a size, with a smaller avatar next to the stationary code. These are host layout proposals. The current K151 firmware uses its original 184 × 84 and 97 × 55 shells. The native face engine yields all three pages to the host.
+
+When adding a profile, validate and regenerate the catalog, then run native, browser and on-panel checks. Review moving bounds, long labels, missing glyphs, bezel occlusion and partial refresh. See [integration](integration.md) for the legacy canvas.

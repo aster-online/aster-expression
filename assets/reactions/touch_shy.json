@@ -2,13 +2,13 @@
   "version": 1,
   "group": "reactions",
   "id": "touch_shy",
-  "title": "连摸害羞",
+  "title": "Blushing",
   "class_id": null,
   "requires_classifier": false,
   "duration_ms": 2000,
-  "source": "触摸",
-  "example": "短时间内连续触摸三次",
-  "trigger": "触发固件 shy 反应。",
-  "visual": "复用害羞表情，视线向旁边躲开。",
-  "limit": "触摸结束后按本机定时退出。"
+  "source": "Device",
+  "example": "Three quick taps",
+  "trigger": "Repeated taps arrive within a short interval.",
+  "visual": "A sideways glance brings a blush to both cheeks.",
+  "limit": "This is a local touch reaction."
 }

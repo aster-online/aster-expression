@@ -1,0 +1,88 @@
+{
+  "version": 2,
+  "id": "done",
+  "repeat": false,
+  "decoration": "check",
+  "breathing": true,
+  "blink": true,
+  "pose": {
+    "both": {
+      "height": 0.61458,
+      "radius": 0.98305,
+      "curvature": 0.92
+    }
+  },
+  "keyframes": [
+    {
+      "at_ms": 0,
+      "easing": "linear",
+      "both": {
+        "rise": -3.25443
+      }
+    },
+    {
+      "at_ms": 96,
+      "easing": "linear",
+      "both": {
+        "rise": -4.27522
+      }
+    },
+    {
+      "at_ms": 256,
+      "easing": "linear",
+      "both": {
+        "rise": -8.28747
+      }
+    },
+    {
+      "at_ms": 320,
+      "easing": "linear",
+      "both": {
+        "rise": -9
+      }
+    },
+    {
+      "at_ms": 384,
+      "easing": "linear",
+      "both": {
+        "rise": -8.28747
+      }
+    },
+    {
+      "at_ms": 500,
+      "easing": "linear",
+      "both": {
+        "rise": -5.20728
+      }
+    },
+    {
+      "at_ms": 560,
+      "easing": "linear",
+      "both": {
+        "rise": -4.01408
+      }
+    },
+    {
+      "at_ms": 624,
+      "easing": "linear",
+      "both": {
+        "rise": -3.34625
+      }
+    },
+    {
+      "at_ms": 712,
+      "easing": "linear",
+      "both": {
+        "rise": -3.05229
+      }
+    },
+    {
+      "at_ms": 5000,
+      "easing": "linear",
+      "both": {
+        "rise": -3
+      }
+    }
+  ],
+  "color": "#84F5DD"
+}

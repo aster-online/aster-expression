@@ -2,13 +2,13 @@
   "version": 1,
   "group": "states",
   "id": "offline",
-  "title": "离线",
+  "title": "Offline",
   "class_id": null,
   "requires_classifier": false,
   "duration_ms": 0,
-  "source": "本机",
-  "example": "服务器连接已断开",
-  "trigger": "设备长连接断开。",
-  "visual": "蓝灰低位眼，划线云朵保持可见。",
-  "limit": "重连成功退出，清除断开前的语义事件。"
+  "source": "Session",
+  "example": "Server disconnected",
+  "trigger": "The connection to the gateway drops.",
+  "visual": "Blue-gray eyes lower under a crossed-out cloud.",
+  "limit": "Clear old cues on reconnect."
 }

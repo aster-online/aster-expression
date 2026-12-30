@@ -1,3 +1,3 @@
-# studio/src/editor
+# Editor
 
-编辑单个场景、轨道和屏幕安全区域。导出前运行契约检查。
+Reserved for authoring scenes, keyframes and safe areas with contract checks before export.

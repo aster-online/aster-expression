@@ -1,3 +1,3 @@
-# studio/src/timeline
+# Playback
 
-支持关键帧拖动、插值与过渡预览，时间单位统一为毫秒。
+Scrub to a millisecond, replay individual tracks or run the scripted dialogue. Editing is planned.

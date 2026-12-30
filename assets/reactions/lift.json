@@ -2,13 +2,13 @@
   "version": 1,
   "group": "reactions",
   "id": "lift",
-  "title": "被抱起",
+  "title": "Lifted",
   "class_id": null,
   "requires_classifier": false,
   "duration_ms": 2000,
-  "source": "惯性",
-  "example": "检测到明显的加速度变化",
-  "trigger": "固件判定 lift。",
-  "visual": "双眼轻轻上浮，出现向上箭头。",
-  "limit": "回稳后退出，连续晃动转为晕眩。"
+  "source": "Device",
+  "example": "Aster is picked up",
+  "trigger": "The accelerometer detects a sudden lift.",
+  "visual": "Curious eyes float upward between arrows.",
+  "limit": "Repeated shaking can trigger Dizzy."
 }

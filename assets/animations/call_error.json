@@ -1,0 +1,33 @@
+{
+  "version": 2,
+  "id": "call_error",
+  "repeat": false,
+  "decoration": "alert",
+  "breathing": true,
+  "blink": true,
+  "pose": {
+    "both": {
+      "cut": 13,
+      "rise": 6
+    },
+    "left": {
+      "height": 0.66667,
+      "radius": 0.90625
+    },
+    "right": {
+      "height": 0.75,
+      "radius": 0.80556
+    }
+  },
+  "keyframes": [
+    {
+      "at_ms": 0,
+      "easing": "linear"
+    },
+    {
+      "at_ms": 1600,
+      "easing": "linear"
+    }
+  ],
+  "color": "#91B0CA"
+}

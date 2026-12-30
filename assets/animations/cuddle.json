@@ -1,0 +1,82 @@
+{
+  "version": 2,
+  "id": "cuddle",
+  "repeat": false,
+  "decoration": "heart",
+  "breathing": true,
+  "blink": true,
+  "pose": {
+    "both": {
+      "width": 0.9186,
+      "height": 0.40625,
+      "radius": 1,
+      "curvature": 1
+    }
+  },
+  "keyframes": [
+    {
+      "at_ms": 0,
+      "easing": "linear",
+      "both": {
+        "rise": -0.65375
+      }
+    },
+    {
+      "at_ms": 188,
+      "easing": "linear",
+      "both": {
+        "rise": -1.905
+      }
+    },
+    {
+      "at_ms": 520,
+      "easing": "linear",
+      "both": {
+        "rise": -5.36904
+      }
+    },
+    {
+      "at_ms": 676,
+      "easing": "linear",
+      "both": {
+        "rise": -5.99893
+      }
+    },
+    {
+      "at_ms": 824,
+      "easing": "linear",
+      "both": {
+        "rise": -5.33689
+      }
+    },
+    {
+      "at_ms": 1148,
+      "easing": "linear",
+      "both": {
+        "rise": -1.94147
+      }
+    },
+    {
+      "at_ms": 1332,
+      "easing": "linear",
+      "both": {
+        "rise": -0.68907
+      }
+    },
+    {
+      "at_ms": 1564,
+      "easing": "linear",
+      "both": {
+        "rise": -0.11589
+      }
+    },
+    {
+      "at_ms": 2000,
+      "easing": "linear",
+      "both": {
+        "rise": -0.00096
+      }
+    }
+  ],
+  "color": "#84F5DD"
+}

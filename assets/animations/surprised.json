@@ -1,0 +1,137 @@
+{
+  "version": 2,
+  "id": "surprised",
+  "repeat": false,
+  "decoration": "rays",
+  "breathing": true,
+  "blink": true,
+  "pose": {
+    "both": {
+      "width": 1.04651,
+      "radius": 1
+    }
+  },
+  "keyframes": [
+    {
+      "at_ms": 0,
+      "easing": "linear",
+      "both": {
+        "height": 1.03676,
+        "rise": -6.31758
+      }
+    },
+    {
+      "at_ms": 28,
+      "easing": "linear",
+      "both": {
+        "height": 1.04406,
+        "rise": -6.73798
+      }
+    },
+    {
+      "at_ms": 52,
+      "easing": "linear",
+      "both": {
+        "height": 1.05482,
+        "rise": -7.35755
+      }
+    },
+    {
+      "at_ms": 80,
+      "easing": "linear",
+      "both": {
+        "height": 1.0733,
+        "rise": -8.42233
+      }
+    },
+    {
+      "at_ms": 144,
+      "easing": "linear",
+      "both": {
+        "height": 1.12386,
+        "rise": -11.33457
+      }
+    },
+    {
+      "at_ms": 164,
+      "easing": "linear",
+      "both": {
+        "height": 1.13303,
+        "rise": -11.86229
+      }
+    },
+    {
+      "at_ms": 180,
+      "easing": "linear",
+      "both": {
+        "height": 1.13542,
+        "rise": -12
+      }
+    },
+    {
+      "at_ms": 196,
+      "easing": "linear",
+      "both": {
+        "height": 1.13303,
+        "rise": -11.86229
+      }
+    },
+    {
+      "at_ms": 216,
+      "easing": "linear",
+      "both": {
+        "height": 1.12386,
+        "rise": -11.33457
+      }
+    },
+    {
+      "at_ms": 284,
+      "easing": "linear",
+      "both": {
+        "height": 1.0703,
+        "rise": -8.24952
+      }
+    },
+    {
+      "at_ms": 312,
+      "easing": "linear",
+      "both": {
+        "height": 1.0527,
+        "rise": -7.23535
+      }
+    },
+    {
+      "at_ms": 340,
+      "easing": "linear",
+      "both": {
+        "height": 1.04147,
+        "rise": -6.58847
+      }
+    },
+    {
+      "at_ms": 372,
+      "easing": "linear",
+      "both": {
+        "height": 1.03493,
+        "rise": -6.21184
+      }
+    },
+    {
+      "at_ms": 452,
+      "easing": "linear",
+      "both": {
+        "height": 1.03138,
+        "rise": -6.00731
+      }
+    },
+    {
+      "at_ms": 950,
+      "easing": "linear",
+      "both": {
+        "height": 1.03125,
+        "rise": -6
+      }
+    }
+  ],
+  "color": "#BAFBFF"
+}

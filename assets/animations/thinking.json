@@ -1,0 +1,63 @@
+{
+  "version": 2,
+  "id": "thinking",
+  "repeat": true,
+  "decoration": "dots",
+  "breathing": true,
+  "blink": true,
+  "pose": {
+    "both": {
+      "rise": -10
+    },
+    "left": {
+      "height": 0.79167,
+      "radius": 0.84211
+    },
+    "right": {
+      "height": 0.85417,
+      "radius": 0.78049
+    }
+  },
+  "keyframes": [
+    {
+      "at_ms": 0,
+      "easing": "linear",
+      "shift": 8
+    },
+    {
+      "at_ms": 452,
+      "easing": "linear",
+      "shift": 10.5153
+    },
+    {
+      "at_ms": 812,
+      "easing": "linear",
+      "shift": 10.93054
+    },
+    {
+      "at_ms": 1124,
+      "easing": "linear",
+      "shift": 9.86012
+    },
+    {
+      "at_ms": 1804,
+      "easing": "linear",
+      "shift": 5.79187
+    },
+    {
+      "at_ms": 2140,
+      "easing": "linear",
+      "shift": 5.00003
+    },
+    {
+      "at_ms": 2456,
+      "easing": "linear",
+      "shift": 5.68781
+    },
+    {
+      "at_ms": 2856,
+      "easing": "linear",
+      "shift": 8
+    }
+  ]
+}

@@ -2,13 +2,13 @@
   "version": 1,
   "group": "reactions",
   "id": "tickle",
-  "title": "挠痒",
+  "title": "Tickled",
   "class_id": null,
   "requires_classifier": false,
   "duration_ms": 1700,
-  "source": "触摸",
-  "example": "手指划过头顶",
-  "trigger": "触摸横跨两侧。",
-  "visual": "眯眼快速笑动，两侧各有一对小短线。",
-  "limit": "触摸结束后按本机定时退出。"
+  "source": "Device",
+  "example": "A finger strokes the top of the head",
+  "trigger": "The touch sensor detects a stroke.",
+  "visual": "Smiling eyes wiggle between tiny golden strokes.",
+  "limit": "Return to rest when the touch ends."
 }

@@ -2,13 +2,13 @@
   "version": 1,
   "group": "notifications",
   "id": "fail",
-  "title": "构建失败",
+  "title": "Build failed",
   "class_id": null,
   "requires_classifier": false,
   "duration_ms": 5000,
-  "source": "通知",
-  "example": "构建失败",
-  "trigger": "收到 fail。",
-  "visual": "眼睛收低，橙色叉号。",
-  "limit": "被通话或维护打断时让位。"
+  "source": "Notification",
+  "example": "The build failed",
+  "trigger": "A build returns an error.",
+  "visual": "The eyes lower under an amber cross.",
+  "limit": "Yield to an incoming call or maintenance screen."
 }

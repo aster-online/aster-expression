@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "amber",
+  "width": 78,
+  "height": 86,
+  "radius": 1,
+  "spacing": 124,
+  "primary": "#FFBF66",
+  "accent": "#FF829C",
+  "indicator": "#FFDE94",
+  "use_accent": true
+}

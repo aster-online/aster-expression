@@ -1,3 +1,3 @@
-# assets/decorations
+# Vector details
 
-独立装饰轨道预留。连接转圈和思考点使用 indicator 区域，状态退出时清除。
+[Effects.cpp](../../engine/src/renderer/Effects.cpp) animates corner motifs and positions cheek accents relative to the eyes. Update the schema, enum and reference frames together when adding an effect.

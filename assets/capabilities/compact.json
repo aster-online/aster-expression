@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "compact",
+  "pixel_format": "RGB565",
+  "partial_refresh": false,
+  "max_fps": 20,
+  "max_buffer_bytes": 1024,
+  "frame_budget_us": 10000
+}

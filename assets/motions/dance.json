@@ -2,13 +2,13 @@
   "version": 1,
   "group": "motions",
   "id": "dance",
-  "title": "跳舞",
+  "title": "Dance",
   "class_id": null,
   "requires_classifier": false,
   "duration_ms": 0,
-  "source": "动作",
-  "example": "舞蹈动作执行中",
-  "trigger": "收到本机 dance 节拍。",
-  "visual": "笑眼踩拍，交替上抬，音符轻跳。",
-  "limit": "动作结束、取消或保护触发时退出。"
+  "source": "Motion controller",
+  "example": "A dance is in progress",
+  "trigger": "The controller confirms a dance.",
+  "visual": "Smiling eyes alternate heights to a beat beside a note.",
+  "limit": "The preview is silent and sends no motor commands."
 }

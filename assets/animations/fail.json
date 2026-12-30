@@ -1,0 +1,27 @@
+{
+  "version": 2,
+  "id": "fail",
+  "repeat": false,
+  "decoration": "cross",
+  "breathing": true,
+  "blink": true,
+  "pose": {
+    "both": {
+      "height": 0.71875,
+      "radius": 0.84058,
+      "cut": 12,
+      "rise": 1
+    }
+  },
+  "keyframes": [
+    {
+      "at_ms": 0,
+      "easing": "linear"
+    },
+    {
+      "at_ms": 5000,
+      "easing": "linear"
+    }
+  ],
+  "color": "#91B0CA"
+}

@@ -1,3 +1,3 @@
-# engine/src/animation
+# Timeline
 
-Timeline、Keyframe 和 Easing 按单调毫秒时间采样。首个输入见 assets/animations/connecting.json。
+Timeline.cpp samples resolved skin and pose values at monotonic millisecond offsets. Repeating tracks must match at both endpoints.

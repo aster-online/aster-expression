@@ -1,23 +1,22 @@
-# 表情与事件规范 v1
+# Scenes v1 and animations v2
 
-[图鉴与原始设计说明](prototypes/k151/README.md) 记录 45 项设计和审美取舍。版本化资产以 `assets/<group>/<id>.json` 为准，原型目录只作历史对照。抽取到自动化工具的标签顺序以 [labels.json](../schema/labels.json) 为准。
+The [historical prototype](prototypes/k151/README.md) records design decisions. Editable scenes live under `assets/<group>/<id>.json`. Each has one [matching track](../assets/animations). The [label order](../schema/labels.json) is stable across locales.
 
-| 组 | 数量 | 谁触发 | 范围 |
-|---|---:|---|---|
-| emotions | 8 | 可选语义分类或明确选择 | 自然、开心、关心、惊讶、好奇、害羞、得意、委屈 |
-| states | 12 | 本机通话与系统状态 | 待机、连接、听、想、说、打断、结束、播报、静音、离线、通话错误、音频错误 |
-| reactions | 9 | 传感器及电源事件 | 招呼、触摸、抬起、晃动、睡眠、低电量、充电等 |
-| motions | 4 | 已确认的动作事件 | 点头、摇头、环视、跳舞时配合显示 |
-| notifications | 9 | 明确的通知类型 | 任务、构建、服务、会议、专注、休息、简报和消息 |
-| setup | 3 | 设备配网流程 | 等待、扫码和结果页面 |
+| Group | Count | Source |
+|---|---:|---|
+| emotions | 8 | Semantic cue or explicit selection |
+| states | 12 | Local call and system state |
+| reactions | 9 | Touch, movement and power events |
+| motions | 4 | Confirmed nod, shake, survey or dance |
+| notifications | 10 | Typed notifications including separate alarm and meeting cues |
+| setup | 3 | Host-owned setup pages |
 
-## 设计稿与轨道
+The [scene schema](../schema/expression.schema.json) includes human-readable trigger, appearance and exit guidance. A duration of zero leaves the lifetime to state or action events. Neutral clears the semantic overlay. Only emotions have class IDs and classifier routing.
 
-- [场景规范](../schema/expression.schema.json) 中 `trigger` 描述进入条件，`visual` 描述视觉，`limit` 描述退出或禁用条件。这三个字段由人评审，不能直接解释执行。
-- `duration_ms` 是建议持续时间。0 由状态或动作结束事件决定。自然标签 0 表示立即撤销语义覆盖。分类组之外的场景必须满足 `class_id=null` 和 `requires_classifier=false`。
-- [轨道样例](../assets/animations/connecting.json) 以相同 id 关联设计稿。`at_ms` 从 0 严格递增，开合 0 到 1 映射到该姿态允许的眼高，x、y 在 −1 到 1 之间表示剩余可移动距离的比例。到达关键帧使用其 easing。连接样例以 108 为基准眼高，只演示大小眼和呼吸。
-- 轨道长度与事件寿命分离。持续场景可循环，打断和状态退出直接撤销，单次反应不因帧率变低而延长。装饰、颜色和性格参数随后单独扩展。
+## Tracks
 
-## 视觉评审底线
+Each [v2 track](../schema/animation.schema.json) defines an ID, repeat policy, optional color, decoration, default pose and 2–64 keyframes. Times increase strictly from zero to at most 60 seconds. Interpolate using the destination frame's linear or default smoothstep easing. Loop endpoints must match. A one-shot holds its final pose until the event expires.
 
-双眼是主体，不加嘴。思考点放右眼上方，连接时保留疑惑眼与独立转圈。说话只对当前表情做轻微调制。通知不得遮盖上下文字。扫码结果页可以完全退出绘眼。每项需要看静态辨识、进入与退出、时间连贯、语境贴切和误触发后果。
+Resolve each eye independently from skin defaults, pose for both eyes, pose per eye, frame for both and finally frame per eye. Omitted properties resolve afresh on each keyframe. Width, height, corner radius, eyelids, curvature, opacity, tint and axis scale shape the contour. Gaze and spacing position the pair. Shift and rise use design pixels. Close, cut, breathing and blinking animate the lids and pose.
+
+[Happy](../assets/animations/happy.json) uses curved eyes with two lifts. [Connecting](../assets/animations/connecting.json) keeps asymmetric eyes visible beneath a corner spinner. Review each scene for recognition, transitions, motion continuity and context. Keep thinking dots above the eyes and notifications clear of text. Setup pages can yield the entire surface.

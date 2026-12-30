@@ -1,0 +1,31 @@
+{
+  "version": 2,
+  "id": "server",
+  "repeat": false,
+  "decoration": "server",
+  "breathing": true,
+  "blink": true,
+  "pose": {
+    "both": {
+      "rise": -3
+    },
+    "left": {
+      "height": 0.79167,
+      "radius": 0.84211
+    },
+    "right": {
+      "height": 0.96875,
+      "radius": 0.74419
+    }
+  },
+  "keyframes": [
+    {
+      "at_ms": 0,
+      "easing": "linear"
+    },
+    {
+      "at_ms": 5000,
+      "easing": "linear"
+    }
+  ]
+}

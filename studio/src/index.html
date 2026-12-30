@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src data: blob:">
+<title>Aster Studio · Expression Gallery</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand"><i></i>Aster Studio</div><span class="subtitle" data-msg="title">Expression Gallery</span>
+  <div class="grow"></div>
+  <span id="ready" role="status">Loading WASM</span>
+  <button id="demo" class="primary"></button>
+</div></header>
+<div id="error" role="alert" hidden></div>
+<main class="wrap">
+  <section id="player" class="card" aria-label="Preview">
+    <div class="toolbar">
+      <label class="select"><span data-icon="monitor"></span><select id="panel" aria-label="Display"></select><span data-icon="down"></span></label>
+      <label class="select"><i id="swatch"></i><select id="skin" aria-label="Skin"></select><span data-icon="down"></span></label>
+      <div class="grow"></div>
+      <button id="settings" class="icon" data-icon="sliders" aria-haspopup="dialog"></button>
+      <button id="expand" class="icon" data-icon="expand"></button>
+    </div>
+    <div class="stage"><canvas id="screen" width="320" height="240" aria-label="Expression preview"></canvas></div>
+    <div class="scrub">
+      <input type="range" id="seek" min="0" max="1600" value="0" step="1" aria-label="Timeline">
+      <output id="time" for="seek">0.00 / 1.60 s</output>
+    </div>
+    <div class="transport">
+      <button id="replay" class="icon" data-icon="restart"></button>
+      <button id="prev" class="icon" data-icon="prev"></button>
+      <button id="play" class="icon"></button>
+      <button id="next" class="icon" data-icon="next"></button>
+      <button id="loop" class="icon" data-icon="loop" aria-pressed="true"></button>
+      <span class="divider"></span>
+      <label class="select speed"><select id="speed" aria-label="Speed">
+        <option value=".25">0.25×</option><option value=".5">0.5×</option><option selected value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option>
+      </select><span data-icon="down"></span></label>
+    </div>
+  </section>
+  <section id="library" class="card">
+    <div class="row library-head">
+      <h1 data-msg="library">Library</h1><span id="count"></span>
+      <label class="search"><span data-icon="search"></span><input type="search" id="search" autocomplete="off" spellcheck="false"></label>
+    </div>
+    <nav id="tabs" aria-label="Categories"></nav>
+    <label id="previewLocale" class="row">
+      <span data-msg="displayLanguage"></span>
+      <select id="previewLanguage">
+        <option value="" data-msg="followStudio"></option>
+        <option value="en">English</option><option value="zh">简体中文</option>
+        <option value="ja">日本語</option><option value="ko">한국어</option>
+        <option value="es">Español</option>
+      </select>
+    </label>
+    <div id="grid"></div>
+    <div id="empty" hidden><p data-msg="empty"></p><button id="clear" data-msg="clear"></button></div>
+    <article id="info" aria-live="polite">
+      <div class="row heading"><h2 id="name"></h2><code id="key"></code><span id="source"></span></div>
+      <p id="quote"></p>
+      <dl><dt data-msg="trigger"></dt><dd id="trigger"></dd><dt data-msg="motion"></dt><dd id="motion"></dd></dl>
+    </article>
+  </section>
+</main>
+<footer><div class="wrap bar">
+  <div id="shortcuts"><span data-msg="shortcuts"></span><kbd>Space</kbd><span data-msg="toggle"></span><kbd>←</kbd><span data-msg="prev"></span><kbd>→</kbd><span data-msg="next"></span></div>
+  <div class="grow"></div>
+  <label class="language"><span data-icon="globe"></span><select aria-label="Language" id="lang"><option value="en">English</option><option value="zh">简体中文</option></select><span data-icon="down"></span></label>
+</div></footer>
+<dialog id="options" aria-labelledby="settings-heading">
+  <div class="row"><h2 id="settings-heading" data-msg="settings"></h2><div class="grow"></div><button id="close" class="icon" data-icon="close"></button></div>
+  <div class="option"><strong data-msg="overlays"></strong><button id="eyes" data-msg="only"></button></div>
+  <div id="toggles"></div>
+  <label class="option separated"><strong data-msg="border"></strong><input type="checkbox" id="border" role="switch"></label>
+  <fieldset id="borderTools">
+    <label class="option"><span data-msg="color"></span><input id="color" type="color" value="#83efdb"></label>
+    <label class="option"><span data-msg="thickness"></span><input type="range" id="width" min="1" max="5" value="3"><output for="width"></output></label>
+    <label class="option"><span data-msg="radius"></span><input type="range" id="radius" min="0" max="36" value="18"><output for="radius"></output></label>
+  </fieldset>
+  <div class="row dialog-actions"><button id="reset" data-msg="reset"></button><button id="done" class="primary" data-msg="done"></button></div>
+</dialog>
+<script>
+'use strict';
+const catalog=/*CATALOG*/;
+const wasmBase64="__WASM__";
+/*SCRIPT*/
+</script>
+</body>
+</html>

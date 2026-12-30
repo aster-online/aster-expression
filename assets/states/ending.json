@@ -2,13 +2,13 @@
   "version": 1,
   "group": "states",
   "id": "ending",
-  "title": "结束通话",
+  "title": "Ending call",
   "class_id": null,
   "requires_classifier": false,
   "duration_ms": 0,
-  "source": "本机",
-  "example": "收到通话结束事件",
-  "trigger": "通话进入 ending。",
-  "visual": "平眼轻轻合拢一次，平稳放松。",
-  "limit": "通话释放即退，不等待眨眼完成。"
+  "source": "Session",
+  "example": "The call is ending",
+  "trigger": "The device receives an end-of-call event.",
+  "visual": "Both eyes close softly and relax.",
+  "limit": "Release the call without waiting for the animation."
 }
