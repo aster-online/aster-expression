@@ -1,69 +1,86 @@
-# Aster Expression
+<h1 align="center"><img src="docs/aster-expression.svg" width="100%" alt="Aster Expression"></h1>
 
-**Animated robot eyes for small displays.** Preview a blink, a sideways glance or a ringing alarm in your browser, then render the same motion on an RGB565 display with C++17.
+<p align="center">
+  Animate robot eyes in your browser, then run the same C++17 renderer on an RGB565 display.
+</p>
 
-**[Open Aster Studio ↗](https://aster-online.github.io/aster-expression/)** · [Firmware integration](docs/integration.md) · [Studio guide](studio/README.md) · [简体中文](README.zh-CN.md)
+<p align="center">
+  <a href="https://aster-online.github.io/aster-expression/"><strong>Studio ↗</strong></a> ·
+  <a href="https://aster-online.github.io/aster-expression/#wall/pixel">Wall</a> ·
+  <a href="docs/integration.md">Firmware</a> ·
+  <a href="README.zh-CN.md">简体中文</a>
+</p>
 
-[![Pixel eyes looking curious, smiling at a head pat, waking to an alarm and winking. Open Aster Studio.](docs/pixel-gallery.gif)](https://aster-online.github.io/aster-expression/)
+[![Pixel, Classic and Amber showing curiosity, a head pat, an alarm, pride, surprise and shyness in sync](docs/skins.gif)](https://aster-online.github.io/aster-expression/#curious/pixel)
 
-[Curious](https://aster-online.github.io/aster-expression/#curious) · [Head pat](https://aster-online.github.io/aster-expression/#cuddle) · [Alarm](https://aster-online.github.io/aster-expression/#alarm) · [Proud](https://aster-online.github.io/aster-expression/#proud)
+<p align="center">
+  <a href="https://aster-online.github.io/aster-expression/#wall/pixel"><strong>Pixel</strong> ↗</a>&emsp;
+  <a href="https://aster-online.github.io/aster-expression/#wall/classic"><strong>Classic</strong> ↗</a>&emsp;
+  <a href="https://aster-online.github.io/aster-expression/#wall/amber"><strong>Amber</strong> ↗</a>
+</p>
 
-## Try it in your browser
+## 46 scenes in motion
 
-Studio runs the C++ renderer through WebAssembly. The gallery includes **43 animations** and **3 simulated setup screens**. No account, device or server connection is required after the page loads.
+[Open the wall](https://aster-online.github.io/aster-expression/#wall/pixel) and pause it to compare skins at the same instant. Pick any tile to inspect its timeline. The wall includes **43 engine animations** and **3 simulated setup screens**.
 
-- **Start with Pixel.** The K151 preview opens with solid 8 × 8 cells. Set **Black gap** to **1 px** for a dot-matrix look, or change **Block size** to tune the silhouette.
-- **[Play a conversation](docs/dialogue.gif).** Select **Play dialogue** to see connection, listening, thinking, speech and interruption in 7.4 seconds. Voice energy is simulated. Press Space to pause and drag the timeline to inspect a frame.
-- **[Compare smooth edges](docs/native-frames.png).** Switch to Classic or Amber, choose **Compare** and drag the divider. **Benchmark** times the Vector and SDF renderers in your browser. Measure panel refresh separately on hardware.
-- **Check the fit.** Try the same expression on a round, square, portrait, cutout or K151 screen. Display settings control the frame, status icons, caption and expression details.
+[![Pixel wall with all 46 scenes, from a curious glance to a ringing alarm](docs/pixel-wall.gif)](https://aster-online.github.io/aster-expression/#wall/pixel)
 
-![Connecting on the five bundled display profiles](docs/display-profiles.png)
+<details>
+<summary><strong>Classic</strong> · Show all 46 scenes as a GIF</summary>
 
-## Use the engine
+[![Classic wall with all 46 scenes](docs/classic-wall.gif)](https://aster-online.github.io/aster-expression/#wall/classic)
 
-The native library includes a generated catalog. Build it with CMake 3.18 or newer and a C++17 compiler.
+[Explore the Classic wall ↗](https://aster-online.github.io/aster-expression/#wall/classic)
+
+</details>
+
+<details>
+<summary><strong>Amber</strong> · Show all 46 scenes as a GIF</summary>
+
+[![Amber wall with all 46 scenes](docs/amber-wall.gif)](https://aster-online.github.io/aster-expression/#wall/amber)
+
+[Explore the Amber wall ↗](https://aster-online.github.io/aster-expression/#wall/amber)
+
+</details>
+
+## Try it in Studio
+
+Studio runs the renderer through WebAssembly. After the page loads, it works offline.
+
+- **[Pat the robot’s head](https://aster-online.github.io/aster-expression/#cuddle/pixel)** and watch the heart in the corner. Set **Black gap** to **1 px** to see individual Pixel cells.
+- **[Watch a conversation](docs/dialogue.gif)** with **Play dialogue**. The 7.4-second simulation runs from connection to speech and interruption. Press Space to pause and scrub the timeline.
+- **[Switch displays](https://aster-online.github.io/aster-expression/#connecting/classic)** to see how the connecting animation fits five screen shapes. Toggle the frame, caption, battery and signal independently.
+
+![Connecting on the K151, square, round, portrait and cutout display profiles](docs/display-profiles.png)
+
+## Run it on a robot
+
+Copy [engine/](engine) into your firmware project. For a CMake target named `robot`, add these lines next to the copied directory.
+
+```cmake
+include("${CMAKE_CURRENT_LIST_DIR}/engine/sources.cmake")
+target_sources(robot PRIVATE ${ASTER_EXPRESSION_SOURCES})
+target_include_directories(robot PRIVATE "${ASTER_EXPRESSION_INCLUDE_DIR}")
+target_compile_features(robot PRIVATE cxx_std_17)
+```
+
+Follow the [display example](docs/integration.md) to supply a monotonic clock, a tile buffer and a write callback. The engine handles transitions and partial redraws. Your application handles drivers, networking and pairing.
+
+<details>
+<summary>No hardware handy? Render a frame on your computer</summary>
+
+From the repository root, use CMake 3.18 or newer and a C++17 compiler.
 
 ```sh
 cmake -S . -B build/native
 cmake --build build/native
-ctest --test-dir build/native --output-on-failure
 build/native/aster-preview k151 pixel curious 540 build/curious.ppm
 ```
 
-For an existing CMake project, link the `aster::expression` target or vendor just [engine/](engine) and include [sources.cmake](engine/sources.cmake). Each robot owns its controller and renderer. The host supplies a monotonic clock, a tile buffer and a write callback. The engine handles transitions, drawing and partial updates.
+Open `build/curious.ppm` to see Pixel’s curious look at 540 ms.
 
-[Connect a display](docs/integration.md) · [Event priority and timing](docs/animation-engine.md) · [Display geometry](docs/display-adaptation.md) · [CPU benchmarks](tests/benchmarks/README.md)
+</details>
 
-## Build Studio offline
+---
 
-With Python 3.13 and [uv](https://docs.astral.sh/uv/), run these commands from the repository root.
-
-```sh
-uv venv --python 3.13
-source .venv/bin/activate
-uv pip install -e '.[dev,studio]'
-python tools/build_studio.py
-```
-
-Open `build/studio/Aster-Studio.html` directly in a browser. This file embeds the engine, catalog and interface. Studio starts in English. The footer switches the interface to Chinese. Preview titles and captions also support Japanese, Korean and Spanish.
-
-## Make an expression
-
-Edit a [scene and its animation track](docs/expression-spec.md) under [assets](assets). For new scenes, update [gallery order](studio/src/gallery/order.json) and [translations](locales). Regenerate the catalog before rebuilding either target.
-
-```sh
-python tools/validate_assets.py
-python tools/compile_assets.py
-python -m unittest discover -s tests
-cmake --build build/native
-ctest --test-dir build/native --output-on-failure
-python tools/compare_reference.py --quick
-python tools/build_studio.py
-node tests/integration/wasm.cjs
-```
-
-The final check compares the embedded WASM with the native preview. Run `python tools/generate_preview.py --gallery` to refresh the animated strip above.
-
-[Architecture](docs/architecture.md) · [Visual regression](docs/visual-review.md) · [Roadmap](docs/extensions.md)
-
-Hardware drivers, networking, pairing and emotion inference belong to the host application. The setup screens illustrate layout only.
+[Build Studio offline](studio/README.md#build-studio-offline) · [Create an expression](studio/README.md#make-an-expression) · [Display layouts](docs/display-adaptation.md) · [Vector vs. SDF](studio/README.md#compare-eye-renderers) · [Architecture](docs/architecture.md)

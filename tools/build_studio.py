@@ -67,7 +67,7 @@ def package(data):
                    skins=[data["skins"][key] for key in sorted(data["skins"])],
                    labels=data["labels"])
     html = (SRC / "index.html").read_text()
-    files = ["simulator/wasm.js", "gallery/gallery.js", "timeline/player.js", "simulator/comparison.js", "studio.js"]
+    files = ["simulator/wasm.js", "gallery/gallery.js", "gallery/wall.js", "timeline/player.js", "simulator/comparison.js", "studio.js"]
     script = "\n".join((SRC / name).read_text() for name in files)
     html = html.replace("/*STYLE*/", (SRC / "studio.css").read_text())
     html = html.replace("/*SCRIPT*/", script).replace("/*CATALOG*/", packed(catalog))

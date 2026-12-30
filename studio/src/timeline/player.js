@@ -10,10 +10,12 @@ function stepAt(t){
   return 'listening';
 }
 function duration(){
-  if(state.demo)return 7400;
-  const item=catalog.scenes[indices.get(state.id)];
+  return state.demo ? 7400 : sceneDuration(state.id);
+}
+function sceneDuration(id){
+  const item=catalog.scenes[indices.get(id)];
   return item.duration_ms||({idle:8000,ending:1400,connecting:4600,shake:1700,
-    survey:3491,nod:1700,dance:3140}[state.id]||4600);
+    survey:3491,nod:1700,dance:3140}[id]||4600);
 }
 let lastTick=0,lastPaint=0,lastStep=null;
 function redraw(){
@@ -26,6 +28,7 @@ function redraw(){
   $('time').value=(state.ms/1000).toFixed(2)+' / '+(duration()/1000).toFixed(2)+' s';
 }
 function animate(ts){
+  if($('wall').open){animateWall(ts);requestAnimationFrame(animate);return}
   const dt=lastTick?ts-lastTick:0;
   lastTick=ts;
   if(state.playing){
@@ -66,7 +69,7 @@ function setupPlayer(){
   };
   document.onvisibilitychange=()=>{lastTick=lastPaint=0};
   document.addEventListener('keydown',e=>{
-    if($('options').open || e.metaKey||e.ctrlKey||e.altKey)return;
+    if($('wall').open || $('options').open || e.metaKey||e.ctrlKey||e.altKey)return;
     if(e.key==='Escape' && document.body.classList.contains('expanded')){$('expand').click();return}
     if(e.target.matches('input,select'))return;
     if(e.key==='ArrowRight'||e.key==='ArrowLeft'){

@@ -6,6 +6,7 @@ const defaults={blockSize:8,pixelGap:0,battery:false,caption:false,signal:false,
   color:'#83efdb',width:3,radius:18};
 const style={...defaults};
 const messages={
+  wall:['Expression wall','表情墙'],
   blockSize:['Block size','像素块大小'],pixelGap:['Black gap','黑色间隙'],
   compare:['Compare','对比'],benchmark:['Benchmark','跑分'],cost:['WASM · Mean time per frame','WASM · 平均每帧耗时'],
   sampling:['Measuring…','测量中…'],timingNote:['240 frames each · Excludes display composition and canvas','各 240 帧 · 不含显示合成和画布绘制'],
@@ -33,6 +34,7 @@ const msg=id=>messages[id][state.lang==='zh'?1:0];
 const tabs=[['Expressions','Call states','Interactions','Motion','Alerts','Setup'],
             ['对话表情','通话状态','本机互动','动作配合','通知提示','配网']];
 const icons={
+  wall:'<rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/>',
   timer:'<circle cx="12" cy="14" r="8"/><path d="M12 10v4l3-2M9 2h6m-3 0v4m6 2 2-2"/>',
   monitor:'<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4M7 21h10"/>',
   down:'<path d="m5 9 7 7 7-7"/>',expand:'<path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/>',
@@ -69,6 +71,8 @@ function localize(){
   document.title='Aster Studio · '+msg('title');
   document.querySelectorAll('[data-msg]').forEach(el=>el.textContent=msg(el.dataset.msg));
   $('ready').textContent=msg('ready');
+  $('openWall').setAttribute('aria-label',msg('wall'));
+  $('openWall').title=msg('wall');
   $('search').placeholder=state.lang==='en' && innerWidth<=760?'Search…':msg('search');$('search').setAttribute('aria-label',msg('search'));
   [...$('tabs').children].forEach((el,i)=>el.textContent=tabs[zh?1:0][i]);
   const names=zh?{square:'方屏',round:'圆屏',cutout:'异形屏',portrait:'竖屏'}:
@@ -133,12 +137,16 @@ async function boot(){
   const {instance}=await WebAssembly.instantiate(bytes,{});
   wasm=instance.exports;wasm._initialize();
   document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=svg(el.dataset.icon));
-  const scene=location.hash.slice(1);
+  const [scene,skin]=location.hash.slice(1).split('/');
+  const selection=catalog.skins.findIndex(v=>v.id===skin);
+  if(selection>=0)state.skin=selection;
   if(indices.has(scene)){
     state.id=scene;
     state.ms=reduced ? keyTimes[scene]??420 : 0;
   }
   setupOptions();setupGallery();setupPlayer();setupComparison();localize();updateStyle();
+  setupWall();
+  if(scene==='wall')openWall();
   requestAnimationFrame(animate);
 }
 boot().catch(err=>{

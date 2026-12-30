@@ -2,7 +2,7 @@
 
 [Open Studio online](https://aster-online.github.io/aster-expression/) or [jump to the alarm](https://aster-online.github.io/aster-expression/#alarm). The URL fragment can be any scene ID, such as `#curious` or `#cuddle`.
 
-From the repository root, follow the [build instructions](../README.md) and open `build/studio/Aster-Studio.html`. This file embeds the catalog, UI and WebAssembly binary. It runs from a file URL without network access, npm or a development server. Opening `src/index.html` directly bypasses the bundler.
+Follow the [offline build instructions](#build-studio-offline) and open `build/studio/Aster-Studio.html`. This file embeds the catalog, UI and WebAssembly binary. It runs from a file URL without network access, npm or a development server. Opening `src/index.html` directly bypasses the bundler.
 
 ## Review an expression
 
@@ -13,6 +13,12 @@ The slider icon opens **Display settings**. The three Setup pages use their own 
 Studio provides sample signal and battery values, and rasterizes a title into an A8 mask. C++ draws the enabled layers. Three setup examples marked **Host preview** use simulated host artwork and suppress the status and caption overlays. Their codes are illustrative. **Preview language** switches the 46 gallery names, detail titles, captions and three setup pages between English, Simplified Chinese, Japanese, Korean and Spanish. The default follows the Studio interface. Interface controls and explanatory text remain in English or Chinese. IDs stay stable across languages. The browser supplies fonts, so verify glyph coverage and text metrics again on the target device.
 
 During setup, the browser caches the masked page for each canvas and redraws the eye area at the playback time. Changing the panel, scene, language or frame settings rebuilds the page. The code, buttons and labels stay fixed during eye motion. The setup animation is a browser preview and does not measure firmware performance.
+
+## Expression wall
+
+Choose **Expression wall** in the header or use the grid icon on a phone. The wall plays all 46 scenes. Only visible and nearby tiles redraw. Pause the wall to compare the same poses across skins. Select any tile to open it in the player, or press Escape to return. Reduced motion starts the wall paused.
+
+Share a wall with `#wall/pixel`, `#wall/classic` or `#wall/amber`. To share one expression and skin, use its scene ID followed by the skin, such as `#curious/amber`.
 
 ## Pixel skin
 
@@ -27,6 +33,41 @@ Choose **Vector** (default), **SDF** or **Compare** in the preview toolbar. Comp
 Compare starts a benchmark for the current scene, panel, skin and expression details. **Benchmark** repeats it in any engine view. Each backend renders 240 timestamps across the entire timeline, in alternating batches of 12 after warm-up. The bars show mean milliseconds per frame. The percentage is time saved relative to the slower backend. Changing any benchmark input invalidates the old result.
 
 Timing includes the WASM call, replay, buffer clear and full RGB565 face drawing. It excludes display composition, browser image conversion, Canvas, pacing and panel transfer. Run several times in a foreground tab when differences are small. Use the [native benchmark](../tests/benchmarks/README.md) for partial redraws and measure actual display throughput on the device.
+
+## Build Studio offline
+
+With Python 3.13 and [uv](https://docs.astral.sh/uv/), run these commands from the repository root.
+
+```sh
+uv venv --python 3.13
+source .venv/bin/activate
+uv pip install -e '.[dev,studio]'
+python tools/build_studio.py
+```
+
+Open `build/studio/Aster-Studio.html` directly in a browser. This file embeds the engine, catalog and interface. Studio starts in English. The footer switches the interface to Chinese. Preview titles and captions also support Japanese, Korean and Spanish.
+
+## Make an expression
+
+Edit a [scene and its animation track](../docs/expression-spec.md) under [assets](../assets). For new scenes, update [gallery order](src/gallery/order.json) and [translations](../locales). Regenerate the catalog before rebuilding either target.
+
+```sh
+cmake -S . -B build/native
+python tools/validate_assets.py
+python tools/compile_assets.py
+python -m unittest discover -s tests
+cmake --build build/native
+ctest --test-dir build/native --output-on-failure
+python tools/compare_reference.py --quick
+python tools/build_studio.py
+node tests/integration/wasm.cjs
+```
+
+The final check compares the embedded WASM with the native preview. See [capturing the GIFs](#capturing-the-gifs) to refresh the skin comparison and all three walls.
+
+## Capturing the GIFs
+
+Build Studio first. With FFmpeg on the path and `playwright-core` available to Node, run `CHROME_BIN=/path/to/chrome node tools/render_wall.cjs` from the repository root. The script opens the offline bundle and renders all three skins from the same clock. It writes `docs/skins.gif` and the three `docs/*-wall.gif` files. The GIFs are README previews. Studio renders each tile locally without downloading the GIFs.
 
 ## Publishing
 
