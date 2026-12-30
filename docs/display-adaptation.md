@@ -9,8 +9,15 @@ Select geometry independently of skin and [hardware budgets](../assets/capabilit
 | [Round](../assets/displays/round.json) | 240 × 240 | Circle |
 | [Portrait](../assets/displays/portrait.json) | 172 × 320 | Rounded rectangle |
 | [Cutout](../assets/displays/cutout.json) | 320 × 240 | Rounded rectangle with two rectangular exclusions |
+| [AI Passport](../assets/displays/passport.json) | 240 × 320 | Portrait, rounded corners |
+| [StickS3 and StickC Plus2](../assets/displays/stick.json) | 135 × 240 | Portrait |
+| [AtomS3R](../assets/displays/atom.json) | 128 × 128 | Square |
+| [Cardputer-Adv](../assets/displays/cardputer.json) | 240 × 135 | Landscape |
+| [SenseCAP Watcher](../assets/displays/watcher.json) | 412 × 412 | Circle, radius 206 |
 
-![Connecting across five panels](display-profiles.png)
+CoreS3, Core2 v1.1, ESP32-S3-BOX-3 and the LCKFB ESP32-S3 landscape preview reuse the K151 geometry. The two Stick devices share a 129 × 74 face slot. Atom uses the minimum 124 × 71 slot, with indicators above the eyes. Watcher keeps the corners of the face slot inside the circular aperture. Select the display independently of the hardware driver and memory budget.
+
+![Connecting across ten display profiles](display-profiles.png)
 
 ## Geometry
 
@@ -35,6 +42,8 @@ The host takes over the entire page. Studio reads optional `setup.wait`, `setup.
 | Square | Compact header above a centered 144 px code |
 | Round | A centered avatar and 128 px code, with the action row inset from the curved edge |
 | Cutout | Title left of the top notch, 168 px code on the left, actions clear of the right cutout |
+
+The compact Atom mockup uses an 84 px placeholder for its code to leave room for the avatar and two actions. The placeholder is for Studio layout testing only. Validate real pairing codes separately on hardware.
 
 All setup pages use the same 110:78 shell proportions, rounded to whole pixels. The entry and confirmation pages share a size, with a smaller avatar next to the stationary code. These are host layout proposals. The current K151 firmware uses its original 184 × 84 and 97 × 55 shells. The native face engine yields all three pages to the host.
 

@@ -12,6 +12,36 @@ const assert = require('node:assert/strict');
     page.on('pageerror', error=>errors.push(error.message));
     await page.goto(pathToFileURL(path.resolve('build/studio/Aster-Studio.html')).href);
     await page.waitForFunction(()=>document.querySelector('#ready').textContent.includes('ready'));
+    // Check the actual display buffer on every panel, including host pages.
+    const count=await page.evaluate(()=>{
+      const canvas=document.createElement('canvas');
+      const ctx=canvas.getContext('2d',{willReadFrequently:true});
+      const previous={panel:state.panel,skin:state.skin};
+      let frames=0;
+      try {
+        for(const [i,panel] of catalog.panels.entries()){
+          state.panel=i;
+          for(const [j,skin] of catalog.skins.entries()){
+            state.skin=j;
+            for(const {id} of catalog.scenes){
+              render(canvas,id,360,true);
+              const {width:w,height:h}=canvas;
+              if(w!==panel.width||h!==panel.height)throw Error('Wrong dimensions: '+panel.id);
+              const rect=id.startsWith('setup_') ? panel.setup[id.slice(6)].shell : panel.slots.face;
+              const px=ctx.getImageData(...rect).data;
+              let bright=0;
+              for(let k=0;k<px.length;k+=4){
+                if(px[k+3] && Math.max(px[k],px[k+1],px[k+2])>64)bright++;
+              }
+              if(!bright)throw Error('Blank face: '+[panel.id,skin.id,id].join('/'));
+              frames++;
+            }
+          }
+        }
+      } finally { Object.assign(state,previous); }
+      return frames;
+    });
+    console.log(count+' panel / skin / scene previews checked');
     // Reduced motion keeps the pose frozen while we change renderers.
     assert.equal(await page.getAttribute('#screen','data-backend'),'pixel');
     assert.equal(await page.textContent('#pixelSize'),'8 × 8 px');

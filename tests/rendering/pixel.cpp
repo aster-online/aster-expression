@@ -66,7 +66,8 @@ int main() {
     }
     unsigned count=0;
     for(int size=6;size<=12;++size)
-    for (auto layout:{display_k151,display_square,display_round,display_portrait,display_cutout}) {
+    for (auto layout:{display_k151,display_square,display_round,display_portrait,display_cutout,
+                       display_atom,display_cardputer,display_stick,display_watcher,display_passport}) {
         for (auto track:tracks) {
             if(track->role==Role::Setup)continue;
             for(unsigned ms=0;ms<4600;ms+=32) {

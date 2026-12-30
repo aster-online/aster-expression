@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <strong>给小机器人一双会动的眼睛。</strong> 在浏览器里预览表情，再用同一套 C++17 引擎在 RGB565 屏幕上播放。
+  <strong>给小机器人一双会动的眼睛。</strong> 在浏览器里预览表情，再用同一套 C++ 引擎在 RGB565 屏幕上播放。
 </p>
 
 <p align="center">
@@ -58,13 +58,13 @@ Studio 通过 WebAssembly 运行渲染器，页面加载后就能离线使用。
 
 - **[摸摸头](https://aster-online.github.io/aster-expression/#cuddle/pixel)**　看右上角的爱心跳动。把 Pixel 的黑色间隙调到 1 像素，可以看清每个发光方块。
 - **[模拟对话](docs/dialogue.gif)**　点「模拟对话」，用 7.4 秒看完从连接到说话、被打断的过程。按空格暂停，拖动时间轴逐帧看。
-- **[切换屏幕](https://aster-online.github.io/aster-expression/#connecting/classic)**　对比同一个连接动画在五种屏幕上的布局。边框、标题、电量和信号都能单独开关。
+- **[切换屏幕](https://aster-online.github.io/aster-expression/#connecting/classic)**　对比同一个连接动画在[十种屏幕布局](docs/display-adaptation.zh-CN.md)中的效果。边框、标题、电量和信号都能单独开关。
 
-![连接动画在 K151、方屏、圆屏、竖屏和异形屏上的布局](docs/display-profiles.png)
+![从 128 × 128 的 AtomS3R 到 412 × 412 的 Watcher，十种屏幕的连接动画](docs/display-profiles.png)
 
 ## 接入机器人
 
-已有 C++17 固件项目只需复制 [engine/](engine) 到项目中。下面的 CMake 示例假设目标名是 `robot`。
+引擎最低要求 C++17，已有 C++20 项目可以沿用原设置。复制 [engine/](engine) 到固件项目中。下面的 CMake 示例假设目标名是 `robot`。
 
 ```cmake
 include("${CMAKE_CURRENT_LIST_DIR}/engine/sources.cmake")

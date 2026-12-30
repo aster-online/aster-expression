@@ -49,7 +49,7 @@ int main() {
     options.borderWidth = 3;
     options.borderColor = 0xff0000;
     options.cornerRadius = 18;
-    for (auto id : {"k151","round","cutout","portrait","square"}) {
+    for (auto id : {"k151","round","cutout","portrait","square","atom","cardputer","stick","watcher","passport"}) {
         const auto& p = *findDisplay(id);
         Display surface(p,options);
         const int w=p.width, h=p.height;

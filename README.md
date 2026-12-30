@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <strong>Animated eyes for small robots.</strong> Preview them in your browser and run the same C++17 renderer on an RGB565 display.
+  <strong>Animated eyes for small robots.</strong> Preview them in your browser and run the same C++ renderer on an RGB565 display.
 </p>
 
 <p align="center">
@@ -58,13 +58,13 @@ Studio runs the renderer through WebAssembly. After the page loads, it works off
 
 - **[Pat the robot’s head](https://aster-online.github.io/aster-expression/#cuddle/pixel)** and watch the heart in the corner. Set **Black gap** to **1 px** to see individual Pixel cells.
 - **[Watch a conversation](docs/dialogue.gif)** with **Play dialogue**. The 7.4-second simulation runs from connection to speech and interruption. Press Space to pause and scrub the timeline.
-- **[Switch displays](https://aster-online.github.io/aster-expression/#connecting/classic)** to see how the connecting animation fits five screen shapes. Toggle the frame, caption, battery and signal independently.
+- **[Switch displays](https://aster-online.github.io/aster-expression/#connecting/classic)** to see how the connecting animation fits [ten display profiles](docs/display-adaptation.md). Toggle the frame, caption, battery and signal independently.
 
-![Connecting on the K151, square, round, portrait and cutout display profiles](docs/display-profiles.png)
+![Connecting on ten displays, from the 128 × 128 AtomS3R to the 412 × 412 Watcher](docs/display-profiles.png)
 
 ## Run it on a robot
 
-Copy [engine/](engine) into your firmware project. For a CMake target named `robot`, add these lines next to the copied directory.
+The engine requires C++17 or newer. C++20 projects can keep their current standard. Copy [engine/](engine) into your firmware project. For a CMake target named `robot`, add these lines next to the copied directory.
 
 ```cmake
 include("${CMAKE_CURRENT_LIST_DIR}/engine/sources.cmake")

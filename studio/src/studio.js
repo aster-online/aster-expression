@@ -77,12 +77,14 @@ function localize(){
   [...$('tabs').children].forEach((el,i)=>el.textContent=tabs[zh?1:0][i]);
   const names=zh?{square:'方屏',round:'圆屏',cutout:'异形屏',portrait:'竖屏'}:
     {square:'Square',round:'Round',cutout:'Cutout',portrait:'Portrait'};
-  $('panel').replaceChildren(...catalog.panels.map((p,i)=>new Option((names[p.id]||'K151')+' · '+p.width+' × '+p.height,i)));
+  const devices={k151:'K151 / Core',stick:'StickS3 / Plus2',atom:'AtomS3R',cardputer:'Cardputer-Adv',watcher:'Watcher',passport:'AI Passport'};
+  $('panel').replaceChildren(...catalog.panels.map((p,i)=>new Option(names[p.id]||devices[p.id]||p.id,i)));
   $('panel').value=state.panel;
   localizeComparison();refreshGallery();updateButtons();redraw();
 }
 function updateStyle(){
   const panel=catalog.panels[state.panel];
+  $('resolution').textContent=panel.width+' × '+panel.height+' px';
   $('radius').min=panel.radius||0;
   $('radius').max=Math.max(36,panel.radius||0);
   for(const key in style){

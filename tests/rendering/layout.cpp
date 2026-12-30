@@ -34,7 +34,8 @@ int main() {
         assert(f.left.cx == 95+sign*25 && f.right.cx == 225+sign*25);
     }
     unsigned samples = 0;
-    for (auto panel : {display_k151,display_round,display_square,display_cutout,display_portrait}) {
+    for (auto panel : {display_k151,display_round,display_square,display_cutout,display_portrait,
+                       display_atom,display_cardputer,display_stick,display_watcher,display_passport}) {
         for (auto skin : {skin_classic,skin_amber,skin_pixel}) {
             for (auto track : tracks) {
                 auto end = track->keys[track->count-1].atMs;

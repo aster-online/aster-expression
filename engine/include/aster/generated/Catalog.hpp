@@ -5,11 +5,16 @@
 #include <string_view>
 
 namespace aster::assets {
+inline constexpr DisplayLayout display_atom{{2, 29, 124, 71}, {97, 4, 28, 22}, {4, 6, 82, 16}, {4, 104, 120, 19}};
+inline constexpr DisplayLayout display_cardputer{{30, 15, 180, 103}, {212, 3, 26, 21}, {9, 2, 172, 12}, {20, 118, 200, 13}};
 inline constexpr DisplayLayout display_cutout{{16, 52, 248, 142}, {273, 42, 30, 24}, {24, 10, 88, 20}, {24, 202, 240, 26}};
 inline constexpr DisplayLayout display_k151{{27, 48, 266, 142}, {293, 43, 22, 22}, {12, 8, 296, 20}, {32, 204, 256, 28}, {0, 32, 320, 166}};
+inline constexpr DisplayLayout display_passport{{8, 93, 224, 128}, {190, 60, 30, 24}, {20, 15, 200, 20}, {18, 244, 204, 26}};
 inline constexpr DisplayLayout display_portrait{{6, 114, 160, 92}, {132, 78, 28, 22}, {20, 20, 132, 18}, {12, 236, 148, 24}};
 inline constexpr DisplayLayout display_round{{22, 63, 196, 114}, {166, 36, 28, 21}, {78, 14, 84, 18}, {62, 186, 116, 22}};
 inline constexpr DisplayLayout display_square{{8, 56, 224, 128}, {202, 28, 28, 22}, {12, 6, 216, 18}, {16, 200, 208, 26}};
+inline constexpr DisplayLayout display_stick{{3, 83, 129, 74}, {102, 51, 28, 22}, {9, 12, 117, 18}, {6, 186, 123, 22}};
+inline constexpr DisplayLayout display_watcher{{34, 108, 344, 196}, {292, 64, 40, 34}, {122, 36, 168, 24}, {110, 322, 192, 32}};
 inline constexpr DisplayCapabilities caps_compact{false, 20, 1024, 10000};
 inline constexpr DisplayCapabilities caps_k151{true, 60, 6400, 5000};
 inline constexpr Skin skin_amber{78, 86, 1, 124, 0xFFBF66, 0xFF829C, 0xFFDE94, true, 0};
@@ -17,17 +22,27 @@ inline constexpr Skin skin_classic{86, 96, 0.675f, 130, 0x84F7FF, 0x78F5CC, 0x84
 inline constexpr Skin skin_pixel{80, 96, 0.49f, 128, 0x71FFBC, 0x5CE6FF, 0x71FFBC, false, 8};
 using ::aster::Panel;
 inline const Panel* findDisplay(std::string_view id) {
+    static constexpr Panel p_atom{128, 128, display_atom, 0, nullptr, 0};
+    if (id == "atom") return &p_atom;
+    static constexpr Panel p_cardputer{240, 135, display_cardputer, 0, nullptr, 0};
+    if (id == "cardputer") return &p_cardputer;
     static constexpr Rect holes_cutout[] = {{124, 0, 72, 36}, {278, 84, 42, 68}};
     static constexpr Panel p_cutout{320, 240, display_cutout, 26, holes_cutout, 2};
     if (id == "cutout") return &p_cutout;
     static constexpr Panel p_k151{320, 240, display_k151, 0, nullptr, 0};
     if (id == "k151") return &p_k151;
+    static constexpr Panel p_passport{240, 320, display_passport, 30, nullptr, 0};
+    if (id == "passport") return &p_passport;
     static constexpr Panel p_portrait{172, 320, display_portrait, 24, nullptr, 0};
     if (id == "portrait") return &p_portrait;
     static constexpr Panel p_round{240, 240, display_round, 120, nullptr, 0};
     if (id == "round") return &p_round;
     static constexpr Panel p_square{240, 240, display_square, 0, nullptr, 0};
     if (id == "square") return &p_square;
+    static constexpr Panel p_stick{135, 240, display_stick, 0, nullptr, 0};
+    if (id == "stick") return &p_stick;
+    static constexpr Panel p_watcher{412, 412, display_watcher, 206, nullptr, 0};
+    if (id == "watcher") return &p_watcher;
     return nullptr;
 }
 inline const Skin* findSkin(std::string_view id) {

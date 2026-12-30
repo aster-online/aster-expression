@@ -27,7 +27,8 @@ class CatalogTest(unittest.TestCase):
         self.assertIn("connecting", self.data["animations"])
 
     def test_profiles(self):
-        self.assertTrue({"k151", "square", "portrait", "round", "cutout"}
+        self.assertTrue({"k151", "square", "portrait", "round", "cutout",
+                         "stick", "atom", "cardputer", "watcher", "passport"}
                         <= self.data["displays"].keys())
 
     def test_setup_profiles(self):
@@ -40,7 +41,9 @@ class CatalogTest(unittest.TestCase):
                 self.assertLessEqual(abs(width - height * 110 / 78), 1)
             qr = pages["qr"]
             self.assertEqual(qr["code"][2], qr["code"][3])
-            self.assertGreaterEqual(qr["code"][2], 128)
+            # The 128 px Atom mockup reserves a side column for the avatar.
+            minimum = 84 if panel["id"] == "atom" else 128
+            self.assertGreaterEqual(qr["code"][2], minimum)
             self.assertIn("bluetooth", qr)
             self.assertIn("exit", qr)
         for page in self.profile("portrait")["setup"].values():

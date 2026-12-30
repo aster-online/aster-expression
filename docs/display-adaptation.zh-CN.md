@@ -4,7 +4,7 @@
 
 同一个 `connecting` 场景在所有屏幕上都保留一大一小两只眼。转圈是独立提示，跟随可用角落。圆屏顶部窄，状态栏要内收。竖屏多出的高度留给提示，眼睛保持原比例。缺口会迫使整对眼睛偏离物理中心。
 
-![五种屏幕的连接状态](display-profiles.png)
+![十种布局的连接状态](display-profiles.png)
 
 ## 三个坐标空间
 
@@ -40,6 +40,13 @@ K151 基础眼宽 86、眼距 130，平视时整对眼睛占 216 像素。266 �
 | [round](../assets/displays/round.json) | 240 × 240 | 按圆计算每行可见范围，短标题和状态栏内收 |
 | [portrait](../assets/displays/portrait.json) | 172 × 320 | 圆角竖屏，眼高随宽度缩放 |
 | [cutout](../assets/displays/cutout.json) | 320 × 240 | 顶部凹槽和右侧开口分别避让，眼区左移 |
+| [passport](../assets/displays/passport.json) | 240 × 320 | AI Passport，按 Twin 显示窗预留 30 像素圆角 |
+| [stick](../assets/displays/stick.json) | 135 × 240 | StickS3 和 StickC Plus2 共用窄竖屏 |
+| [atom](../assets/displays/atom.json) | 128 × 128 | AtomS3R 使用 124 × 71 眼区，提示图标上移 |
+| [cardputer](../assets/displays/cardputer.json) | 240 × 135 | Cardputer-Adv 的状态栏和标题各留一行 |
+| [watcher](../assets/displays/watcher.json) | 412 × 412 | Watcher 按半径 206 裁切，眼睛与角标都留在圆内 |
+
+CoreS3、Core2 v1.1、ESP32-S3-BOX-3 和横向放置的立创实战派共用 k151 布局。Voice PE 没有屏幕，使用独立灯环。Atom 的模拟配网页只画 84 像素的示意码，实际扫码需要单独验证。
 
 当前支持矩形、圆、圆角矩形外轮廓，并扣除任意多个矩形遮挡，包含内部孔洞。外壳遮边、摄像头和缺口均可用保守外接矩形预留。对任意曲线、分离屏和多边形，后续扩展为离线生成的逐行可见区间，每行允许多段。布局验证、Studio 和固件共用同一掩码版本。首版未实现任意轮廓导入和自动排版。
 

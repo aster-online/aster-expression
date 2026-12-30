@@ -4,7 +4,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageColor, ImageDraw, ImageFont
 
 from validate_assets import ROOT, validate, visible
 
@@ -18,7 +18,7 @@ def label(draw, xy, text, size, color):
     draw.text(xy, text, font=ImageFont.load_default(size=size), fill=color, anchor="mm")
 
 
-def panel(p, skin, scene, ms, caption):
+def panel(p, skin, scene, ms, caption, background=BG):
     w, h = p["width"], p["height"]
     with tempfile.TemporaryDirectory() as folder:
         ppm = Path(folder) / "panel.ppm"
@@ -27,10 +27,11 @@ def panel(p, skin, scene, ms, caption):
             image = source.copy()
     if image.size != (w, h):
         raise ValueError("rebuild the native catalog before preview")
+    matte = ImageColor.getrgb(background)
     for y in (range(h) if p["outline"] != "rect" or p["cutouts"] else ()):
         for x in range(w):
             if not visible(p, x, y):
-                image.putpixel((x, y), (237, 242, 246))
+                image.putpixel((x, y), matte)
     if caption is None or scene.startswith("setup_"):
         return image
     draw = ImageDraw.Draw(image)
@@ -50,12 +51,14 @@ def panel(p, skin, scene, ms, caption):
         draw.text((160,218),caption,anchor="mm",font=font(16),fill=color)
         return image
     x, y, a, b = slots["status"]
-    if a < 38 or b < 14:
-        raise ValueError("sample status bar needs 38 x 14 pixels")
+    # Keep both icons inside the slot, including the 12 px Cardputer bar.
+    if a < 38 or b < 10:
+        raise ValueError("sample status bar needs 38 x 10 pixels")
+    y += (b - 10) // 2
     for i in range(3):
-        draw.rectangle((x+i*5, y+10-i*3, x+2+i*5, y+13), fill="#8eadc4")
-    draw.rounded_rectangle((x+a-22, y+4, x+a-3, y+13), 2, outline="#8eadc4")
-    draw.rectangle((x+a-19, y+7, x+a-10, y+10), fill=MINT)
+        draw.rectangle((x+i*5, y+6-i*3, x+2+i*5, y+9), fill="#8eadc4")
+    draw.rounded_rectangle((x+a-22, y, x+a-3, y+9), 2, outline="#8eadc4")
+    draw.rectangle((x+a-19, y+3, x+a-10, y+6), fill=MINT)
     x, y, a, b = slots["caption"]
     for text in (caption, "..."):
         font = ImageFont.load_default(size=max(10, min(18, b-5)))
@@ -120,9 +123,46 @@ def dialogue(data, skin):
                    duration=50, loop=0, disposal=1)
 
 
+def display_profiles(data, skin):
+    """Show one native frame on each profile, fitted only for the chart."""
+    samples = [
+        ("k151", "K151 / Core"), ("stick", "StickS3 / Plus2"),
+        ("atom", "AtomS3R"), ("cardputer", "Cardputer-Adv"), ("watcher", "Watcher"),
+        ("passport", "AI Passport"), ("portrait", "Portrait"), ("square", "Square"),
+        ("round", "Round"), ("cutout", "Cutouts"),
+    ]
+    profiles = data["displays"]
+    if len(samples) != len(profiles) or set(dict(samples)) != set(profiles):
+        raise ValueError("update the display chart for the current catalog")
+    chart = Image.new("RGB", (1800, 886), "#eaf1f2")
+    draw = ImageDraw.Draw(chart)
+    def font(size):
+        for path in ("/System/Library/Fonts/Supplemental/Arial Bold.ttf",
+                     "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"):
+            if Path(path).exists():
+                return ImageFont.truetype(path, size)
+        return ImageFont.load_default(size=size)
+    draw.text((40, 53), "Aster Expression", font=font(40), fill="#116454", anchor="lm")
+    draw.text((1760, 53), "Connecting   /   " + skin.capitalize() + "   /   320 ms",
+              font=font(25), fill=INK, anchor="rm")
+    for i, (key, title) in enumerate(samples):
+        x, y = 36 + i % 5 * 348, 104 + i // 5 * 382
+        draw.rounded_rectangle((x, y, x+332, y+364), 18, fill="white")
+        screen = panel(profiles[key], skin, "connecting", 320, "Connecting", "white")
+        w, h = screen.size
+        scale = min(288/w, 238/h)
+        frame = screen.resize((round(w*scale), round(h*scale)), Image.Resampling.LANCZOS)
+        chart.paste(frame, (x+166-frame.width//2, y+141-frame.height//2))
+        draw.text((x+166, y+294), title, font=font(27), fill=INK, anchor="mm")
+        draw.text((x+166, y+330), f"{w} × {h} px", font=font(20),
+                  fill="#416076", anchor="mm")
+    chart.save(ROOT / "docs/display-profiles.png")
+
+
 if __name__ == "__main__":
     data = validate()
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--profiles", action="store_true", help="only refresh the display chart")
     parser.add_argument("--dialogue", action="store_true")
     parser.add_argument("--gallery", action="store_true")
     parser.add_argument("--display", choices=sorted(data["displays"]))
@@ -148,16 +188,6 @@ if __name__ == "__main__":
               args.scene.capitalize()).save(target)
         print(target)
         raise SystemExit(0)
-    comparison(data)
-    samples = [("k151", "K151"), ("square", "Square"), ("round", "Circle"),
-               ("portrait", "Portrait"), ("cutout", "Cutouts")]
-    chart = Image.new("RGB", (1610, 472), BG)
-    draw = ImageDraw.Draw(chart)
-    label(draw, (805, 34), "ASTER    /    CONNECTING     +     DISPLAY PROFILES", 23, INK)
-    for center, (key, name) in zip([196, 512, 794, 1048, 1414], samples, strict=True):
-        screen = panel(data["displays"][key], args.skin, "connecting", 320, "Connecting")
-        w, h = screen.size
-        chart.paste(screen, (center-w//2, 230-h//2))
-        label(draw, (center, 417), name, 22, INK)
-        label(draw, (center, 445), f"{w} x {h}   /   px", 15, "#48647b")
-    chart.save(ROOT / "docs/display-profiles.png")
+    if not args.profiles:
+        comparison(data)
+    display_profiles(data, args.skin)

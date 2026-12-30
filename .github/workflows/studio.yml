@@ -32,9 +32,15 @@ jobs:
           python -m pip install '.[dev,studio]'
           python tools/compile_assets.py --check
           python -m unittest discover -s tests
-          cmake -S . -B build/native -DCMAKE_BUILD_TYPE=Release
+          cmake -S . -B build/native -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_STANDARD=17
           cmake --build build/native --parallel 2
           ctest --test-dir build/native --output-on-failure
+          python tools/generate_preview.py --profiles --skin classic
+      - name: Check C++20 host compatibility
+        run: |
+          cmake -S . -B build/cxx20 -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_STANDARD=20 -DCMAKE_CXX_STANDARD_REQUIRED=ON
+          cmake --build build/cxx20 --parallel 2
+          ctest --test-dir build/cxx20 --output-on-failure
       - name: Build and verify the standalone page
         run: |
           python tools/build_studio.py

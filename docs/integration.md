@@ -4,7 +4,7 @@ Include the repository with `add_subdirectory` and link `aster::expression`. Use
 
 ## Embed just the engine
 
-An existing firmware build can vendor the `engine/` directory alone. The source list is relocatable and can be included before `project()`. It defines no targets and needs no network access. Attach it to your existing C++17 target.
+An existing firmware build can vendor the `engine/` directory alone. The source list is relocatable and can be included before `project()`. It defines no targets and needs no network access. The minimum language level is C++17. A C++20 target can use the same sources and keep its compiler settings. CI builds and tests both language levels.
 
 ```cmake
 include("${CMAKE_CURRENT_LIST_DIR}/engine/sources.cmake")
