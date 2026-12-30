@@ -1,5 +1,7 @@
 # Aster Studio
 
+[Open Studio online](https://aster-online.github.io/aster-expression/) or [jump to the alarm](https://aster-online.github.io/aster-expression/#alarm). The URL fragment can be any scene ID, such as `#curious` or `#cuddle`.
+
 From the repository root, follow the [build instructions](../README.md) and open `build/studio/Aster-Studio.html`. This file embeds the catalog, UI and WebAssembly binary. It runs from a file URL without network access, npm or a development server. Opening `src/index.html` directly bypasses the bundler.
 
 ## Review an expression
@@ -25,6 +27,10 @@ Choose **Vector** (default), **SDF** or **Compare** in the preview toolbar. Comp
 Compare starts a benchmark for the current scene, panel, skin and expression details. **Benchmark** repeats it in any engine view. Each backend renders 240 timestamps across the entire timeline, in alternating batches of 12 after warm-up. The bars show mean milliseconds per frame. The percentage is time saved relative to the slower backend. Changing any benchmark input invalidates the old result.
 
 Timing includes the WASM call, replay, buffer clear and full RGB565 face drawing. It excludes display composition, browser image conversion, Canvas, pacing and panel transfer. Run several times in a foreground tab when differences are small. Use the [native benchmark](../tests/benchmarks/README.md) for partial redraws and measure actual display throughput on the device.
+
+## Publishing
+
+The [Pages workflow](../.github/workflows/studio.yml) tests the native engine and checks WASM output before publishing on pushes to `main`. Only the bundled page is copied to `build/site/index.html`. The site needs no server application. For a fork, enable GitHub Actions as the Pages source and update the repository guard and documentation links.
 
 ## Development
 
