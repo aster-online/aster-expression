@@ -31,7 +31,7 @@ def panel(p, skin, scene, ms, caption):
         for x in range(w):
             if not visible(p, x, y):
                 image.putpixel((x, y), (237, 242, 246))
-    if scene.startswith("setup_"):
+    if caption is None or scene.startswith("setup_"):
         return image
     draw = ImageDraw.Draw(image)
     slots = p["slots"]
@@ -69,6 +69,30 @@ def panel(p, skin, scene, ms, caption):
     return image
 
 
+def gallery(data):
+    """A clickable README strip captured from the native Pixel renderer."""
+    profiles = data["displays"]["k151"]
+    frames = []
+    for ms in range(0, 5000, 50):
+        frame = Image.new("RGB", (1286, 240), "#243238")
+        # Offset the cues so only one tile changes expression at a time.
+        for i, (first, second, delay) in enumerate((
+            ("curious", "surprised", 200), ("cuddle", "shy", 900),
+            ("alarm", "alarm", 0), ("proud", "happy", 1150)
+        )):
+            phase = (ms + delay) % 5000
+            if first == second:
+                scene, time = first, phase
+            else:
+                start = (phase - i*250) % 5000
+                scene = first if start < 2500 else second
+                time = min(start % 2500, data["expressions"][scene]["duration_ms"] - 1)
+            frame.paste(panel(profiles, "pixel", scene, time, None), (322*i, 0))
+        frames.append(frame)
+    frames[0].save(ROOT / "docs/pixel-gallery.gif", save_all=True,
+                   append_images=frames[1:], duration=50, loop=0, disposal=1)
+
+
 def comparison(data):
     scenes = [("connecting", 320), ("thinking", 440), ("happy", 260),
               ("caring", 470), ("surprised", 180), ("interrupt", 60)]
@@ -85,13 +109,13 @@ def comparison(data):
     chart.save(ROOT / "docs/native-frames.png")
 
 
-def dialogue(data):
+def dialogue(data, skin):
     captions = [(0, "Connecting"), (1600, "Listening"), (2600, "Thinking"),
                 (4000, "Speaking"), (6200, "Listening")]
     frames = []
     for ms in range(0, 7400, 50):
         text = next(label for time, label in reversed(captions) if ms >= time)
-        frames.append(panel(data["displays"]["k151"], "classic", "dialogue", ms, text))
+        frames.append(panel(data["displays"]["k151"], skin, "dialogue", ms, text))
     frames[0].save(ROOT / "docs/dialogue.gif", save_all=True, append_images=frames[1:],
                    duration=50, loop=0, disposal=1)
 
@@ -100,8 +124,9 @@ if __name__ == "__main__":
     data = validate()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dialogue", action="store_true")
+    parser.add_argument("--gallery", action="store_true")
     parser.add_argument("--display", choices=sorted(data["displays"]))
-    parser.add_argument("--skin", choices=sorted(data["skins"]), default="classic")
+    parser.add_argument("--skin", choices=sorted(data["skins"]), default="pixel")
     parser.add_argument("--scene", choices=sorted(data["animations"]), default="connecting")
     parser.add_argument("--ms", type=int, default=320)
     args = parser.parse_args()
@@ -109,8 +134,11 @@ if __name__ == "__main__":
         parser.error("time must be nonnegative")
     if not NATIVE.exists():
         parser.error("build aster-preview under build/native first")
+    if args.gallery:
+        gallery(data)
+        raise SystemExit(0)
     if args.dialogue:
-        dialogue(data)
+        dialogue(data, args.skin)
         raise SystemExit(0)
     key = args.display
     if key:
@@ -127,7 +155,7 @@ if __name__ == "__main__":
     draw = ImageDraw.Draw(chart)
     label(draw, (805, 34), "ASTER    /    CONNECTING     +     DISPLAY PROFILES", 23, INK)
     for center, (key, name) in zip([196, 512, 794, 1048, 1414], samples, strict=True):
-        screen = panel(data["displays"][key], "classic", "connecting", 320, "Connecting")
+        screen = panel(data["displays"][key], args.skin, "connecting", 320, "Connecting")
         w, h = screen.size
         chart.paste(screen, (center-w//2, 230-h//2))
         label(draw, (center, 417), name, 22, INK)

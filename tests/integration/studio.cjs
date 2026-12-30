@@ -124,6 +124,11 @@ const assert = require('node:assert/strict');
         }
       }
     });
+    await page.goto(pathToFileURL(path.resolve('build/studio/Aster-Studio.html')).href+'#alarm');
+    await page.reload();
+    await page.waitForFunction(()=>$('screen').dataset.scene==='alarm');
+    assert.equal(await page.getAttribute('#screen','data-backend'),'pixel');
+    assert.equal(await page.locator('#grid .tile').count(),10);
     assert.deepEqual(errors,[]);
     console.log('Studio rendering, benchmarks, localization and setup animation passed');
   } finally {

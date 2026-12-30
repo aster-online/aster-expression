@@ -1,68 +1,56 @@
-> 以下是早期 P0 设计记录。最新的 Studio 和显示图层接口请参阅[英文版](README.md)。
-
 # Aster Expression
 
-机器人表情使用同一套语义、动作时间轨和 C++17 绘制代码。屏幕布局、皮肤和硬件能力可分别选择。
+面向机器人小屏幕的 C++17 表情引擎。在浏览器里预览眨眼、侧目和闹钟提醒，再用同一套绘制代码输出到 RGB565 屏幕。
 
-[查看 HTML 第二版、首次移植和修订版逐帧对照](docs/visual-comparison.png) · [视觉回归方法](docs/visual-review.zh-CN.md)
+**[在线体验 Aster Studio ↗](https://aster-online.github.io/aster-expression/)** · [English](README.md) · [固件接入](docs/integration.md) · [Studio 使用指南](studio/README.md)
 
-![原生对话回放](docs/dialogue.gif)
+[![点击进入 Studio，试看像素风的好奇、摸头、闹钟和眨眼](docs/pixel-gallery.gif)](https://aster-online.github.io/aster-expression/)
 
-这段 7.4 秒的 K151 离线回放依次展示连接、聆听、思考、说话时的惊讶与开心、打断和恢复聆听。声音能量由程序模拟，状态栏和标题由预览工具绘制。
+[好奇](https://aster-online.github.io/aster-expression/#curious) · [摸头](https://aster-online.github.io/aster-expression/#cuddle) · [闹钟](https://aster-online.github.io/aster-expression/#alarm) · [得意](https://aster-online.github.io/aster-expression/#proud)
 
-[架构](docs/architecture.zh-CN.md) · [动画与事件](docs/animation-engine.zh-CN.md) · [屏幕适配](docs/display-adaptation.zh-CN.md) · [资源规范](docs/expression-spec.zh-CN.md) · [接入示例](docs/integration.zh-CN.md) · [性能基准](tests/benchmarks/README.md) · [后续扩展](docs/extensions.zh-CN.md) · [情绪分类](docs/emotion-model.zh-CN.md)
+## 先试试这几个效果
 
-## P0 已实现
+Studio 通过 WebAssembly 运行 C++ 渲染器，包含 **43 个原生动画和 3 个配网页示意**。页面加载后即可离线运行。右下角可切换中文，预览标题另支持日语、韩语和西班牙语。
 
-- 45 项设计稿与同名时间轨，8 个分类标签，2 套皮肤，5 个显示布局，2 个硬件能力配置。3 个配网场景让出页面。其余 42 项可由原生引擎绘制。
-- C++17 时间轴、混合、抢占、动态边界、RGB565 分块输出、帧率和缓冲预算。运行时无需 Python 和 JSON 解析器。
-- Python 资源校验、C++ 常量表生成、原生预览工具、几何与像素回归测试。保留 [K151 历史图鉴](docs/prototypes/k151/Aster-Faces.html) 和[原版审核](docs/prototypes/k151/review.md)。
-
-![两套皮肤在同一时间点的原生输出](docs/native-frames.png)
+- **像素屏**　默认使用 Pixel 皮肤，K151 上是 8 × 8 实心方块。把黑色间隙调到 1 像素，就能看到点阵屏的颗粒感。
+- **[模拟对话](docs/dialogue.gif)**　用 7.4 秒演示连接、聆听、思考、说话和被打断的过程。语音能量由程序模拟。按空格暂停，拖动时间轴逐帧查看。
+- **[渲染对比](docs/native-frames.png)**　选择 Classic 或 Amber 后，可以拖动分隔线对比 Vector 和 SDF。跑分显示浏览器内的绘制耗时，硬件刷新率需要上板测量。
+- **屏幕适配**　支持 K151、方屏、圆屏、竖屏和异形屏。可单独设置边框、信号、电池、标题和表情装饰。
 
 ![五种屏幕的连接布局](docs/display-profiles.png)
 
-首版图标和时间轨用于验证引擎，仍要逐项打磨。自动眨眼、独立装饰动画、Studio/WASM、真实设备集成与模型推理见[扩展计划](docs/extensions.zh-CN.md)。
+## 接入设备
 
-## 构建和检查
-
-已有 CMake 和 C++17 编译器时，可直接从仓库根目录构建。资源表已提交到源码树。
+仓库已包含生成的资源表。准备 CMake 3.18 及以上版本和 C++17 编译器后，在仓库根目录执行以下命令。
 
 ```sh
 cmake -S . -B build/native
 cmake --build build/native
 ctest --test-dir build/native --output-on-failure
+build/native/aster-preview k151 pixel curious 540 build/curious.ppm
 ```
 
-Python 3.13 开发环境供资源和预览工具使用。修改资产后按以下顺序执行。
+已有 CMake 项目可以链接 `aster::expression`，也可以单独引入 [engine/](engine)，通过 [sources.cmake](engine/sources.cmake) 获取核心源码和头文件目录。每台机器人独立管理表情状态，宿主提供单调时钟、分块缓冲区和写屏回调。
+
+[接入示例](docs/integration.md) · [事件与调度](docs/animation-engine.md) · [屏幕适配](docs/display-adaptation.md) · [性能基准](tests/benchmarks/README.md)
+
+## 构建离线版 Studio
+
+准备 Python 3.13 和 [uv](https://docs.astral.sh/uv/)，在仓库根目录执行以下命令。
 
 ```sh
 uv venv --python 3.13
 source .venv/bin/activate
-uv pip install -e '.[dev]' cmake
-python tools/validate_assets.py
-python tools/compile_assets.py
-python tools/compile_assets.py --check
-python -m unittest discover -s tests
-cmake -S . -B build/native
-cmake --build build/native
-ctest --test-dir build/native --output-on-failure
-python tools/compare_reference.py --quick
-python tools/generate_preview.py
-python tools/generate_preview.py --display round --skin amber --scene happy --ms 260
-python tools/generate_preview.py --dialogue
+uv pip install -e '.[dev,studio]'
+python tools/build_studio.py
 ```
 
-单屏预览输出到 `build/round.png`。无参数更新文档中的两张图，`--dialogue` 更新动图。生成命令会覆盖同名文件。
+直接打开 `build/studio/Aster-Studio.html`。引擎、资源和界面都在这一个文件里。
 
-## 目录
+## 修改表情
 
-| 路径 | 用途 |
-|---|---|
-| [schema](schema) 与 [assets](assets) | 设计稿、轨道、皮肤、布局、设备能力和契约 |
-| [engine/include/aster](engine/include/aster) | 公开 API 和编译后的常量表 |
-| [engine/src](engine/src) | 时间轴、控制器、布局、渲染和行为扩展 |
-| [tools](tools) 与 [tests](tests) | 编译、预览、单元测试与回归 |
-| [studio](studio) | 后续浏览器编辑器 |
-| [emotion](emotion) 与 [training](training) | 分类标签与训练计划 |
-| [docs](docs) | 架构、契约与历史原型 |
+修改 [assets](assets) 中的场景与动画轨道后，运行 `python tools/compile_assets.py` 重新生成资源表，再构建引擎和 Studio。新增场景还需更新[图鉴顺序](studio/src/gallery/order.json)与[翻译](locales)。
+
+[资源规范](docs/expression-spec.md) · [测试步骤](README.md#make-an-expression) · [视觉回归](docs/visual-review.md) · [后续计划](docs/extensions.md)
+
+屏幕驱动、联网、设备配对和情绪推理由宿主应用负责。配网页仅展示布局。

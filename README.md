@@ -1,51 +1,59 @@
 # Aster Expression
 
-A C++17 animation engine and an offline gallery for robot eyes. Aster Studio compiles the same renderer to WebAssembly so you can review expressions before integrating a display.
+**Animated robot eyes for small displays.** Preview a blink, a sideways glance or a ringing alarm in your browser, then render the same motion on an RGB565 display with C++17.
 
-[Studio](studio/README.md) · [Architecture](docs/architecture.md) · [Integration](docs/integration.md) · [Display profiles](docs/display-adaptation.md) · [Visual review](docs/visual-review.md) · [中文设计记录](README.zh-CN.md)
+**[Open Aster Studio ↗](https://aster-online.github.io/aster-expression/)** · [Firmware integration](docs/integration.md) · [Studio guide](studio/README.md) · [简体中文](README.zh-CN.md)
 
-![K151 dialogue replay](docs/dialogue.gif)
+[![Pixel eyes looking curious, smiling at a head pat, waking to an alarm and winking. Open Aster Studio.](docs/pixel-gallery.gif)](https://aster-online.github.io/aster-expression/)
 
-The 7.4-second demo moves from connecting to listening, thinking and speaking, adds surprise and joy, then interrupts and returns to listening. The replay uses synthetic voice energy. The GIF includes host labels.
+[Curious](https://aster-online.github.io/aster-expression/#curious) · [Head pat](https://aster-online.github.io/aster-expression/#cuddle) · [Alarm](https://aster-online.github.io/aster-expression/#alarm) · [Proud](https://aster-online.github.io/aster-expression/#proud)
 
-## Open Studio
+## Try it in your browser
 
-Build the standalone file once with Python 3.13. The build installs a pinned Zig compiler in your virtual environment.
+Studio runs the C++ renderer through WebAssembly. The gallery includes **43 animations** and **3 simulated setup screens**. No account, device or server connection is required after the page loads.
 
-```sh
-uv venv --python 3.13
-source .venv/bin/activate
-uv pip install -e '.[dev,studio]' cmake
-python tools/build_studio.py
-```
+- **Start with Pixel.** The K151 preview opens with solid 8 × 8 cells. Set **Black gap** to **1 px** for a dot-matrix look, or change **Block size** to tune the silhouette.
+- **[Play a conversation](docs/dialogue.gif).** Select **Play dialogue** to see connection, listening, thinking, speech and interruption in 7.4 seconds. Voice energy is simulated. Press Space to pause and drag the timeline to inspect a frame.
+- **[Compare smooth edges](docs/native-frames.png).** Switch to Classic or Amber, choose **Compare** and drag the divider. **Benchmark** times the Vector and SDF renderers in your browser. Measure panel refresh separately on hardware.
+- **Check the fit.** Try the same expression on a round, square, portrait, cutout or K151 screen. Display settings control the frame, status icons, caption and expression details.
 
-Open `build/studio/Aster-Studio.html` in a browser. You can move that one file anywhere and run it offline. English is the default. Choose Chinese in the footer.
+![Connecting on the five bundled display profiles](docs/display-profiles.png)
 
-- Browse 43 animations and three illustrative setup screens. Search names in English, Simplified Chinese, Japanese, Korean or Spanish.
-- Switch between Classic and Amber on five panels. Scrub a single track or play the demo.
-- Open **Display settings** to choose signal, battery, caption, expression details and a custom frame. Studio uses sample readings and the current scene title.
-- Use **Eyes only** to hide all five layers. Reset restores the expression details.
+## Use the engine
 
-![Five display profiles](docs/display-profiles.png)
-
-## Build the native library
-
-The generated catalog ships with the source. A C++17 compiler and CMake are sufficient for the native build.
+The native library includes a generated catalog. Build it with CMake 3.18 or newer and a C++17 compiler.
 
 ```sh
 cmake -S . -B build/native
 cmake --build build/native
 ctest --test-dir build/native --output-on-failure
+build/native/aster-preview k151 pixel curious 540 build/curious.ppm
 ```
 
-## Change an expression
+For an existing CMake project, link the `aster::expression` target or vendor just [engine/](engine) and include [sources.cmake](engine/sources.cmake). Each robot owns its controller and renderer. The host supplies a monotonic clock, a tile buffer and a write callback. The engine handles transitions, drawing and partial updates.
 
-Edit the [scenes and tracks](docs/expression-spec.md) in `assets/`, update the [Chinese translations](locales/zh-CN/scenes.json) and the Japanese, Korean and Spanish titles under `locales/`. Keep the [gallery order](studio/src/gallery/order.json) in sync. With the development environment active, run the following from the repository root. The last check uses Node.js.
+[Connect a display](docs/integration.md) · [Event priority and timing](docs/animation-engine.md) · [Display geometry](docs/display-adaptation.md) · [CPU benchmarks](tests/benchmarks/README.md)
+
+## Build Studio offline
+
+With Python 3.13 and [uv](https://docs.astral.sh/uv/), run these commands from the repository root.
+
+```sh
+uv venv --python 3.13
+source .venv/bin/activate
+uv pip install -e '.[dev,studio]'
+python tools/build_studio.py
+```
+
+Open `build/studio/Aster-Studio.html` directly in a browser. This file embeds the engine, catalog and interface. Studio starts in English. The footer switches the interface to Chinese. Preview titles and captions also support Japanese, Korean and Spanish.
+
+## Make an expression
+
+Edit a [scene and its animation track](docs/expression-spec.md) under [assets](assets). For new scenes, update [gallery order](studio/src/gallery/order.json) and [translations](locales). Regenerate the catalog before rebuilding either target.
 
 ```sh
 python tools/validate_assets.py
 python tools/compile_assets.py
-python tools/compile_assets.py --check
 python -m unittest discover -s tests
 cmake --build build/native
 ctest --test-dir build/native --output-on-failure
@@ -54,10 +62,8 @@ python tools/build_studio.py
 node tests/integration/wasm.cjs
 ```
 
-For one still, run `python tools/generate_preview.py --display round --skin amber --scene happy --ms 260`. The result goes to `build/round.png`. Running without arguments replaces the documentation stills. Use `--dialogue` to regenerate the GIF.
+The final check compares the embedded WASM with the native preview. Run `python tools/generate_preview.py --gallery` to refresh the animated strip above.
 
-![Native frames from both skins](docs/native-frames.png)
+[Architecture](docs/architecture.md) · [Visual regression](docs/visual-review.md) · [Roadmap](docs/extensions.md)
 
-## Implementation status
-
-The [controller](docs/animation-engine.md), layout, RGB565 renderer, optional display compositor and browser gallery run locally. See the [benchmark](tests/benchmarks/README.md) and [comparison with the original HTML](docs/visual-review.md) for test scope. Firmware integration, asset editing and a trained [emotion classifier](docs/emotion-model.md) remain on the [roadmap](docs/extensions.md).
+Hardware drivers, networking, pairing and emotion inference belong to the host application. The setup screens illustrate layout only.

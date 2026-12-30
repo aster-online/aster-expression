@@ -133,6 +133,11 @@ async function boot(){
   const {instance}=await WebAssembly.instantiate(bytes,{});
   wasm=instance.exports;wasm._initialize();
   document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=svg(el.dataset.icon));
+  const scene=location.hash.slice(1);
+  if(indices.has(scene)){
+    state.id=scene;
+    state.ms=reduced ? keyTimes[scene]??420 : 0;
+  }
   setupOptions();setupGallery();setupPlayer();setupComparison();localize();updateStyle();
   requestAnimationFrame(animate);
 }
