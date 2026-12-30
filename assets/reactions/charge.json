@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "group": "reactions",
+  "id": "charge",
+  "title": "开始充电",
+  "class_id": null,
+  "requires_classifier": false,
+  "duration_ms": 3000,
+  "source": "电源",
+  "example": "连接外部电源",
+  "trigger": "开始充电沿。",
+  "visual": "双眼由半睁到明亮，绿色闪电轻跳。",
+  "limit": "提示到时恢复，不循环打扰。"
+}

@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "group": "states",
+  "id": "connecting",
+  "title": "连接中",
+  "class_id": null,
+  "requires_classifier": false,
+  "duration_ms": 0,
+  "source": "本机",
+  "example": "唤醒后正在建立通话",
+  "trigger": "通话进入 starting。",
+  "visual": "保留完整大小眼。电量下方转圈，底部显示 Connecting。",
+  "limit": "接通、失败、取消立即停圈，不等待动画结束。"
+}

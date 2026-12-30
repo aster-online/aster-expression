@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "group": "states",
+  "id": "call_error",
+  "title": "连接失败",
+  "class_id": null,
+  "requires_classifier": false,
+  "duration_ms": 0,
+  "source": "本机",
+  "example": "语音连接未能建立",
+  "trigger": "已有网关连接，但本次通话失败。",
+  "visual": "两眼短暂下垂，琥珀色感叹号。",
+  "limit": "跟随机身故障提示计时或新一轮连接。"
+}

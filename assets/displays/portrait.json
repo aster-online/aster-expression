@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "id": "portrait",
+  "width": 172,
+  "height": 320,
+  "outline": "rounded_rect",
+  "radius": 24,
+  "cutouts": [],
+  "slots": {
+    "face": [
+      6,
+      114,
+      160,
+      92
+    ],
+    "indicator": [
+      138,
+      78,
+      22,
+      22
+    ],
+    "status": [
+      20,
+      20,
+      132,
+      18
+    ],
+    "caption": [
+      12,
+      236,
+      148,
+      24
+    ]
+  }
+}

@@ -1,0 +1,98 @@
+[
+  {
+    "id": "neutral",
+    "title": "自然",
+    "class_id": 0,
+    "requires_classifier": true,
+    "duration_ms": 0,
+    "source": "用户",
+    "example": "明天出门要带伞吗？",
+    "trigger": "客观问答、指令、引用、反话不明或证据不足。",
+    "visual": "保持当前状态，撤下上一种情绪。",
+    "limit": "“播放一首开心的歌”不是分享喜悦。"
+  },
+  {
+    "id": "happy",
+    "title": "开心",
+    "class_id": 1,
+    "requires_classifier": true,
+    "duration_ms": 1600,
+    "source": "用户",
+    "example": "我的驾照终于考过了！",
+    "trigger": "用户分享好消息，或助手明确祝贺。",
+    "visual": "笑眼上扬，轻快弹起两次。",
+    "limit": "意外强于喜悦时先判惊讶。坏消息里的“太棒了”不笑。"
+  },
+  {
+    "id": "caring",
+    "title": "关心",
+    "class_id": 2,
+    "requires_classifier": true,
+    "duration_ms": 2200,
+    "source": "用户",
+    "example": "这两天我真的好累。",
+    "trigger": "对方受挫、害怕、疲惫，需要被安慰。",
+    "visual": "双眼略微倾斜并靠近，轻缓下沉。",
+    "limit": "对方难过时优先关心，不能让机器人自顾自委屈。"
+  },
+  {
+    "id": "surprised",
+    "title": "惊讶",
+    "class_id": 3,
+    "requires_classifier": true,
+    "duration_ms": 950,
+    "source": "用户",
+    "example": "我家猫居然自己开门了！",
+    "trigger": "有明确意外、反转或难以置信的事实。",
+    "visual": "双眼快速睁圆，右上三条短线弹出后收回。",
+    "limit": "“惊讶用英语怎么说”只是提问。危险或伤病优先关心。"
+  },
+  {
+    "id": "curious",
+    "title": "好奇",
+    "class_id": 4,
+    "requires_classifier": true,
+    "duration_ms": 1500,
+    "source": "用户",
+    "example": "猜猜我给你带了什么？",
+    "trigger": "邀请猜测、卖关子，或助手有意追问线索。",
+    "visual": "大小眼向一侧探看，问号轻摆。",
+    "limit": "普通问句保留自然。连线等待使用转圈。"
+  },
+  {
+    "id": "shy",
+    "title": "害羞",
+    "class_id": 5,
+    "requires_classifier": true,
+    "duration_ms": 1400,
+    "source": "用户",
+    "example": "你笑起来真好看。",
+    "trigger": "对机器人直接表达亲近或赞美。",
+    "visual": "视线略避开，收成小笑眼，脸颊浮起粉色短线。",
+    "limit": "夸别人或要求停止称赞时不触发。"
+  },
+  {
+    "id": "proud",
+    "title": "得意",
+    "class_id": 6,
+    "requires_classifier": true,
+    "duration_ms": 1300,
+    "source": "助手",
+    "example": "嘿嘿，这回我可算对了！",
+    "trigger": "助手轻松自夸，或对方认可机器人的具体表现。",
+    "visual": "一眼俏皮眯起，另一眼抬高，星光一闪。",
+    "limit": "工具成功由事件提示。普通的“已完成”不贴得意。"
+  },
+  {
+    "id": "sad",
+    "title": "委屈",
+    "class_id": 7,
+    "requires_classifier": true,
+    "duration_ms": 1250,
+    "source": "助手",
+    "example": "唉，我又把自己的台词忘了。",
+    "trigger": "机器人用轻松语气自嘲或失落。",
+    "visual": "双眼垂低靠拢，眼角短暂挂一滴泪。",
+    "limit": "用户的痛苦归关心。纠错、严肃道歉及用户批评时保持自然。"
+  }
+]

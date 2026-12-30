@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "id": "k151",
+  "width": 320,
+  "height": 240,
+  "outline": "rect",
+  "radius": 0,
+  "cutouts": [],
+  "slots": {
+    "face": [
+      36,
+      48,
+      248,
+      142
+    ],
+    "indicator": [
+      284,
+      39,
+      24,
+      24
+    ],
+    "status": [
+      12,
+      8,
+      296,
+      20
+    ],
+    "caption": [
+      32,
+      204,
+      256,
+      28
+    ]
+  }
+}

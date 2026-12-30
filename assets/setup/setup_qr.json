@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "group": "setup",
+  "id": "setup_qr",
+  "title": "扫码引导",
+  "class_id": null,
+  "requires_classifier": false,
+  "duration_ms": 0,
+  "source": "配网页",
+  "example": "热点、蓝牙或网页认领",
+  "trigger": "页面正在显示二维码。",
+  "visual": "仅右上小双眼看向码区，码区保持静止。",
+  "limit": "切页即退。左侧示意框不可扫码。"
+}

@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "group": "notifications",
+  "id": "message",
+  "title": "新消息",
+  "class_id": null,
+  "requires_classifier": false,
+  "duration_ms": 5000,
+  "source": "通知",
+  "example": "收到消息",
+  "trigger": "收到 message。",
+  "visual": "单眼挑高，信封轻跳。",
+  "limit": "被通话或维护打断时让位。"
+}

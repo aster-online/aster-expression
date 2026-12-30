@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "group": "states",
+  "id": "idle",
+  "title": "待机",
+  "class_id": null,
+  "requires_classifier": false,
+  "duration_ms": 0,
+  "source": "本机",
+  "example": "空闲，等待唤醒",
+  "trigger": "空闲且没有更高优先级提示。",
+  "visual": "自然呼吸、缓慢侧看后回中。",
+  "limit": "收到唤醒或其他事件退出。"
+}

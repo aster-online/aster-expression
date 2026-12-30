@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "group": "emotions",
+  "id": "sad",
+  "title": "委屈",
+  "class_id": 7,
+  "requires_classifier": true,
+  "duration_ms": 1250,
+  "source": "助手",
+  "example": "唉，我又把自己的台词忘了。",
+  "trigger": "机器人用轻松语气自嘲或失落。",
+  "visual": "双眼垂低靠拢，眼角短暂挂一滴泪。",
+  "limit": "用户的痛苦归关心。纠错、严肃道歉及用户批评时保持自然。"
+}

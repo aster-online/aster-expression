@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "group": "states",
+  "id": "announcement",
+  "title": "主动播报",
+  "class_id": null,
+  "requires_classifier": false,
+  "duration_ms": 0,
+  "source": "本机",
+  "example": "已接受本次主动播报",
+  "trigger": "机器人进入播报态。",
+  "visual": "一侧显示声波，双眼随播报节奏起伏。",
+  "limit": "取消、结束或失败立即退出，不假装正在收音。"
+}

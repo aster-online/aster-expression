@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "group": "states",
+  "id": "speaking",
+  "title": "说话",
+  "class_id": null,
+  "requires_classifier": false,
+  "duration_ms": 0,
+  "source": "本机",
+  "example": "扬声器正在播放回复",
+  "trigger": "检测到实际播放。",
+  "visual": "双眼随音量小幅伸缩，可叠加对话表情。",
+  "limit": "音频排空或被打断后切回聆听。"
+}

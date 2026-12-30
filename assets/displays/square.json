@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "id": "square",
+  "width": 240,
+  "height": 240,
+  "outline": "rect",
+  "radius": 0,
+  "cutouts": [],
+  "slots": {
+    "face": [
+      8,
+      56,
+      224,
+      128
+    ],
+    "indicator": [
+      208,
+      28,
+      22,
+      22
+    ],
+    "status": [
+      12,
+      6,
+      216,
+      18
+    ],
+    "caption": [
+      16,
+      200,
+      208,
+      26
+    ]
+  }
+}

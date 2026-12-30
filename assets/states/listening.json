@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "group": "states",
+  "id": "listening",
+  "title": "聆听",
+  "class_id": null,
+  "requires_classifier": false,
+  "duration_ms": 0,
+  "source": "本机",
+  "example": "通话就绪，等待说话",
+  "trigger": "连接可用，正在等输入。",
+  "visual": "双眼平视并稍微放大，保持专注。",
+  "limit": "输入结束、开始播放或挂断时切换。"
+}

@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "group": "reactions",
+  "id": "hello",
+  "title": "靠近问候",
+  "class_id": null,
+  "requires_classifier": false,
+  "duration_ms": 1500,
+  "source": "接近",
+  "example": "检测到有人靠近",
+  "trigger": "空闲并首次越过接近阈值。",
+  "visual": "睁眼后单眼眨一下。",
+  "limit": "离开后再次靠近才重新触发。"
+}

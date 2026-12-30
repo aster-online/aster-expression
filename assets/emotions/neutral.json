@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "group": "emotions",
+  "id": "neutral",
+  "title": "自然",
+  "class_id": 0,
+  "requires_classifier": true,
+  "duration_ms": 0,
+  "source": "用户",
+  "example": "明天出门要带伞吗？",
+  "trigger": "客观问答、指令、引用、反话不明或证据不足。",
+  "visual": "保持当前状态，撤下上一种情绪。",
+  "limit": "“播放一首开心的歌”不是分享喜悦。"
+}

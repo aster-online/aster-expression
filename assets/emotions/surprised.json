@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "group": "emotions",
+  "id": "surprised",
+  "title": "惊讶",
+  "class_id": 3,
+  "requires_classifier": true,
+  "duration_ms": 950,
+  "source": "用户",
+  "example": "我家猫居然自己开门了！",
+  "trigger": "有明确意外、反转或难以置信的事实。",
+  "visual": "双眼快速睁圆，右上三条短线弹出后收回。",
+  "limit": "“惊讶用英语怎么说”只是提问。危险或伤病优先关心。"
+}

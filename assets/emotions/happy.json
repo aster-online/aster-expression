@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "group": "emotions",
+  "id": "happy",
+  "title": "开心",
+  "class_id": 1,
+  "requires_classifier": true,
+  "duration_ms": 1600,
+  "source": "用户",
+  "example": "我的驾照终于考过了！",
+  "trigger": "用户分享好消息，或助手明确祝贺。",
+  "visual": "笑眼上扬，轻快弹起两次。",
+  "limit": "意外强于喜悦时先判惊讶。坏消息里的“太棒了”不笑。"
+}

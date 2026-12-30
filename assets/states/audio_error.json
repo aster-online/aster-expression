@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "group": "states",
+  "id": "audio_error",
+  "title": "音频不可用",
+  "class_id": null,
+  "requires_classifier": false,
+  "duration_ms": 0,
+  "source": "本机",
+  "example": "本机音频设备不可用",
+  "trigger": "音频能力不可用。",
+  "visual": "低位平眼，扬声器带叉。",
+  "limit": "仅音频恢复或进入维护页时退出。"
+}

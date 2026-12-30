@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "group": "setup",
+  "id": "setup_wait",
+  "title": "等待配置",
+  "class_id": null,
+  "requires_classifier": false,
+  "duration_ms": 0,
+  "source": "配网页",
+  "example": "等待用户操作",
+  "trigger": "配网等待页或 USB 维护页。",
+  "visual": "缩小双眼置于页面上半部。",
+  "limit": "切页即退，给说明文字和按钮留位。"
+}

@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "id": "connecting",
+  "keyframes": [
+    {
+      "at_ms": 0,
+      "left_open": 0.713,
+      "right_open": 1,
+      "x": 0,
+      "y": 0,
+      "easing": "smoothstep"
+    },
+    {
+      "at_ms": 800,
+      "left_open": 0.713,
+      "right_open": 1,
+      "x": 0,
+      "y": 0.08,
+      "easing": "smoothstep"
+    },
+    {
+      "at_ms": 1600,
+      "left_open": 0.713,
+      "right_open": 1,
+      "x": 0,
+      "y": 0,
+      "easing": "smoothstep"
+    }
+  ]
+}

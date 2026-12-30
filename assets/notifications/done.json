@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "group": "notifications",
+  "id": "done",
+  "title": "任务完成",
+  "class_id": null,
+  "requires_classifier": false,
+  "duration_ms": 5000,
+  "source": "通知",
+  "example": "任务完成",
+  "trigger": "收到 done。",
+  "visual": "笑眼配对勾。",
+  "limit": "被通话或维护打断时让位。"
+}

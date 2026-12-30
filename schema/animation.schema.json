@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Experimental eye track v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "id",
+    "keyframes"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "keyframes": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "at_ms",
+          "left_open",
+          "right_open",
+          "x",
+          "y",
+          "easing"
+        ],
+        "properties": {
+          "at_ms": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "left_open": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "right_open": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "x": {
+            "type": "number",
+            "minimum": -1,
+            "maximum": 1
+          },
+          "y": {
+            "type": "number",
+            "minimum": -1,
+            "maximum": 1
+          },
+          "easing": {
+            "enum": [
+              "linear",
+              "smoothstep"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

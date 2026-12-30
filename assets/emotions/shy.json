@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "group": "emotions",
+  "id": "shy",
+  "title": "害羞",
+  "class_id": 5,
+  "requires_classifier": true,
+  "duration_ms": 1400,
+  "source": "用户",
+  "example": "你笑起来真好看。",
+  "trigger": "对机器人直接表达亲近或赞美。",
+  "visual": "视线略避开，收成小笑眼，脸颊浮起粉色短线。",
+  "limit": "夸别人或要求停止称赞时不触发。"
+}

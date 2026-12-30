@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "group": "notifications",
+  "id": "server",
+  "title": "检查服务",
+  "class_id": null,
+  "requires_classifier": false,
+  "duration_ms": 5000,
+  "source": "通知",
+  "example": "有服务需要检查",
+  "trigger": "收到 server。",
+  "visual": "大小眼配琥珀色提示，不替换真实联网状态。",
+  "limit": "被通话或维护打断时让位。"
+}

@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "group": "emotions",
+  "id": "curious",
+  "title": "好奇",
+  "class_id": 4,
+  "requires_classifier": true,
+  "duration_ms": 1500,
+  "source": "用户",
+  "example": "猜猜我给你带了什么？",
+  "trigger": "邀请猜测、卖关子，或助手有意追问线索。",
+  "visual": "大小眼向一侧探看，问号轻摆。",
+  "limit": "普通问句保留自然。连线等待使用转圈。"
+}

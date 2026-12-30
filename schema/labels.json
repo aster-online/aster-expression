@@ -1,0 +1,42 @@
+[
+  {
+    "id": "neutral",
+    "class_id": 0,
+    "title": "自然"
+  },
+  {
+    "id": "happy",
+    "class_id": 1,
+    "title": "开心"
+  },
+  {
+    "id": "caring",
+    "class_id": 2,
+    "title": "关心"
+  },
+  {
+    "id": "surprised",
+    "class_id": 3,
+    "title": "惊讶"
+  },
+  {
+    "id": "curious",
+    "class_id": 4,
+    "title": "好奇"
+  },
+  {
+    "id": "shy",
+    "class_id": 5,
+    "title": "害羞"
+  },
+  {
+    "id": "proud",
+    "class_id": 6,
+    "title": "得意"
+  },
+  {
+    "id": "sad",
+    "class_id": 7,
+    "title": "委屈"
+  }
+]

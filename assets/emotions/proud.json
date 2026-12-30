@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "group": "emotions",
+  "id": "proud",
+  "title": "得意",
+  "class_id": 6,
+  "requires_classifier": true,
+  "duration_ms": 1300,
+  "source": "助手",
+  "example": "嘿嘿，这回我可算对了！",
+  "trigger": "助手轻松自夸，或对方认可机器人的具体表现。",
+  "visual": "一眼俏皮眯起，另一眼抬高，星光一闪。",
+  "limit": "工具成功由事件提示。普通的“已完成”不贴得意。"
+}

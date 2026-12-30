@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "group": "setup",
+  "id": "setup_result",
+  "title": "配网结果",
+  "class_id": null,
+  "requires_classifier": false,
+  "duration_ms": 0,
+  "source": "配网页",
+  "example": "展示配网处理结果",
+  "trigger": "收到配网成功或失败结果。",
+  "visual": "结果页让出双眼区域，优先显示结果与下一步。",
+  "limit": "由固件结果页控制，示意为成功分支。"
+}

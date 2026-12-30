@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aster · 表情图鉴 02</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101315;color:#f4f6f6;font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;--muted:#a5b2b4;--a:#91efdf;--border:#30373a}
+main,header{max-width:1250px;margin:auto;padding:0 34px}button{color:inherit;font:inherit;cursor:pointer;border:1px solid var(--border);background:#1a2022;border-radius:12px;padding:9px 14px;transition:background .18s}
+button:hover{background:#263135}button:focus-visible{outline:2px solid white;outline-offset:3px}button:active{transform:translateY(1px)}
+header,.row,nav,.tools,.brand,footer,.actions{display:flex;align-items:center;gap:12px}header,.row,footer{justify-content:space-between}
+header{height:82px;border-bottom:1px solid var(--border)}.brand{font-size:22px;font-weight:650;letter-spacing:-.8px}.brand i{display:flex;align-items:center;justify-content:center;gap:5px;width:34px;height:34px;background:var(--a);border-radius:11px}.brand i:before,.brand i:after{content:'';background:#102420;width:6px;height:12px;border-radius:5px}.brand i:after{height:16px}.brand span{font-size:13px;letter-spacing:.02em;font-weight:450;padding-left:12px;border-left:1px solid #475054;color:#aebdbe}
+h1{font-size:clamp(27px,3vw,37px);letter-spacing:-.04em;line-height:1.2;margin:0 0 12px}p{margin:0;color:var(--muted)}.intro{margin:34px 0 24px}
+.accent{background:var(--a);border-color:transparent;color:#133831;font-weight:600}.accent:hover{background:#bdfff1}
+nav{border-bottom:1px solid var(--border);gap:22px;overflow:auto;scrollbar-width:none}nav button{display:flex;align-items:center;white-space:nowrap;gap:7px;padding:11px 1px 15px;background:none;border:none;border-bottom:2px solid transparent;border-radius:0;color:#abb6b8}
+nav button.on{color:var(--a);border-color:var(--a)}nav small{font:12px ui-monospace,monospace;padding:1px 6px;border-radius:6px;background:#293035}
+section{display:grid;grid-template-columns:36% 1fr;align-items:start;gap:28px;margin:25px 0}aside{background:#1a1f22;border-radius:21px;padding:15px;border:1px solid var(--border);position:sticky;top:16px}
+canvas{display:block;width:100%;height:auto;border-radius:12px;background:#000}#screen{border-radius:14px}.controls{padding:14px 2px 12px;border-bottom:1px solid var(--border)}.controls button{padding:5px 9px;font-size:13px}.tools{gap:6px}#time{font:13px ui-monospace,monospace;color:#b5c7c7}.details{padding:18px 6px 7px}.details h2{font-size:23px;margin:0}.chip{border-radius:7px;padding:4px 8px;font-size:12px;white-space:nowrap;color:#b9c7d1;background:#323d43}.chip.ai{background:#163e36;color:var(--a)}
+#example{font-size:16px;margin:14px 0 12px;color:#ecf2f0;line-height:1.6}#example b{font-size:12px;color:var(--a);font-weight:500;margin-right:9px}#desc,#avoid{font-size:14px}#avoid{margin-top:9px;padding-top:10px;border-top:1px solid var(--border)}
+#grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.tile{border-radius:16px;padding:7px;text-align:left;min-width:0;position:relative}.tile.active{border-color:var(--a);background:#1c302e;box-shadow:0 0 0 1px var(--a)}.tile strong,.tile small{display:block;margin:7px 4px 0;font-size:15px;font-weight:550}.tile small{font:12px ui-monospace,monospace;color:var(--muted);margin:3px 4px 7px}
+#hint{font-size:14px;margin-bottom:15px}.note{margin-top:21px;padding:18px 20px;background:#171c1e;border-radius:16px}.note h3{margin:0 0 10px;font-size:15px}.note p{font-size:14px;line-height:1.8}.note em{font-style:normal;color:#c3f6e8}.note p+p{margin-top:7px}
+footer{flex-wrap:wrap;border-top:1px solid var(--border);padding:22px 0 38px;color:var(--muted);font-size:13px}footer button{padding:6px 10px}
+@media(max-width:1040px){#grid{grid-template-columns:repeat(3,minmax(0,1fr))}section{grid-template-columns:39% 1fr;gap:18px}nav{gap:15px}main,header{padding:0 20px}}
+@media(max-width:750px){header{height:63px}.brand span{display:none}.intro{margin:22px 0 10px}.intro p{font-size:14px}section{display:block;margin-top:15px}aside{position:static;margin-bottom:18px;padding:10px}#screen{max-height:32vh;object-fit:contain}.controls{padding:9px 0}header button{font-size:13px;padding:8px 10px}.details{padding:10px 5px 4px}.details h2{font-size:20px}#example{margin:6px 0;font-size:15px}#grid{gap:8px}main,header{padding:0 14px}.tile{padding:5px;border-radius:12px}.tile strong{font-size:14px}.tile small{font-size:11px;overflow-wrap:anywhere}.tile canvas{border-radius:8px}nav{display:grid;grid-template-columns:repeat(3,1fr);gap:1px 7px;padding:3px 0 7px}nav button{font-size:13px;justify-content:center;gap:4px;padding:7px 0 5px}nav small{font-size:10px}.actions{gap:7px}#hint{margin-bottom:10px}.note{padding:15px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#opinion{font-size:14px;color:#d3dedf;padding:12px 14px;border-radius:11px;margin-top:10px;background:#101719;line-height:1.75}#opinion b{font-weight:600;color:var(--a);margin-right:8px}
+#compare[aria-pressed=true]{background:#4a3c27;color:#ffe6b3}
+#compare{white-space:nowrap}.controls{gap:4px}.tile small{overflow-wrap:anywhere}
+@media(max-width:1050px){.controls button{font-size:12px;padding:6px}.tools{gap:4px}.controls{flex-wrap:wrap}}
+@media(max-width:600px){#opinion{padding:9px 12px}.details{padding-top:7px}}
+</style>
+<header><div class="brand"><i></i>Aster<span>K151 &nbsp; / &nbsp; 320 × 240</span></div><div class="actions"><button id="connect">看连接动画</button><button id="demo" class="accent">▶ 模拟对话</button></div></header>
+<main>
+<div class="intro"><h1>表情图鉴 <small style="font:500 15px monospace;color:var(--a)">02</small></h1><p>8 个对话标签需要语义判断，37 个场景由事件触发。点击卡片查看调整理由，切换原版对比。</p></div>
+<nav id="nav" aria-label="场景分类"></nav>
+<section>
+<aside id="player"><canvas id="screen" width="640" height="480" aria-label="机身动画预览"></canvas>
+<div class="row controls"><div class="tools"><button id="prev" aria-label="上一个">←</button><button id="pause">暂停</button><button id="next" aria-label="下一个">→</button><button id="replay">重播</button><button id="compare" aria-pressed="false">看原版</button></div><span id="time"></span></div>
+<div class="details" aria-live="polite"><div class="row"><h2 id="title"></h2><span id="mode" class="chip"></span></div>
+<div id="example"></div><div id="opinion"></div><p style="margin-top:10px" id="desc"></p><p id="avoid"></p></div>
+</aside>
+<article><p id="hint"></p><div id="grid"></div>
+<div class="note"><h3>分类边界</h3>
+<p><em>先判断有没有必要动脸。</em> 操作指令、引用、翻译、推测不准和普通问答都选自然。保留当下的聆听或说话状态。</p>
+<p><em>再看是谁在说。</em> 用户说“我好难过”选关心。机器人轻松地自嘲才选委屈。被夸害羞由语义判断，连续摸头后害羞由本机触发。</p>
+<p><em>打断立即清场。</em> 同一时刻只显示一种对话表情。静音、故障与配网优先，过期结果不补播。</p></div>
+</article></section>
+<footer>离线设计预览 · 实际动作时长见卡片，单项停留用于观察 · 不连接设备或模型<button id="download">导出 8 个分类标签 ↓</button></footer>
+</main>
+<script>
+const groups=[
+  {
+    "name": "对话表情",
+    "kind": "语义分类",
+    "hint": "给模型的八个互斥标签。自然是保留当前状态，不额外演表情。",
+    "items": [
+      {
+        "id": "neutral",
+        "title": "自然",
+        "class_id": 0,
+        "requires_classifier": true,
+        "duration_ms": 0,
+        "source": "用户",
+        "example": "明天出门要带伞吗？",
+        "trigger": "客观问答、指令、引用、反话不明或证据不足。",
+        "visual": "保持当前状态，撤下上一种情绪。",
+        "limit": "“播放一首开心的歌”不是分享喜悦。"
+      },
+      {
+        "id": "happy",
+        "title": "开心",
+        "class_id": 1,
+        "requires_classifier": true,
+        "duration_ms": 1600,
+        "source": "用户",
+        "example": "我的驾照终于考过了！",
+        "trigger": "用户分享好消息，或助手明确祝贺。",
+        "visual": "笑眼上扬，轻快弹起两次。",
+        "limit": "意外强于喜悦时先判惊讶。坏消息里的“太棒了”不笑。"
+      },
+      {
+        "id": "caring",
+        "title": "关心",
+        "class_id": 2,
+        "requires_classifier": true,
+        "duration_ms": 2200,
+        "source": "用户",
+        "example": "这两天我真的好累。",
+        "trigger": "对方受挫、害怕、疲惫，需要被安慰。",
+        "visual": "双眼略微倾斜并靠近，轻缓下沉。",
+        "limit": "对方难过时优先关心，不能让机器人自顾自委屈。"
+      },
+      {
+        "id": "surprised",
+        "title": "惊讶",
+        "class_id": 3,
+        "requires_classifier": true,
+        "duration_ms": 950,
+        "source": "用户",
+        "example": "我家猫居然自己开门了！",
+        "trigger": "有明确意外、反转或难以置信的事实。",
+        "visual": "双眼快速睁圆，右上三条短线弹出后收回。",
+        "limit": "“惊讶用英语怎么说”只是提问。危险或伤病优先关心。"
+      },
+      {
+        "id": "curious",
+        "title": "好奇",
+        "class_id": 4,
+        "requires_classifier": true,
+        "duration_ms": 1500,
+        "source": "用户",
+        "example": "猜猜我给你带了什么？",
+        "trigger": "邀请猜测、卖关子，或助手有意追问线索。",
+        "visual": "大小眼向一侧探看，问号轻摆。",
+        "limit": "普通问句保留自然。连线等待使用转圈。"
+      },
+      {
+        "id": "shy",
+        "title": "害羞",
+        "class_id": 5,
+        "requires_classifier": true,
+        "duration_ms": 1400,
+        "source": "用户",
+        "example": "你笑起来真好看。",
+        "trigger": "对机器人直接表达亲近或赞美。",
+        "visual": "视线略避开，收成小笑眼，脸颊浮起粉色短线。",
+        "limit": "夸别人或要求停止称赞时不触发。"
+      },
+      {
+        "id": "proud",
+        "title": "得意",
+        "class_id": 6,
+        "requires_classifier": true,
+        "duration_ms": 1300,
+        "source": "助手",
+        "example": "嘿嘿，这回我可算对了！",
+        "trigger": "助手轻松自夸，或对方认可机器人的具体表现。",
+        "visual": "一眼俏皮眯起，另一眼抬高，星光一闪。",
+        "limit": "工具成功由事件提示。普通的“已完成”不贴得意。"
+      },
+      {
+        "id": "sad",
+        "title": "委屈",
+        "class_id": 7,
+        "requires_classifier": true,
+        "duration_ms": 1250,
+        "source": "助手",
+        "example": "唉，我又把自己的台词忘了。",
+        "trigger": "机器人用轻松语气自嘲或失落。",
+        "visual": "双眼垂低靠拢，眼角短暂挂一滴泪。",
+        "limit": "用户的痛苦归关心。纠错、严肃道歉及用户批评时保持自然。"
+      }
+    ]
+  },
+  {
+    "name": "通话与状态",
+    "kind": "状态驱动",
+    "hint": "播放内容可以有情绪，状态文字始终独立。语音和连接事件不需要语义分类。",
+    "items": [
+      {
+        "id": "idle",
+        "title": "待机",
+        "class_id": null,
+        "requires_classifier": false,
+        "duration_ms": 0,
+        "source": "本机",
+        "example": "空闲，等待唤醒",
+        "trigger": "空闲且没有更高优先级提示。",
+        "visual": "自然呼吸、缓慢侧看后回中。",
+        "limit": "收到唤醒或其他事件退出。"
+      },
+      {
+        "id": "connecting",
+        "title": "连接中",
+        "class_id": null,
+        "requires_classifier": false,
+        "duration_ms": 0,
+        "source": "本机",
+        "example": "唤醒后正在建立通话",
+        "trigger": "通话进入 starting。",
+        "visual": "保留完整大小眼。电量下方转圈，底部显示 Connecting。",
+        "limit": "接通、失败、取消立即停圈，不等待动画结束。"
+      },
+      {
+        "id": "listening",
+        "title": "聆听",
+        "class_id": null,
+        "requires_classifier": false,
+        "duration_ms": 0,
+        "source": "本机",
+        "example": "通话就绪，等待说话",
+        "trigger": "连接可用，正在等输入。",
+        "visual": "双眼平视并稍微放大，保持专注。",
+        "limit": "输入结束、开始播放或挂断时切换。"
+      },
+      {
+        "id": "thinking",
+        "title": "思考",
+        "class_id": null,
+        "requires_classifier": false,
+        "duration_ms": 0,
+        "source": "会话",
+        "example": "话音结束，回复还在准备",
+        "trigger": "有明确等待回复事件且持续超过 450 毫秒。",
+        "visual": "双眼看向右上方的三个光点，光点依次亮起。",
+        "limit": "首帧、打断、失败即停。没有可靠事件时维持聆听。"
+      },
+      {
+        "id": "speaking",
+        "title": "说话",
+        "class_id": null,
+        "requires_classifier": false,
+        "duration_ms": 0,
+        "source": "本机",
+        "example": "扬声器正在播放回复",
+        "trigger": "检测到实际播放。",
+        "visual": "双眼随音量小幅伸缩，可叠加对话表情。",
+        "limit": "音频排空或被打断后切回聆听。"
+      },
+      {
+        "id": "interrupt",
+        "title": "打断",
+        "class_id": null,
+        "requires_classifier": false,
+        "duration_ms": 180,
+        "source": "本机",
+        "example": "用户插话或按下停止键",
+        "trigger": "确认插话或停止播放。",
+        "visual": "立即清除旧表情，眼睛短促一收再睁开。",
+        "limit": "直接进入聆听或结束，不阻塞停播。"
+      },
+      {
+        "id": "ending",
+        "title": "结束通话",
+        "class_id": null,
+        "requires_classifier": false,
+        "duration_ms": 0,
+        "source": "本机",
+        "example": "收到通话结束事件",
+        "trigger": "通话进入 ending。",
+        "visual": "平眼轻轻合拢一次，平稳放松。",
+        "limit": "通话释放即退，不等待眨眼完成。"
+      },
+      {
+        "id": "announcement",
+        "title": "主动播报",
+        "class_id": null,
+        "requires_classifier": false,
+        "duration_ms": 0,
+        "source": "本机",
+        "example": "已接受本次主动播报",
+        "trigger": "机器人进入播报态。",
+        "visual": "一侧显示声波，双眼随播报节奏起伏。",
+        "limit": "取消、结束或失败立即退出，不假装正在收音。"
+      },
+      {
+        "id": "muted",
+        "title": "静音",
+        "class_id": null,
+        "requires_classifier": false,
+        "duration_ms": 0,
+        "source": "本机",
+        "example": "麦克风已静音",
+        "trigger": "本机静音标志有效。",
+        "visual": "暖橙色平眼，配划线麦克风。",
+        "limit": "解除静音前不得被语义表情覆盖。"
+      },
+      {
+        "id": "offline",
+        "title": "离线",
+        "class_id": null,
+        "requires_classifier": false,
+        "duration_ms": 0,
+        "source": "本机",
+        "example": "服务器连接已断开",
+        "trigger": "设备长连接断开。",
+        "visual": "蓝灰低位眼，划线云朵保持可见。",
+        "limit": "重连成功退出，清除断开前的语义事件。"
+      },
+      {
+        "id": "call_error",
+        "title": "连接失败",
+        "class_id": null,
+        "requires_classifier": false,
+        "duration_ms": 0,
+        "source": "本机",
+        "example": "语音连接未能建立",
+        "trigger": "已有网关连接，但本次通话失败。",
+        "visual": "两眼短暂下垂，琥珀色感叹号。",
+        "limit": "跟随机身故障提示计时或新一轮连接。"
+      },
+      {
+        "id": "audio_error",
+        "title": "音频不可用",
+        "class_id": null,
+        "requires_classifier": false,
+        "duration_ms": 0,
+        "source": "本机",
+        "example": "本机音频设备不可用",
+        "trigger": "音频能力不可用。",
+        "visual": "低位平眼，扬声器带叉。",
+        "limit": "仅音频恢复或进入维护页时退出。"
+      }
+    ]
+  },
+  {
+    "name": "本机互动",
+    "kind": "传感器",
+    "hint": "直接复用触摸、惯性、环境光与电源事件。触摸害羞与语义害羞共用同一套画法。",
+    "items": [
+      {
+        "id": "hello",
+        "title": "靠近问候",
+        "class_id": null,
+        "requires_classifier": false,
+        "duration_ms": 1500,
+        "source": "接近",
+        "example": "检测到有人靠近",
+        "trigger": "空闲并首次越过接近阈值。",
+        "visual": "睁眼后单眼眨一下。",
+        "limit": "离开后再次靠近才重新触发。"
+      },
+      {
+        "id": "cuddle",
+        "title": "摸头",
+        "class_id": null,
+        "requires_classifier": false,
+        "duration_ms": 2000,
+        "source": "触摸",
+        "example": "头顶轻触",
+        "trigger": "正常轻触，睡醒轻触可延长到 4 秒。",
+        "visual": "两道弯眼缓缓上抬，爱心浮起。",
+        "limit": "松手后按本机定时退出。"
+      },
+      {
+        "id": "tickle",
+        "title": "挠痒",
+        "class_id": null,
+        "requires_classifier": false,
+        "duration_ms": 1700,
+        "source": "触摸",
+        "example": "手指划过头顶",
+        "trigger": "触摸横跨两侧。",
+        "visual": "眯眼快速笑动，两侧各有一对小短线。",
+        "limit": "触摸结束后按本机定时退出。"
+      },
+      {
+        "id": "touch_shy",
+        "title": "连摸害羞",
+        "class_id": null,
+        "requires_classifier": false,
+        "duration_ms": 2000,
+        "source": "触摸",
+        "example": "短时间内连续触摸三次",
+        "trigger": "触发固件 shy 反应。",
+        "visual": "复用害羞表情，视线向旁边躲开。",
+        "limit": "触摸结束后按本机定时退出。"
+      },
+      {
+        "id": "lift",
+        "title": "被抱起",
+        "class_id": null,
+        "requires_classifier": false,
+        "duration_ms": 2000,
+        "source": "惯性",
+        "example": "检测到明显的加速度变化",
+        "trigger": "固件判定 lift。",
+        "visual": "双眼轻轻上浮，出现向上箭头。",
+        "limit": "回稳后退出，连续晃动转为晕眩。"
+      },
+      {
+        "id": "dizzy",
+        "title": "晕眩",
+        "class_id": null,
+        "requires_classifier": false,
+        "duration_ms": 2000,
+        "source": "惯性",
+        "example": "短时间多次晃动",
+        "trigger": "固件判定 dizzy。",
+        "visual": "视线左右错动，两颗小星错位摇摆。",
+        "limit": "静止后按本机策略回落，不驱动舵机。"
+      },
+      {
+        "id": "nap",
+        "title": "睡眠",
+        "class_id": null,
+        "requires_classifier": false,
+        "duration_ms": 0,
+        "source": "光照",
+        "example": "空闲且持续昏暗",
+        "trigger": "现有暗环境策略判定入睡。",
+        "visual": "两条暗色短眼缓慢呼吸。",
+        "limit": "唤醒、接近、触摸或环境变亮时退出。"
+      },
+      {
+        "id": "low",
+        "title": "低电量",
+        "class_id": null,
+        "requires_classifier": false,
+        "duration_ms": 6000,
+        "source": "电源",
+        "example": "未充电且电量降至 15% 或以下",
+        "trigger": "首次越过电量阈值。",
+        "visual": "双眼半合，琥珀色电池只剩一格。",
+        "limit": "提示结束后保留电量读数，遵守现有防抖。"
+      },
+      {
+        "id": "charge",
+        "title": "开始充电",
+        "class_id": null,
+        "requires_classifier": false,
+        "duration_ms": 3000,
+        "source": "电源",
+        "example": "连接外部电源",
+        "trigger": "开始充电沿。",
+        "visual": "双眼由半睁到明亮，绿色闪电轻跳。",
+        "limit": "提示到时恢复，不循环打扰。"
+      }
+    ]
+  },
+  {
+    "name": "动作配合",
+    "kind": "动作事件",
+    "hint": "仅模拟眼睛跟随已确认的动作节拍。任何表情都不能自行发起电机动作。",
+    "items": [
+      {
+        "id": "nod",
+        "title": "点头",
+        "class_id": null,
+        "requires_classifier": false,
+        "duration_ms": 0,
+        "source": "动作",
+        "example": "点头动作执行中",
+        "trigger": "收到本机 nod 节拍。",
+        "visual": "眼睛向下轻压，再抬回正中。",
+        "limit": "动作结束、取消或保护触发时退出。"
+      },
+      {
+        "id": "shake",
+        "title": "摇头",
+        "class_id": null,
+        "requires_classifier": false,
+        "duration_ms": 0,
+        "source": "动作",
+        "example": "摇头动作执行中",
+        "trigger": "收到本机 shake 节拍。",
+        "visual": "双眼一起左右摆两次。",
+        "limit": "动作结束、取消或保护触发时退出。"
+      },
+      {
+        "id": "survey",
+        "title": "环视",
+        "class_id": null,
+        "requires_classifier": false,
+        "duration_ms": 0,
+        "source": "动作",
+        "example": "环视动作执行中",
+        "trigger": "收到本机 survey 节拍。",
+        "visual": "视线先左后右，停顿后回中。",
+        "limit": "动作结束、取消或保护触发时退出。"
+      },
+      {
+        "id": "dance",
+        "title": "跳舞",
+        "class_id": null,
+        "requires_classifier": false,
+        "duration_ms": 0,
+        "source": "动作",
+        "example": "舞蹈动作执行中",
+        "trigger": "收到本机 dance 节拍。",
+        "visual": "笑眼踩拍，交替上抬，音符轻跳。",
+        "limit": "动作结束、取消或保护触发时退出。"
+      }
+    ]
+  },
+  {
+    "name": "通知提示",
+    "kind": "通知事件",
+    "hint": "九种现有提示键复用基础眼型。只表现已收到的事件，不代表通知服务已经接入。",
+    "items": [
+      {
+        "id": "done",
+        "title": "任务完成",
+        "class_id": null,
+        "requires_classifier": false,
+        "duration_ms": 5000,
+        "source": "通知",
+        "example": "任务完成",
+        "trigger": "收到 done。",
+        "visual": "笑眼配对勾。",
+        "limit": "被通话或维护打断时让位。"
+      },
+      {
+        "id": "build",
+        "title": "构建通过",
+        "class_id": null,
+        "requires_classifier": false,
+        "duration_ms": 5000,
+        "source": "通知",
+        "example": "构建成功",
+        "trigger": "收到 build。",
+        "visual": "眼睛轻抬，尖括号内出现对勾。",
+        "limit": "被通话或维护打断时让位。"
+      },
+      {
+        "id": "fail",
+        "title": "构建失败",
+        "class_id": null,
+        "requires_classifier": false,
+        "duration_ms": 5000,
+        "source": "通知",
+        "example": "构建失败",
+        "trigger": "收到 fail。",
+        "visual": "眼睛收低，橙色叉号。",
+        "limit": "被通话或维护打断时让位。"
+      },
+      {
+        "id": "server",
+        "title": "检查服务",
+        "class_id": null,
+        "requires_classifier": false,
+        "duration_ms": 5000,
+        "source": "通知",
+        "example": "有服务需要检查",
+        "trigger": "收到 server。",
+        "visual": "大小眼配琥珀色提示，不替换真实联网状态。",
+        "limit": "被通话或维护打断时让位。"
+      },
+      {
+        "id": "meeting",
+        "title": "会议提醒",
+        "class_id": null,
+        "requires_classifier": false,
+        "duration_ms": 5000,
+        "source": "通知",
+        "example": "会议即将开始",
+        "trigger": "收到 meeting。",
+        "visual": "双眼侧看小钟。",
+        "limit": "被通话或维护打断时让位。"
+      },
+      {
+        "id": "focus",
+        "title": "专注结束",
+        "class_id": null,
+        "requires_classifier": false,
+        "duration_ms": 5000,
+        "source": "通知",
+        "example": "本轮专注完成",
+        "trigger": "收到 focus。",
+        "visual": "放松笑眼配圆形完成标志。",
+        "limit": "被通话或维护打断时让位。"
+      },
+      {
+        "id": "rest",
+        "title": "休息提醒",
+        "class_id": null,
+        "requires_classifier": false,
+        "duration_ms": 5000,
+        "source": "通知",
+        "example": "该活动一下了",
+        "trigger": "收到 break，对应固件 rest。",
+        "visual": "双眼慢慢伸展，配小太阳。",
+        "limit": "被通话或维护打断时让位。"
+      },
+      {
+        "id": "brief",
+        "title": "每日简报",
+        "class_id": null,
+        "requires_classifier": false,
+        "duration_ms": 5000,
+        "source": "通知",
+        "example": "简报已就绪",
+        "trigger": "收到 brief。",
+        "visual": "视线逐行平移，配纸页图标。",
+        "limit": "被通话或维护打断时让位。"
+      },
+      {
+        "id": "message",
+        "title": "新消息",
+        "class_id": null,
+        "requires_classifier": false,
+        "duration_ms": 5000,
+        "source": "通知",
+        "example": "收到消息",
+        "trigger": "收到 message。",
+        "visual": "单眼挑高，信封轻跳。",
+        "limit": "被通话或维护打断时让位。"
+      }
+    ]
+  },
+  {
+    "name": "配网界面",
+    "kind": "页面状态",
+    "hint": "这里只展示眼睛的占位和动效。二维码区域留空，预览不生成配网凭据。",
+    "items": [
+      {
+        "id": "setup_wait",
+        "title": "等待配置",
+        "class_id": null,
+        "requires_classifier": false,
+        "duration_ms": 0,
+        "source": "配网页",
+        "example": "等待用户操作",
+        "trigger": "配网等待页或 USB 维护页。",
+        "visual": "缩小双眼置于页面上半部。",
+        "limit": "切页即退，给说明文字和按钮留位。"
+      },
+      {
+        "id": "setup_qr",
+        "title": "扫码引导",
+        "class_id": null,
+        "requires_classifier": false,
+        "duration_ms": 0,
+        "source": "配网页",
+        "example": "热点、蓝牙或网页认领",
+        "trigger": "页面正在显示二维码。",
+        "visual": "仅右上小双眼看向码区，码区保持静止。",
+        "limit": "切页即退。左侧示意框不可扫码。"
+      },
+      {
+        "id": "setup_result",
+        "title": "配网结果",
+        "class_id": null,
+        "requires_classifier": false,
+        "duration_ms": 0,
+        "source": "配网页",
+        "example": "展示配网处理结果",
+        "trigger": "收到配网成功或失败结果。",
+        "visual": "结果页让出双眼区域，优先显示结果与下一步。",
+        "limit": "由固件结果页控制，示意为成功分支。"
+      }
+    ]
+  }
+];
+const smooth=z=>{z=Math.min(1,Math.max(0,z));return z*z*(3-2*z)};
+const ramp=(t,start,end)=>smooth((t-start)/(end-start));
+const bump=(t,mid,sigma)=>Math.exp(-1*((t-mid)/sigma)**2);
+function pose(id,t,i,power=1){
+ const pi=Math.PI,s=Math.sin,side=i*2-1,has=(...keys)=>keys.includes(id);
+ const pulse=s(t*2.6),bob=s(1.6*t),lift=bump(t,.32,.18),voice=(.65*s(17*t)+.35*s(27*t))*power;
+ let x=95+130*i,y=119+2*bob,w=86,h=96,r=29,arch=0,lean=0,cut=0,close=0,col=[132,247,255];
+ const sea=[132,245,221],sky=[151,222,255],muted=[145,176,202],gold=[255,193,126];
+ if(id==='idle')x+=13*(ramp(t%8,.75,1.14)-ramp(t%8,2.3,2.65)-ramp(t%8,4.7,5.1)+ramp(t%8,6.2,6.6));
+ if(id==='happy'){arch=1;col=sea;h=55;w=88;y-=4+9*bump(t,.26,.11)+5*bump(t,.54,.11)}
+ if(id==='caring'){x-=side*7;y+=2+3*bump(t,.72,.38);h=88;w=84;r=38;lean=.13*side;cut=0;col=[148,235,244]}
+ if(id==='surprised'){w=90;h=99+10*bump(t,.18,.105);r=45;y-=6+6*bump(t,.18,.105);col=[186,251,255]}
+ if(id==='curious'){x-=9+3*pulse;h=i?101:69;y-=side*(5+3*pulse);r=32}
+ if(has('shy','touch_shy')){arch=.98;h=43;w=74;x-=10*ramp(t,0,.4);y+=7+4*bump(t,.45,.27);lean=-.09*side;col=[162,248,232]}
+ if(id==='proud'){arch=i?.42:.69;w=85;h=i?73:60;lean=side*.095;r=29;col=sea;y-=9+5*lift;close=i?0:.84*bump(t,.39,.092)}
+ if(id==='sad'){y+=11+2*pulse;w=73;h=66;cut=25;r=24;x-=side*6;col=[136,196,255]}
+ if(id==='connecting')h=i?108:77;
+ if(id==='listening'){r=36;h=99+2*pulse;x-=side*2}
+ if(id==='thinking'){x+=8+3*s(t*2.2);y-=10;h=i?82:76;r=32}
+ if(has('speaking','announcement')){h=98+7*voice;w=84+2*voice;r=36;y-=2*voice;if(id==='announcement')x-=7}
+ if(id==='interrupt'){close=.71*bump(t,.077,.035);r=36;h=99}
+ if(id==='ending'){close=.95*bump(t,.40,.137);y+=5*bump(t,.44,.22)}
+ if(id==='muted'){col=gold;h=45;r=21;y=121}
+ if(id==='offline'){h=63;r=27;col=muted;y+=8}
+ if(id==='audio_error'){h=45;r=19;col=muted;y+=5}
+ if(id==='call_error'){h=i?72:64;cut=13;col=muted;y+=6}
+ if(id==='hello'){r=37;y-=8*lift;close=i?.94*bump(t,.4,.092):0;arch=.22;col=sea}
+ if(id==='cuddle'){arch=1;h=39;w=79;y-=6*bump(t,.67,.45);col=sea}
+ if(id==='tickle'){arch=1;h=44;w=80;y+=5*s(t*15);x+=3*s(14*t);col=sea}
+ if(id==='lift'){h=i?101:82;r=37;y-=9+4*lift}
+ if(id==='dizzy'){x+=10*s(t*7.3);y+=side*7*s(t*5);h=83+side*10*s(t*5);r=33}
+ if(id==='nap'){h=10+1.5*s(t*1.8);w=77;r=6;y+=10;col=[80,136,166]}
+ if(id==='low'){h=50-7*bump(t,1.45,.65);r=20;cut=10;col=gold;y+=12}
+ if(id==='charge'){h=58+36*ramp(t,.04,.66);r=34;col=sea}
+ if(id==='dance'){h=56+side*6*s(t*8);x+=10*s(t*8);y+=side*8*s(t*8);arch=1;col=sea}
+ if(id==='nod'){const n=(1-Math.cos(t*2*pi/.85))*.5;h=85-13*n;y+=15*n-4;arch=.23;col=sea}
+ if(id==='shake'){x+=19*s(t*7.4);h=77;r=28}
+ if(id==='survey')x-=24*Math.tanh(2.4*s(t*1.8));
+ if(has('done','focus')){arch=id==='done'?.92:.75;h=id==='done'?59:47;col=sea;y-=id==='done'?6*lift:2*bob}
+ if(id==='build'){h=89;col=sea;y-=7*lift;arch=.22}
+ if(id==='fail'){h=69;col=muted;cut=12;y+=4}
+ if(id==='server'){h=i?93:76;r=32}
+ if(has('meeting','message','server','brief','rest','build','fail','done','focus'))y-=3;
+ if(id==='meeting')x+=8*(ramp(t,.05,.33)-ramp(t,1.05,1.37))
+ if(id==='rest'){h=76+23*s(2.1*t);y-=5*s(2.1*t)}
+ if(id==='brief'){const q=t%2.8;x+=9*(2*(ramp(q,0,1.15)-ramp(q,1.15,1.4)+ramp(q,1.4,2.55)-ramp(q,2.55,2.8))-1);y+=4*(2*(ramp(q,1.15,1.4)-ramp(q,2.55,2.8))-1)}
+ if(id==='message'){h=i?101:85;r=34;y-=i?5*lift:0}
+ if(!has('nap','interrupt','ending','hello','proud','dizzy','tickle','dance','muted'))close=Math.max(close,.96*bump(t%4.6,3.78,.068));
+ return [x,y,w,h,r,arch,lean,cut,close,...col]
+}
+function paintEye(c,v){
+ const [x,y,w,h,r,a,theta,cut,blink,...rgb]=v;
+ c.save();c.translate(x,y);c.rotate(theta);c.scale(1,1-blink);
+ c.fillStyle='rgb('+rgb.map(Math.round).join(',')+')';
+ const b=w/2,H=h/2,R=Math.min(b,H,r),d=b-R;
+ // One continuous contour. Interpolate the rounded quadrants into a bowed eyelid.
+ const k=.552285;
+ const P=(u,v,U,V)=>[u+(U-u)*a,v+(V-v)*a];
+ const B=(...pts)=>c.bezierCurveTo(...pts.flat());
+ c.beginPath();
+ const rx=R+(b-R)*a,ry=R+(H+10-R)*a;
+ c.moveTo(-b,-H+ry);
+ c.bezierCurveTo(-b,-H+ry*(1-k),-b+rx*(1-k),-H,-b+rx,-H);
+ c.lineTo(b-rx,-H);
+ c.bezierCurveTo(b-rx*(1-k),-H,b,-H+ry*(1-k),b,-H+ry);
+ c.lineTo(...P(b,H-R,b,10));
+ B(P(b,H-R*(1-k),b,H),P(d+R*k,H,.84*b,H),P(d,H,.72*b,.79*H));
+ B(P(d/2,H,.37*b,.06*H),P(-d/2,H,-.37*b,.06*H),P(-d,H,-.72*b,.79*H));
+ B(P(-d-R*k,H,-.84*b,H),P(-b,H-R*(1-k),-b,H),P(-b,H-R,-b,10));
+ c.closePath();c.fill();
+ if(cut>.01){
+   c.clip();c.scale(x<160?-1:1,1);c.fillStyle='black';c.beginPath();
+   c.moveTo(-b-1,-H-1);c.lineTo(b+1,-H-1);
+   c.lineTo(b+1,-H+cut);c.bezierCurveTo(.35*b,-H+cut*.88,-.29*b,-H-.4,-b-1,-H-.5);c.fill()
+ }
+ c.restore()
+}
+function mixEyes(a,b,u){return b.map((q,i)=>q.map((n,j)=>a[i][j]+(n-a[i][j])*u))}
+function eyesAt(id,t){return [0,1].map(i=>pose(id,t,i))}
+
+function draw(canvas,id,t,full=false,frame={}){
+ const c=canvas.getContext('2d'),pi=Math.PI,tau=2*pi,s=Math.sin,co=Math.cos,ice='#84f7ff',lime='#9bf3cd',gold='#ffcf72',pink='#ff8fae',blue='#92cbff',gray='#93b1b8';
+ c.setTransform(canvas.width/320,0,0,canvas.height/240,0,0);c.lineCap=c.lineJoin='round';
+ function rect(x,y,w,h,r,f){c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=f;c.fill()}
+ function dot(x,y,r,f){c.beginPath();c.arc(x,y,r,0,tau);c.fillStyle=f;c.fill()}
+ function path(points,w,f){c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));if(w){c.strokeStyle=f;c.lineWidth=w;c.stroke()}else{c.fillStyle=f;c.fill()}}
+ function line(x,y,X,Y,w,f){path([[x,y],[X,Y]],w,f)}
+ function ring(x,y,r,w,f){c.beginPath();c.arc(x,y,r,0,tau);c.strokeStyle=f;c.lineWidth=w;c.stroke()}
+ function txt(a,x,y,z=14,f=gray,align='center'){c.font='600 '+z+'px Arial,sans-serif';c.textAlign=align;c.textBaseline='middle';c.fillStyle=f;c.fillText(a,x,y)}
+ function star(x,y,r,color){path(Array.from({length:8},(_,j)=>[x+co(j*pi/4)*r*(j%2?.32:1),y+s(j*pi/4)*r*(j%2?.32:1)]),0,color)}
+ function mark(x,y){line(x-12,y,x-3,y+9,5,lime);line(x-3,y+9,x+14,y-10,5,lime)}
+ const blink=1-.965*Math.exp(-1*((t%4.6-3.78)/.068)**2), pulse=s(t*2.6),bounce=bump(t,.3,.18),wave=s(t*6);
+ rect(0,0,320,240,0,'#000');
+ if(id.startsWith('setup_')){
+   if(id==='setup_result'){ring(160,88,28,3,lime);mark(160,87);txt('Wi-Fi saved',160,151,19,lime);return}
+   const qr=id==='setup_qr';
+   if(qr){rect(9,22,176,176,9,'#223236');rect(11,24,172,172,8,'#0e1719');txt('QR',97,110,24,'#56747a')}
+   for(let i=0;i<2;i++){let h=(qr?i?31:22:i?53:40)*blink;rect(qr?233+i*37-6*(ramp(t%4.6,0,.32)-ramp(t%4.6,3.27,3.65)):103+i*69,(qr?39:62)-h/2,qr?25:45,h,qr?9:16,ice)}
+   txt(qr?'Scan code':'Wi-Fi setup',qr?249:160,qr?102:136,qr?14:20);return
+ }
+ const labels={connecting:'Connecting',listening:'Listening',thinking:'Thinking',speaking:'Speaking',interrupt:'Listening',ending:'Ending call',announcement:'Announcement',muted:'Muted',offline:'Server offline',call_error:'Call unavailable',audio_error:'Audio unavailable',low:'Low battery',charge:'Charging',done:'Task complete',build:'Build passed',fail:'Build failed',server:'Check server',meeting:'Meeting in 5 min',focus:'Focus complete',rest:'Stretch time',brief:'Daily briefing',message:'New message',nod:'Nod',dance:'Dance',shake:'Shake',survey:'Survey'};
+ const caption=frame.status||labels[id];
+ const notice=['done','build','fail','server','meeting','focus','rest','brief','message'].includes(id);
+ c.save();
+ c.beginPath();c.rect(0,32,320,166);c.clip();
+ const has=(...keys)=>keys.includes(id);
+ let eyes=frame.eyes||eyesAt(id,t);
+ for(const q of eyes)paintEye(c,q);
+ c.save();c.globalAlpha=frame.opacity??1;
+ for(let i=0;i<2;i++){
+   const side=2*i-1;
+   const [x,y]=eyes[i];
+   if(has('shy','touch_shy'))for(let j=-1;j<=1;j++)line(x+side*16+10*j-2,y+39,x+side*16+10*j+2,y+30,4,pink);
+   if(id==='tickle')for(let k=0;k<2;k++)line(x+side*53,y+k*11,x+side*61,y-4+k*14,4,gold)
+ }
+ const X=notice?285:288,Y=notice?53:51;
+ if(notice){c.translate(X,Y);c.scale(.78,.78);c.translate(-X,-Y)}
+ if(id==='connecting')for(let j=0;j<12;j++){let a=(Math.floor(t*15)-j)*pi/6;c.globalAlpha=(frame.opacity??1)*(.15+.85*(1-j/12)**1.75);line(X+10*co(a),Y+10*s(a),X+15.5*co(a),Y+15.5*s(a),4,ice)}c.globalAlpha=frame.opacity??1;
+ if(id==='curious'){c.save();c.translate(284,62+3*pulse);c.rotate(.22+.10*pulse);c.beginPath();c.moveTo(-13,-12);c.bezierCurveTo(-12,-32,15,-30,14,-13);c.bezierCurveTo(13,-3,0,-5,0,6);c.lineWidth=8;c.strokeStyle=gold;c.stroke();dot(0,20,4.7,gold);c.restore()}
+ if(id==='surprised')for(let j=0;j<3;j++){let a=(-66+30*j)*pi/180;let l=(j===1?19:12)*(.85+.22*bounce);c.globalAlpha=(frame.opacity??1)*(1-ramp(t,.52,.88));line(258+14*co(a),70+14*s(a),258+(14+l)*co(a),70+(14+l)*s(a),5,gold)}
+ if(id==='sad'){c.save();c.translate(261,150+7*ramp(t,.16,.95));c.scale(.74,.74);c.beginPath();c.moveTo(0,-10);c.bezierCurveTo(-26,21,26,21,0,-10);c.fillStyle='#62bdf9';c.fill();c.restore()}
+ if(id==='proud'){star(284,60,10+5*bounce,gold);star(266,44,4+2*pulse,gold)}
+ if(id==='thinking'){
+    for(let j=0;j<3;j++){
+      const v=(.5+.5*co(t*tau/1.35-j*tau/3))**2;
+      c.globalAlpha=(frame.opacity??1)*(.33+.67*v);
+      dot(253+20*j,49-3*v,4+1.3*v,ice);
+    }
+ }
+ if(id==='announcement')for(let i=0;i<3;i++){const u=4+10*(.5+.5*s(t*10+i));line(276+i*9,115-u,276+i*9,115+u,4,gold)}
+ if(id==='muted'){rect(X-5,Y-14,10,18,5,gold);path([[X-10,Y],[X-8,Y+6],[X,Y+9],[X+8,Y+6],[X+10,Y]],3,gold);line(X,Y+9,X,Y+14,3,gold);line(X-16,Y-16,X+16,Y+16,7,'black');line(X-15,Y-15,X+15,Y+15,3,gold)}
+ if(id==='offline'){
+   c.beginPath();c.moveTo(X-11,Y+8);c.bezierCurveTo(X-24,Y+8,X-22,Y-7,X-11,Y-6);
+   c.bezierCurveTo(X-9,Y-18,X+9,Y-18,X+10,Y-6);c.bezierCurveTo(X+22,Y-7,X+22,Y+8,X+12,Y+8);
+   c.closePath();c.lineWidth=3;c.strokeStyle=gray;c.stroke();
+   line(X-14,Y-14,X+13,Y+13,7,'black');line(X-14,Y-14,X+13,Y+13,3,gold)
+ }
+ if(has('audio_error','fail')){line(X-8,Y-8,X+8,Y+8,4,gold);line(X-8,Y+8,X+8,Y-8,4,gold);if(id==='audio_error')path([[X-36,Y-4],[X-29,Y-4],[X-21,Y-12],[X-21,Y+12],[X-29,Y+4],[X-36,Y+4]],0,gold)}
+ if(has('server','call_error')){line(X,Y-13,X,Y+2,6,gold);dot(X,Y+11,3,gold)}
+ if(id==='cuddle'){c.save();c.translate(160,62-5*pulse);c.beginPath();c.moveTo(0,12);c.bezierCurveTo(-37,-12,-7,-23,0,-10);c.bezierCurveTo(7,-23,37,-12,0,12);c.fillStyle=pink;c.fill();c.restore()}
+ if(id==='lift'){for(let k of [27,293])path([[k-7,113-5*pulse],[k,105-5*pulse],[k+7,113-5*pulse]],4,ice)}
+ if(id==='dizzy'){star(39+4*pulse,53+5*wave,10,gold);star(281-4*pulse,53-5*wave,9,gold)}
+ if(id==='nap'){txt('z',249,94+3*pulse,16,gray);txt('Z',267,76+3*pulse,20,gray)}
+ if(id==='low'){rect(X-16,Y-8,30,16,4,gold);rect(X-13,Y-5,24,10,2,'black');rect(X-11,Y-3,5,6,1,gold);rect(X+14,Y-3,3,6,1,gold)}
+ if(id==='charge')path([[X+5,Y-17-4*bounce],[X-12,Y+3],[X-2,Y+3],[X-5,Y+17],[X+12,Y-3],[X+2,Y-3]],0,lime);
+ if(id==='dance'){let y=53+4*wave;dot(280,y+6,6,pink);line(285,y+6,285,y-16,4,pink);line(285,y-16,297,y-12,5,pink)}
+ if(id==='build'){path([[X-19,Y-7],[X-27,Y],[X-19,Y+7]],3,gray);path([[X+16,Y-7],[X+24,Y],[X+16,Y+7]],3,gray);c.save();c.translate(X-1,Y);c.scale(.7,.7);mark(0,0);c.restore()}
+ if(has('done','focus')){if(id==='focus')ring(X,Y,20,2,lime);mark(X,Y-3*bounce)}
+ if(id==='meeting'){ring(X,Y,14,3,gold);path([[X,Y-8],[X,Y],[X+7,Y+3]],3,gold)}
+ if(id==='rest'){dot(X,Y,7,gold);for(let j=0;j<8;j++){let a=j*pi/4+t;line(X+12*co(a),Y+12*s(a),X+16*co(a),Y+16*s(a),3,gold)}}
+ if(id==='brief'){rect(X-13,Y-16,26,33,4,ice);rect(X-10,Y-13,20,27,2,'black');for(let j=0;j<3;j++)line(X-6,Y-7+j*7,X+(j===2?1:6),Y-7+j*7,2,ice)}
+ if(id==='message'){let y=Y-bounce*6;rect(X-16,y-10,32,21,4,gold);path([[X-13,y-6],[X,y+2],[X+13,y-6]],3,'black')}
+ c.restore();
+ c.restore();
+ if(full&&caption){
+   txt(id==='offline'?'OFFLINE':'ONLINE',14,16,12,gray,'left');
+   txt(id==='low'?'14%':'86%',306,16,12,gray,'right');
+   txt(caption,160,218,notice?17:16,notice?'#c2dadd':gray);
+ }
+}
+
+function oldDraw(canvas,id,t,full=false,power=1){
+ const c=canvas.getContext('2d'),pi=Math.PI,tau=2*pi,s=Math.sin,co=Math.cos,ice='#84f7ff',lime='#9bf3cd',gold='#ffcf72',pink='#ff8fae',blue='#92cbff',gray='#93b1b8';
+ c.setTransform(canvas.width/320,0,0,canvas.height/240,0,0);c.lineCap=c.lineJoin='round';
+ function rect(x,y,w,h,r,f){c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=f;c.fill()}
+ function dot(x,y,r,f){c.beginPath();c.arc(x,y,r,0,tau);c.fillStyle=f;c.fill()}
+ function path(points,w,f){c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));if(w){c.strokeStyle=f;c.lineWidth=w;c.stroke()}else{c.fillStyle=f;c.fill()}}
+ function line(x,y,X,Y,w,f){path([[x,y],[X,Y]],w,f)}
+ function ring(x,y,r,w,f){c.beginPath();c.arc(x,y,r,0,tau);c.strokeStyle=f;c.lineWidth=w;c.stroke()}
+ function txt(a,x,y,z=14,f=gray,align='center'){c.font='600 '+z+'px Arial,sans-serif';c.textAlign=align;c.textBaseline='middle';c.fillStyle=f;c.fillText(a,x,y)}
+ function star(x,y,r,color){path(Array.from({length:8},(_,j)=>[x+co(j*pi/4)*r*(j%2?.32:1),y+s(j*pi/4)*r*(j%2?.32:1)]),0,color)}
+ function mark(x,y){line(x-12,y,x-3,y+9,5,lime);line(x-3,y+9,x+14,y-10,5,lime)}
+ const blink=1-.965*Math.exp(-1*(((t+1.8)%4.5-4.22)/.078)**2), pulse=s(t*3),bounce=Math.exp(-1*(((t+.02)%1.9-.28)/.21)**2),wave=s(t*6);
+ rect(0,0,320,240,0,'#000');
+ if(id.startsWith('setup_')){
+   if(id==='setup_result'){ring(160,88,28,3,lime);mark(160,87);txt('Wi-Fi saved',160,151,19,lime);return}
+   const qr=id==='setup_qr';
+   if(qr){rect(9,22,176,176,9,'#223236');rect(11,24,172,172,8,'#0e1719');txt('QR',97,110,24,'#56747a')}
+   for(let i=0;i<2;i++){let h=(qr?i?31:22:i?53:40)*blink;rect(qr?233+i*37+(t%4.6<3.4?-6:0):103+i*69,(qr?39:62)-h/2,qr?25:45,h,qr?9:16,ice)}
+   txt(qr?'Scan code':'Wi-Fi setup',qr?249:160,qr?102:136,qr?14:20);return
+ }
+ const labels={connecting:'Connecting',listening:'Listening',thinking:'Thinking',speaking:'Speaking',interrupt:'Listening',ending:'Ending call',announcement:'Announcement',muted:'Muted',offline:'Server offline',call_error:'Call unavailable',audio_error:'Audio unavailable',low:'Low battery',charge:'Charging',done:'Task complete',build:'Build passed',fail:'Build failed',server:'Check server',meeting:'Meeting in 5 min',focus:'Focus complete',rest:'Stretch time',brief:'Daily briefing',message:'New message',nod:'Nod',dance:'Dance',shake:'Shake',survey:'Survey'};
+ if(full&&labels[id]){txt(id==='offline'?'OFFLINE':'ONLINE',14,16,12,gray,'left');txt(id==='low'?'14%':'86%',306,16,12,gray,'right');txt(labels[id],160,218,16)}
+ const has=(...keys)=>keys.includes(id);
+ for(let i=0;i<2;i++){
+   const side=2*i-1;
+   let x=95+i*130,y=119+2*s(t*1.7),w=86,h=96,r=29,col=ice,smile=0,slant=0;
+   if(has('neutral','idle'))x+=14*Math.tanh(3*s(t*1.45))*Math.max(0,s(t*1.2));
+   if(has('happy','done','focus','dance','tickle','ending','cuddle','shy','touch_shy','nod')){smile=.54;r=41;col='#88f4df'}
+   if(has('connecting','curious','lift','server','message','setup_wait'))h=i?108:77;
+   if(id==='happy')y-=11*Math.abs(s(8*t))*Math.exp(-1*((t%1.6)*1.75));
+   if(id==='caring'){w=84;h=87;col='#9ddfff';slant=23;x-=side*(7+3*pulse);y+=4+3*pulse}
+   if(id==='surprised'){r=45;h=102+8*bounce;w=89;y-=5+5*bounce;col='#bbfbff'}
+   if(id==='curious'){x-=9+4*pulse;y+=side*4*pulse}
+   if(has('shy','touch_shy')){x-=10+4*pulse;y+=9;h=71;smile=.49}
+   if(id==='proud'){x+=5;y-=7+4*bounce;col=lime;h=i?89:47;r=31;smile=i?.30:.55;slant=i?-9:0}
+   if(id==='sad'){y+=13+4*pulse;col=blue;w=75;h=65;slant=24;x-=side*4}
+   if(id==='listening'){h=99+3*pulse;r=36}
+   if(id==='thinking'){x+=11*Math.tanh(4*s(t*2.3));y-=13;h=i?83:87;r=34}
+   if(has('speaking','announcement')){h=93+power*(8+6*s(t*20)+3*s(t*29));r=35;if(id==='announcement')x-=7}
+   if(id==='interrupt')h=94-54*Math.exp(-1*(((t%1.65)-.10)/.059)**2);
+   if(id==='ending'){h=78-66*Math.exp(-1*(((t%2)-.68)/.2)**2);y+=4}
+   if(id==='muted'){h=47;col='#ffb274';r=20}
+   if(has('offline','audio_error','call_error','low','fail')){h=64;slant=14;col=has('low','fail')?'#ffbf79':'#83adca';y+=8}
+   if(id==='hello'){r=37;y-=7*bounce;if(i)h=94-85*Math.exp(-1*(((t%2)-.42)/.14)**2)}
+   if(id==='cuddle'){h=65;y-=3*pulse;smile=.62}
+   if(id==='tickle'){h=72;smile=.66;y+=6*s(t*17);x+=3*s(t*15)}
+   if(id==='lift')y-=8+5*pulse;
+   if(id==='dizzy'){x+=13*s(t*9);y+=side*8*s(t*6);h=87+side*11*wave}
+   if(id==='nap'){h=10+2*s(t*2);w=77;col='#5185a3';y+=10+3*s(t*2)}
+   if(id==='charge'){h=84+14*s(t*3);col=lime}
+   if(id==='dance'){h=84+side*8*s(t*9);x+=10*s(t*9);y+=side*9*s(t*9)}
+   if(id==='nod'){y+=13*Math.cos(t*7);h-=15*Math.max(0,co(t*7));smile=.28}
+   if(id==='shake'){x+=21*s(t*8);h=78}
+   if(id==='survey')x-=24*Math.tanh(3*s(t*2));
+   if(id==='build'){col=lime;y-=8*bounce;smile=.21}
+   if(id==='meeting')x+=10;
+   if(id==='rest'){h=75+24*s(t*2.4);y-=6*s(t*2.4)}
+   if(id==='brief'){x+=16*((t*1.25)%1-.5);y+=5*(Math.floor(t*1.25)%3-1)}
+   if(!has('nap','ending','interrupt'))h*=blink;
+   c.save();c.translate(x,y);
+   rect(-w/2,-h/2,w,h,r,col);
+   if(slant)path([[-side*49,-h*.6],[side*49,-h*.6],[side*49,-h*.5+Math.max(0,slant)*h/86],[-side*49,-h*.5+Math.max(0,-slant)*h/86]],0,'black');
+   if(smile){c.beginPath();c.ellipse(0,h*(.5-smile)+55,54,55,0,0,tau);c.fillStyle='black';c.fill()}
+   c.restore();
+   if(has('shy','touch_shy'))for(let j=-1;j<=1;j++)line(x+side*16+10*j-2,y+30,x+side*16+10*j+2,y+21,4,pink);
+   if(id==='tickle')for(let k=0;k<2;k++)line(x+side*53,y+k*11,x+side*61,y-4+k*14,4,gold)
+ }
+ const X=288,Y=51;
+ if(id==='connecting')for(let j=0;j<12;j++){let a=(Math.floor(t*15)-j)*pi/6;c.globalAlpha=.15+.85*(1-j/12)**1.75;line(X+10*co(a),Y+10*s(a),X+15.5*co(a),Y+15.5*s(a),4,ice)}c.globalAlpha=1;
+ if(id==='curious'){c.save();c.translate(278,69+4*pulse);c.rotate(.22+.10*pulse);c.beginPath();c.moveTo(-13,-12);c.bezierCurveTo(-12,-32,15,-30,14,-13);c.bezierCurveTo(13,-3,0,-5,0,6);c.lineWidth=8;c.strokeStyle=gold;c.stroke();dot(0,20,4.7,gold);c.restore()}
+ if(id==='surprised')for(let j=0;j<3;j++){let a=(-66+30*j)*pi/180;let l=(j===1?19:12)*(.73+.4*bounce);line(258+14*co(a),70+14*s(a),258+(14+l)*co(a),70+(14+l)*s(a),5,gold)}
+ if(id==='sad'){c.save();c.translate(258,162+6*pulse);c.beginPath();c.moveTo(0,-10);c.bezierCurveTo(-26,21,26,21,0,-10);c.fillStyle='#62bdf9';c.fill();c.restore()}
+ if(id==='proud'){star(281,61,13+4*pulse,gold);star(263,45,6-2*pulse,gold)}
+ if(id==='thinking')for(let i=0;i<3;i++)dot(140+i*20,184,3.8+1.8*s(7*t-1.5*i),ice);
+ if(id==='announcement')for(let i=0;i<3;i++){const u=5+Math.abs(9*s(t*9+i));line(276+i*9,115-u,276+i*9,115+u,4,gold)}
+ if(id==='muted'){rect(X-5,Y-14,10,18,5,gold);path([[X-10,Y],[X-8,Y+6],[X,Y+9],[X+8,Y+6],[X+10,Y]],3,gold);line(X,Y+9,X,Y+14,3,gold);line(X-16,Y-16,X+16,Y+16,7,'black');line(X-15,Y-15,X+15,Y+15,3,gold)}
+ if(id==='offline'){for(let j=0;j<2;j++){c.beginPath();c.arc(X,Y+10,11+8*j,-2.35,-.79);c.lineWidth=4;c.strokeStyle=gray;c.stroke()}dot(X,Y+11,2.4,gray);line(X-14,Y-14,X+13,Y+13,7,'black');line(X-14,Y-14,X+13,Y+13,3,gold)}
+ if(has('audio_error','fail')){line(X-8,Y-8,X+8,Y+8,4,gold);line(X-8,Y+8,X+8,Y-8,4,gold);if(id==='audio_error')path([[X-36,Y-4],[X-29,Y-4],[X-21,Y-12],[X-21,Y+12],[X-29,Y+4],[X-36,Y+4]],0,gold)}
+ if(has('server','call_error')){line(X,Y-13,X,Y+2,6,gold);dot(X,Y+11,3,gold)}
+ if(id==='cuddle'){c.save();c.translate(160,62-5*pulse);c.beginPath();c.moveTo(0,12);c.bezierCurveTo(-37,-12,-7,-23,0,-10);c.bezierCurveTo(7,-23,37,-12,0,12);c.fillStyle=pink;c.fill();c.restore()}
+ if(id==='lift'){for(let k of [27,293])path([[k-7,113-5*pulse],[k,105-5*pulse],[k+7,113-5*pulse]],4,ice)}
+ if(id==='dizzy'){star(47,55+6*wave,11,gold);star(271,55-6*wave,10,gold)}
+ if(id==='nap'){txt('z',249,94+3*pulse,16,gray);txt('Z',267,76+3*pulse,20,gray)}
+ if(id==='low'){rect(X-16,Y-8,30,16,4,gold);rect(X-13,Y-5,24,10,2,'black');rect(X-11,Y-3,5,6,1,gold);rect(X+14,Y-3,3,6,1,gold)}
+ if(id==='charge')path([[X+5,Y-17-4*bounce],[X-12,Y+3],[X-2,Y+3],[X-5,Y+17],[X+12,Y-3],[X+2,Y-3]],0,lime);
+ if(id==='dance'){let y=59+5*wave;dot(280,y+6,6,pink);line(285,y+6,285,y-16,4,pink);line(285,y-16,297,y-12,5,pink)}
+ if(has('done','build','focus')){if(id==='focus')ring(X,Y,20,2,lime);mark(X,Y-3*bounce)}
+ if(id==='meeting'){ring(X,Y,14,3,gold);path([[X,Y-8],[X,Y],[X+7,Y+3]],3,gold)}
+ if(id==='rest'){dot(X,Y,7,gold);for(let j=0;j<8;j++){let a=j*pi/4+t;line(X+12*co(a),Y+12*s(a),X+16*co(a),Y+16*s(a),3,gold)}}
+ if(id==='brief')for(let j=0;j<3;j++)line(X-13,Y-8+j*8,X+(j===2?4:11),Y-8+j*8,3,ice)
+ if(id==='message'){let y=Y-bounce*6;rect(X-16,y-10,32,21,4,gold);path([[X-13,y-6],[X,y+2],[X+13,y-6]],3,'black')}
+}
+
+const opinions={"neutral": ["微调", "自然和待机都左右看，会显得听人讲话时走神。对话时保持平视，只留呼吸和眨眼。"], "happy": ["微调", "原来笑眼两端很尖，弹跳没有明显收尾。改成圆头月牙，只在入场时一大一小弹两次。"], "caring": ["重画", "原来和委屈几乎同形。现在眼睛更圆、更亮、更靠近，轻轻低头。安慰的前半句沿用这副神态。"], "surprised": ["微调", "圆眼有辨识度，三根短线常亮会像警报。只在开始时放大一次，短线先退，眼睛再放松。"], "curious": ["微调", "保留大小眼和问号。问号避开右眼，两眼侧倾幅度小一些。普通问句不必每句都反问。"], "shy": ["微调", "原来视线一开始就偏开。现在先看对方再避开，腮红与眼睑之间留出黑色间隔。"], "proud": ["重画", "原来一直大小眼，容易被理解成困惑。改成抬高双眼、短眨一侧、星光一闪，随即重新睁开。"], "sad": ["重画", "缩短眼高、降低视线，泪滴靠近眼角并慢慢下移。只适合轻松的自嘲，不能用来回应用户的不满。"], "idle": ["微调", "左右张望留给待机。移开后停住再回中，避免眼睛一直来回扫。"], "connecting": ["保留", "大小眼和转圈能同时传达角色感与进度。转圈独占右上角，接通或失败立即撤掉。"], "listening": ["保留", "正视比连续笑眼更能适应不同话题。仅轻微放大，和待机的游移视线区分开。"], "thinking": ["重画", "原来的三点在双眼下方像嘴。现在整组放在右眼上方，眼睛抬起看向它，三点依次亮起，不画嘴。"], "speaking": ["微调", "原来眼睛一直按固定频率鼓动。预览降低振幅，实机应从播放音量取值，不要随文字抖动。"], "interrupt": ["微调", "短促收眼一次即可。打断时撤下上一句的装饰，不能反复眨眼或抢先显示正在播放。"], "ending": ["重画", "无条件笑着挂断不适合倾诉、故障或严肃对话。改成轻轻合眼一次，放松后回到待机。"], "announcement": ["保留", "声波在侧面，和双眼形成清楚的播报提示。它不代表麦克风正在录音。"], "muted": ["微调", "让静音的双眼稳定下来，保留划线麦克风。暖橙色属于隐私状态，不能被开心或说话盖掉。"], "offline": ["重画", "网关断开未必是 Wi-Fi 断开。原来的无线图标容易误导，改用划线云朵和低饱和度平眼。"], "call_error": ["微调", "短暂下垂加感叹号适合表示本次通话失败。左上角仍可显示网关在线。"], "audio_error": ["微调", "扬声器带叉和扁平蓝灰眼提示音频故障，和主动静音的橙色麦克风分开。"], "hello": ["微调", "靠近时先抬眼，再眨单眼一次。与得意不同，问候不配星星，也不长时间眯眼。"], "cuddle": ["微调", "被摸头时用慢弯眼和悬浮爱心。收圆眼角，减小跳动，表现放松。"], "tickle": ["微调", "原来和跳舞一样抖动明显。保留两侧笑纹，缩小摆幅，只在触摸反馈期快速颤动。"], "touch_shy": ["复用", "连摸与被夸都可以害羞。两者共用眼型和腮红，触发条件不同，避免多建一个模型标签。"], "lift": ["保留", "上浮和向上箭头表示被提起。加速度传感器无法判断用户意图，不加惊恐或委屈。"], "dizzy": ["微调", "原来两颗星靠近眼角。星星外移，减小左右晃动幅度，触发时只动屏幕。"], "nap": ["保留", "暗色细眼和小 Z 足够表达休息。关闭常规眨眼，保留缓慢呼吸。"], "low": ["微调", "电量低时眼皮变沉，暖色电池保持可读。避免与日常委屈混淆，不用泪滴。"], "charge": ["微调", "从半睁到恢复亮度只做一遍，之后保持稳定。反复睁闭会像接触不良。"], "nod": ["微调", "视线下移时同步轻收眼高，回中时重新睁开。正式效果需跟随实际点头节拍。"], "shake": ["微调", "左右往返保持平眼，避免笑眼造成嘲讽。横移小于环视，节奏更快。"], "survey": ["保留", "先左看再右看，两侧略作停留。比摇头慢，不叠加疑问或否定符号。"], "dance": ["微调", "保留交替抬眼和音符，减少振幅。预览只有视觉节拍，不会触发电机。"], "done": ["保留", "笑眼和单一对勾适合一般完成提示。短暂上提后保持，给底部任务说明留空间。"], "build": ["重画", "原来和任务完成共用裸对勾。改成尖括号中的对勾，搭配轻微笑意，强调工程事件。"], "fail": ["微调", "构建失败无需摆出委屈或电量不足的脸。用低饱和眼型配橙色叉，底部写清失败对象。"], "server": ["微调", "原来像正在连接。减弱大小眼落差，只留明确的感叹号，避免误判为当前机器人掉线。"], "meeting": ["微调", "短暂看向时钟再回到正视。时间信息放在独立文字区，图标不接触电量和眼睛。"], "focus": ["微调", "圆形对勾适合专注计时结束。原版离电量过近，收小外圈，笑眼更舒缓。"], "rest": ["保留", "慢慢舒展和阳光保持轻松。避免倒计时式闪烁，给用户时间读完提示。"], "brief": ["重画", "原来的三横线像菜单，视线突然跳回行首。改为纸页图标和带减速的两行阅读动作。"], "message": ["微调", "信封在角落只轻跳一次。右眼略挑，和好奇问号区分，保持消息文字稳定。"], "setup_wait": ["保留", "等待操作时小眼睛留在页面上部，避免挤占说明和按钮的区域。"], "setup_qr": ["微调", "原版小眼睛会瞬移。改成平滑看向左侧，码区始终静止。展示的是位置示意，不是可扫的二维码。"], "setup_result": ["保留", "结果页让出整张脸给成功或失败反馈。当前仅展示成功示例，不代表真实配网已完成。"]};
+const $=id=>document.getElementById(id),all=groups.flatMap(g=>g.items),get=k=>all.find(v=>v.id===k);
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let selected,group=-1,paused=reduced,now=0,last=null,playlist=null,step=0;
+let old=false,fromPose=null,shown=null;
+const story=[['connecting',2.2,'唤醒，等待连接。'],['listening',1.2,'正在听你说。'],['curious',1.5,'你 · 猜猜今天发生了什么？','Listening'],['listening',1.1,'继续聆听。'],['surprised',.95,'你 · 我家猫居然会开门了！','Listening'],['thinking',1.5,'正在组织回复。'],['happy',1.6,'Aster · 哈哈，它也太聪明了！','Speaking'],['speaking',1.3,'Aster · 它是不是用爪子……'],['interrupt',.18,'插话，清除上一轮。'],['listening',1.2,'已切回聆听。'],['caring',1.65,'你 · 可是它跑出去找不到了。','Listening'],['caring',.55,'Aster · 先别急。','Speaking'],['speaking',2,'Aster · 我们一起想办法。'],['ending',1.25,'放松双眼，结束通话。']];
+function render(){
+ const id=selected.id, screen=$('screen'),status=playlist?story[step][3]:null;
+ if(old){oldDraw(screen,id,now,true);return}
+ const immediate=['interrupt','muted','offline','audio_error','call_error'].includes(id)||id.startsWith('setup_');
+ const u=immediate||!fromPose?1:ramp(now,0,id==='surprised'?.105:.175);
+ let target=eyesAt(id,now);
+ if(status==='Speaking') for(const q of target)q[3]+=2*Math.sin(17*now);
+ shown=u===1?target:mixEyes(fromPose,target,u);
+ const leave=playlist&&!immediate&&!['connecting','listening','speaking','ending'].includes(id)?1-ramp(now,story[step][1]-.14,story[step][1]):1;
+ draw(screen,id,now,true,{eyes:shown,opacity:u*leave,status});
+}
+function advance(dt){
+ now+=dt;
+ if(playlist&&now>=story[step][1]){
+    const extra=now-story[step][1];
+    step++;
+    if(step>=story.length)choose('idle');
+    else setItem(story[step][0]);
+    now=extra;
+ }
+ render()
+}
+$('compare').onclick=()=>{
+ old=!old;$('compare').setAttribute('aria-pressed',String(old));$('compare').textContent=old?'回新版':'看原版';
+ if(playlist)choose(selected.id);
+ fromPose=null;shown=null;now=paused?.27:0;render()
+};
+function options(index){
+ group=index;
+ [...$('nav').children].forEach((el,i)=>{el.classList.toggle('on',i===index);el.setAttribute('aria-pressed',String(i===index))});
+ $('hint').textContent=groups[index].hint;
+ $('grid').replaceChildren(...groups[index].items.map(item=>{
+  const button=document.createElement('button');button.className='tile';button.dataset.key=item.id;
+  button.innerHTML='<canvas width="320" height="240"></canvas><strong>'+item.title+'</strong><small>'+item.id+'</small>';
+  draw(button.firstChild,item.id,item.id==='interrupt'?.077:item.id==='ending'?.4:.25,index===4);
+  button.onclick=()=>choose(item.id,true);return button;
+ }));
+}
+function setItem(key){
+ let idx=groups.findIndex(g=>g.items.some(i=>i.id===key));
+ if(group!==idx)options(idx);
+ fromPose=paused||selected?.id.startsWith('setup_')?null:shown;
+ selected=get(key);now=paused?(key==='interrupt'?.077:.27):0;
+ $('opinion').innerHTML='<b>'+opinions[key][0]+'</b>'+opinions[key][1];
+ const isSemantic=idx===0;
+ for(const b of $('grid').children){const active=b.dataset.key===key;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))}
+ $('title').textContent=selected.title;
+ $('mode').className='chip'+(isSemantic?' ai':'');
+ $('mode').textContent=isSemantic?(key==='neutral'?'需分类 · 默认回退':'需分类 · 对话'):'免分类 · '+groups[idx].kind;
+ $('example').innerHTML='<b>'+(playlist?'演示 '+(step+1)+' / '+story.length:selected.source)+'</b>'+(playlist?story[step][2]:selected.example);
+ $('desc').textContent=selected.trigger+selected.visual;
+ $('avoid').textContent=selected.limit;
+ $('time').textContent=playlist?'连续演示':selected.duration_ms?(selected.duration_ms/1000)+' 秒':isSemantic?'无覆盖':'随状态';
+ render();
+}
+function player(){if(innerWidth<=750)$('player').scrollIntoView({block:'start',behavior:reduced?'instant':'smooth'})}
+function stopDemo(){playlist=null;$('demo').textContent='▶ 模拟对话'}
+function playing(enabled){paused=!enabled;$('pause').textContent=paused?'播放':'暂停'}
+function choose(key,jump=false){stopDemo();setItem(key);if(jump)player()}
+function incr(n){const items=groups[group].items;choose(items[(items.indexOf(selected)+n+items.length)%items.length].id)}
+groups.forEach((g,i)=>{const button=document.createElement('button');button.innerHTML=g.name+'<small>'+g.items.length+'</small>';button.onclick=()=>choose(g.items[0].id);$('nav').append(button)});
+$('prev').onclick=()=>incr(-1);$('next').onclick=()=>incr(1);
+$('pause').onclick=()=>playing(paused);$('replay').onclick=()=>{now=0;playing(true);if(playlist){step=0;setItem(story[0][0])}else{fromPose=eyesAt('neutral',0);render()}};
+$('connect').onclick=()=>{choose('connecting',true);playing(true)};
+$('demo').onclick=()=>{if(playlist){choose(selected.id);return}if(old)$('compare').click();playlist=story;step=0;playing(true);$('demo').textContent='退出演示';setItem(story[0][0]);player()};
+$('download').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(groups[0].items,null,2)],{type:'application/json'}));a.download='aster-labels-v1.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')incr(1);if(e.key==='ArrowLeft')incr(-1)});
+function tick(ms){
+ const delta=last===null?0:Math.min((ms-last)/1000,.12);
+ if(delta>=.032||last===null){
+   last=ms;
+   if(!paused)advance(delta);
+ }
+ requestAnimationFrame(tick)
+}
+choose('thinking');playing(!reduced);requestAnimationFrame(tick);
+</script></html>
