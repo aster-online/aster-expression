@@ -1,10 +1,11 @@
 {
   "version": 2,
   "id": "rest",
-  "repeat": true,
+  "repeat": false,
   "decoration": "sun",
-  "breathing": true,
+  "breathing": false,
   "blink": true,
+  "step_ms": 66,
   "pose": {},
   "keyframes": [
     {

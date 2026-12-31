@@ -3,8 +3,9 @@
   "id": "meeting",
   "repeat": false,
   "decoration": "clock",
-  "breathing": true,
+  "breathing": false,
   "blink": true,
+  "step_ms": 66,
   "pose": {
     "both": {
       "radius": 0.67442,

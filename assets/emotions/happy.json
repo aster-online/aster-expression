@@ -9,6 +9,6 @@
   "source": "Conversation",
   "example": "I passed my driving test!",
   "trigger": "The user shares good news or Aster offers congratulations.",
-  "visual": "Both eyes curve upward and bounce twice.",
+  "visual": "The smile lifts once, narrows slightly and settles.",
   "limit": "Use Surprise for an unexpected twist. Avoid smiling at sarcasm."
 }

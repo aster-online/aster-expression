@@ -3,8 +3,9 @@
   "id": "surprised",
   "repeat": false,
   "decoration": "rays",
-  "breathing": true,
+  "breathing": false,
   "blink": true,
+  "step_ms": 66,
   "pose": {
     "both": {
       "width": 1.04651,

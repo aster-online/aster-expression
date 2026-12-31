@@ -1,12 +1,14 @@
 {
   "version": 2,
   "id": "nod",
-  "repeat": true,
+  "repeat": false,
   "decoration": "none",
-  "breathing": true,
+  "breathing": false,
   "blink": true,
+  "step_ms": 66,
   "pose": {
     "both": {
+      "width": 1.00071,
       "curvature": 0.23
     }
   },
@@ -15,135 +17,126 @@
       "at_ms": 0,
       "easing": "linear",
       "both": {
-        "height": 0.88542,
-        "radius": 0.68235,
-        "rise": -4
+        "height": 0.89251,
+        "radius": 0.6955,
+        "rise": -3.08
       }
     },
     {
-      "at_ms": 44,
+      "at_ms": 66,
       "easing": "linear",
       "both": {
-        "height": 0.88187,
-        "radius": 0.6851,
-        "rise": -3.60679
+        "height": 0.88375,
+        "radius": 0.70212,
+        "rise": -2.32716
       }
     },
     {
-      "at_ms": 92,
+      "at_ms": 132,
       "easing": "linear",
       "both": {
-        "height": 0.87035,
-        "radius": 0.69416,
-        "rise": -2.3315
+        "height": 0.86228,
+        "radius": 0.7189,
+        "rise": -0.48099
       }
     },
     {
-      "at_ms": 148,
+      "at_ms": 198,
       "easing": "linear",
       "both": {
-        "height": 0.84878,
-        "radius": 0.7118,
-        "rise": 0.05808
+        "height": 0.83214,
+        "radius": 0.7446,
+        "rise": 2.11198
       }
     },
     {
       "at_ms": 264,
       "easing": "linear",
       "both": {
-        "height": 0.79255,
-        "radius": 0.76231,
-        "rise": 6.28669
+        "height": 0.80041,
+        "radius": 0.77215,
+        "rise": 4.84075
       }
     },
     {
-      "at_ms": 316,
+      "at_ms": 330,
       "easing": "linear",
       "both": {
-        "height": 0.77081,
-        "radius": 0.7838,
-        "rise": 8.69441
+        "height": 0.77496,
+        "radius": 0.79665,
+        "rise": 7.02913
       }
     },
     {
-      "at_ms": 372,
+      "at_ms": 396,
       "easing": "linear",
       "both": {
-        "height": 0.75513,
-        "radius": 0.80008,
-        "rise": 10.43175
+        "height": 0.76095,
+        "radius": 0.81078,
+        "rise": 8.23432
       }
     },
     {
-      "at_ms": 424,
+      "at_ms": 462,
       "easing": "linear",
       "both": {
-        "height": 0.75,
-        "radius": 0.80555,
-        "rise": 10.9998
+        "height": 0.76139,
+        "radius": 0.81032,
+        "rise": 8.19681
       }
     },
     {
-      "at_ms": 472,
+      "at_ms": 528,
       "easing": "linear",
       "both": {
-        "height": 0.75405,
-        "radius": 0.80123,
-        "rise": 10.5519
+        "height": 0.77721,
+        "radius": 0.79445,
+        "rise": 6.83609
       }
     },
     {
-      "at_ms": 520,
+      "at_ms": 594,
       "easing": "linear",
       "both": {
-        "height": 0.76602,
-        "radius": 0.78871,
-        "rise": 9.22549
+        "height": 0.80455,
+        "radius": 0.76876,
+        "rise": 4.48484
       }
     },
     {
-      "at_ms": 576,
+      "at_ms": 660,
       "easing": "linear",
       "both": {
-        "height": 0.78798,
-        "radius": 0.76673,
-        "rise": 6.79332
+        "height": 0.83635,
+        "radius": 0.74078,
+        "rise": 1.74942
       }
     },
     {
-      "at_ms": 688,
+      "at_ms": 726,
       "easing": "linear",
       "both": {
-        "height": 0.8424,
-        "radius": 0.7172,
-        "rise": 0.76486
+        "height": 0.86567,
+        "radius": 0.71621,
+        "rise": -0.77229
       }
     },
     {
-      "at_ms": 740,
+      "at_ms": 792,
       "easing": "linear",
       "both": {
-        "height": 0.86424,
-        "radius": 0.69907,
-        "rise": -1.65428
+        "height": 0.8861,
+        "radius": 0.70032,
+        "rise": -2.52941
       }
     },
     {
-      "at_ms": 796,
+      "at_ms": 858,
       "easing": "linear",
       "both": {
-        "height": 0.88009,
-        "radius": 0.68648,
-        "rise": -3.41039
-      }
-    },
-    {
-      "at_ms": 850,
-      "easing": "linear",
-      "both": {
-        "height": 0.88542,
-        "radius": 0.68235,
-        "rise": -4
+        "height": 0.89251,
+        "radius": 0.6955,
+        "rise": -3.08
       }
     }
   ],

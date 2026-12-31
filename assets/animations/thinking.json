@@ -3,7 +3,7 @@
   "id": "thinking",
   "repeat": true,
   "decoration": "dots",
-  "breathing": true,
+  "breathing": false,
   "blink": true,
   "pose": {
     "both": {

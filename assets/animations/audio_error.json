@@ -3,7 +3,7 @@
   "id": "audio_error",
   "repeat": false,
   "decoration": "broken",
-  "breathing": true,
+  "breathing": false,
   "blink": true,
   "pose": {
     "both": {

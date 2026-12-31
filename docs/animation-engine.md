@@ -8,7 +8,7 @@ Use one [ExpressionEngine](../engine/include/aster/ExpressionEngine.hpp) per rob
 2. Setup, mute, offline, faults, ending, waiting and interruption protect the base pose. Interruption returns to listening after 180 ms. Setup yields the display to the host.
 3. The controller holds one overlay. Confirmed motion outranks local reactions, notifications and semantic cues in that order. Notifications require idle. Semantic cues require listening or speaking. Suppressed cues are consumed. Neutral clears a semantic cue. Cancel clears the current overlay. Motor cancellation remains with firmware.
 4. The shorter nonzero design duration or supplied TTL limits an overlay from its issue time. An overlay with neither expires on cancellation or state change. Convert remote times to local remaining lifetime before submitting.
-5. Base and overlay interpolate independently and blend by strength. Ordinary transitions take 140 ms. Within a turn, listening and speaking can retain the cue. Urgent changes and new epochs discard the old pose. Skipped frames respect actual expiry time.
+5. Base and overlay interpolate independently and blend by strength. A new overlay holds the starting pose for 16 ms and reaches its target at 58 ms. Release takes 104 ms. On a head pat, the heart follows the smile at 125 ms. Within a turn, listening and speaking can retain the cue. Urgent changes and new epochs discard the old pose. Skipped frames respect actual expiry time.
 
 ## Sampling and drawing
 

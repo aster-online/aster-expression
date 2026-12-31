@@ -3,8 +3,9 @@
   "id": "nap",
   "repeat": true,
   "decoration": "sleep",
-  "breathing": true,
+  "breathing": false,
   "blink": false,
+  "step_ms": 66,
   "pose": {
     "both": {
       "width": 0.89535,

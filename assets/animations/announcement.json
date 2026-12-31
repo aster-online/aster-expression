@@ -3,7 +3,7 @@
   "id": "announcement",
   "repeat": false,
   "decoration": "wave",
-  "breathing": true,
+  "breathing": false,
   "blink": true,
   "pose": {
     "shift": -7,

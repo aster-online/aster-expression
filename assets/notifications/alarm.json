@@ -9,6 +9,6 @@
   "source": "Notification",
   "example": "Time to wake up!",
   "trigger": "A scheduled alarm goes off.",
-  "visual": "The eyes pop open as a twin-bell alarm clock rings in the corner.",
+  "visual": "The eyes open wide once beside a ringing alarm clock.",
   "limit": "Visual cue only. The host owns scheduling, audio and dismissal."
 }

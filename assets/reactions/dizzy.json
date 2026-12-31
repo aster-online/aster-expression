@@ -9,6 +9,6 @@
   "source": "Device",
   "example": "Several shakes in quick succession",
   "trigger": "Motion sensors detect repeated jolts.",
-  "visual": "The eyes bob in opposite directions under two stars.",
+  "visual": "The eyes tilt out of step and settle beneath two stars.",
   "limit": "Do not trigger motor movements."
 }

@@ -9,6 +9,6 @@
   "source": "Device",
   "example": "Three quick taps",
   "trigger": "Repeated taps arrive within a short interval.",
-  "visual": "A sideways glance brings a blush to both cheeks.",
+  "visual": "The eyes dip and draw slightly aside as both cheeks blush.",
   "limit": "This is a local touch reaction."
 }

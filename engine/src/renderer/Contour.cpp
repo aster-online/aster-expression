@@ -10,25 +10,28 @@ void Contour::curve(Point p, Point q, Point end, int steps) {
     }
 }
 
-// Same five cubic segments as paintEye in the reviewed K151 Canvas v2.
+// Interpolate the rounded rectangle toward an 88 x 80 smile in design space.
 // Blink compresses the completed contour before rotation, including the lids.
 void eyePath(Contour& path, const Eye& eye, bool left) {
     const float b=eye.width/2, h=eye.height/(2*eye.open);
     const float r=std::min({eye.radius,b,h}), d=b-r, a=std::abs(eye.curvature);
-    const float tip=std::min(10*eye.unit,h*.89f), k=.552285f;
-    const float rx=r+(b-r)*a, ry=r+(h+tip-r)*a;
-    auto morph=[&](float x,float y,float u,float v) {
-        return Point{x+(u-x)*a,y+(v-y)*a};
+    const float k=.552285f;
+    auto morph=[&](float x,float y,float u,float v){
+        return Point{x+(u*b/44-x)*a,y+(v*h/40-y)*a};
     };
-    path.line({-b,-h+ry});
-    path.curve({-b,-h+ry*(1-k)},{-b+rx*(1-k),-h},{-b+rx,-h});
-    path.line({b-rx,-h});
-    path.curve({b-rx*(1-k),-h},{b,-h+ry*(1-k)},{b,-h+ry});
-    path.line(morph(b,h-r,b,tip));
-    path.curve(morph(b,h-r*(1-k),b,h),morph(d+r*k,h,.84f*b,h),morph(d,h,.72f*b,.79f*h));
-    path.curve(morph(d/2,h,.37f*b,.06f*h),morph(-d/2,h,-.37f*b,.06f*h),
-               morph(-d,h,-.72f*b,.79f*h),16);
-    path.curve(morph(-d-r*k,h,-.84f*b,h),morph(-b,h-r*(1-k),-b,h),morph(-b,h-r,-b,tip));
+    // Spread the lower arc early, so a small smile has no central notch.
+    const float spread=std::min(1.f,a*4.f);
+    const float toe=d+(b*.60f-d)*spread;
+    path.line(morph(-b,-h+r,-44,3));
+    path.curve(morph(-b,-h+r*(1-k),-44,-23),morph(-b+r*(1-k),-h,-25,-40),morph(-d,-h,0,-40));
+    path.line(morph(d,-h,0,-40));
+    path.curve(morph(b-r*(1-k),-h,25,-40),morph(b,-h+r*(1-k),44,-23),morph(b,-h+r,44,3));
+    path.line(morph(b,h-r,44,3));
+    if (a>0) path.curve(morph(b,h-r,44,18),morph(b,h-r,44,28),morph(b,h-r,41,35),5);
+    path.curve(morph(b,h-r*(1-k),40,38),morph(toe+(b-toe)*k,h,39,38),morph(toe,h,37,36),10);
+    path.curve(morph(toe/2,h,17,10),morph(-toe/2,h,-17,10),morph(-toe,h,-37,36),18);
+    path.curve(morph(-toe-(b-toe)*k,h,-39,38),morph(-b,h-r*(1-k),-40,38),morph(-b,h-r,-41,35),10);
+    if (a>0) path.curve(morph(-b,h-r,-44,28),morph(-b,h-r,-44,18),morph(-b,h-r,-44,3),5);
     // Clamp the top of the silhouette to a mirrored cubic eyelid.
     for (int i=0;i<path.count;++i) {
         auto& p=path.points[i];

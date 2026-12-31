@@ -93,7 +93,7 @@ def render(data):
         values = fields(f'"{name}"', f"Role::{role}", "Icon::"+anim["decoration"].capitalize(),
                         anim["repeat"], scene["duration_ms"], "keys_"+name, len(keys),
                         anim.get("color", "0x1000000"), anim.get("breathing", False),
-                        anim.get("blink", False))
+                        anim.get("blink", False), anim.get("step_ms", 0))
         lines.append(f"inline constexpr Track track_{name}{values};")
     lines.append("inline constexpr const Track* tracks[] = {")
     lines.extend(f"    &track_{name}," for name in names)

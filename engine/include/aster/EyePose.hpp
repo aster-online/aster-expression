@@ -78,6 +78,7 @@ struct Track {
     size_t count;
     uint32_t color; // 0x1000000 inherits the skin
     bool breathing = false, blink = false;
+    uint16_t stepMs = 0; // Optional hold between pose samples, independent of the display FPS.
 };
 
 Pose interpolate(const Pose& a, const Pose& b, float weight);

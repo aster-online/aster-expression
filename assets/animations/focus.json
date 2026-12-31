@@ -5,12 +5,14 @@
   "decoration": "focus",
   "breathing": false,
   "blink": true,
+  "step_ms": 66,
   "pose": {
     "both": {
-      "height": 0.48958,
-      "radius": 1,
-      "curvature": 0.75,
-      "rise": -3
+      "width": 1.01306,
+      "height": 0.6,
+      "radius": 1.0,
+      "curvature": 0.49,
+      "rise": -3.0
     }
   },
   "keyframes": [

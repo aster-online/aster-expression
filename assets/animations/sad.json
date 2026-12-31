@@ -3,8 +3,9 @@
   "id": "sad",
   "repeat": false,
   "decoration": "drop",
-  "breathing": true,
+  "breathing": false,
   "blink": true,
+  "step_ms": 66,
   "pose": {
     "spacing": 0.90769,
     "both": {

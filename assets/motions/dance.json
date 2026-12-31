@@ -9,6 +9,6 @@
   "source": "Motion controller",
   "example": "A dance is in progress",
   "trigger": "The controller confirms a dance.",
-  "visual": "Smiling eyes alternate heights to a beat beside a note.",
+  "visual": "The smile sways gently from side to side beside a music note.",
   "limit": "The preview is silent and sends no motor commands."
 }

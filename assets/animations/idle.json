@@ -3,7 +3,7 @@
   "id": "idle",
   "repeat": true,
   "decoration": "none",
-  "breathing": true,
+  "breathing": false,
   "blink": true,
   "pose": {
     "both": {

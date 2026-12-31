@@ -36,8 +36,11 @@ Pose interpolate(const Pose& a, const Pose& b, float w) {
 
 Pose sample(const Track& track, uint64_t elapsed, const Skin& skin) {
     const float bob = track.breathing ? 2*std::sin(float(elapsed%3926991)*.0016f) : 0;
-    const float dt = (float(elapsed%4600)-3780)/68;
-    const float blink = track.blink && std::abs(dt)<4 ? .96f*std::exp(-dt*dt) : 0;
+    // Blink and breathing follow wall time even when the pose is held.
+    const auto phase = elapsed % 4600;
+    const float blink = !track.blink || phase < 3700 || phase >= 3870 ? 0.f :
+                        phase < 3736 ? .42f : phase < 3806 ? .79f : phase < 3844 ? .32f : .08f;
+    if (track.stepMs) elapsed -= elapsed % track.stepMs;
     const auto resolve = [&](Pose p) {
         for (auto* eye : {&p.left, &p.right}) {
             if (eye->radius < 0) eye->radius = skin.radius;

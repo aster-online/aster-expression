@@ -3,8 +3,9 @@
   "id": "caring",
   "repeat": false,
   "decoration": "none",
-  "breathing": true,
+  "breathing": false,
   "blink": true,
+  "step_ms": 66,
   "pose": {
     "spacing": 0.89231,
     "both": {

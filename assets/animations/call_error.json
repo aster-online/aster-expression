@@ -3,7 +3,7 @@
   "id": "call_error",
   "repeat": false,
   "decoration": "alert",
-  "breathing": true,
+  "breathing": false,
   "blink": true,
   "pose": {
     "both": {

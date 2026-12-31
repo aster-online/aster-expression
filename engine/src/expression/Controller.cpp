@@ -4,7 +4,7 @@
 
 namespace aster {
 namespace {
-constexpr uint32_t fadeMs = 140;
+constexpr uint32_t fadeMs = 104;
 
 bool dialogue(Role role) {
     return role == Role::Listening || role == Role::Speaking;
@@ -36,8 +36,12 @@ Pose ExpressionEngine::mixed(uint64_t now) const {
         pose = interpolate(pose, top, overlay_.strength);
     }
     if (transitioning_ && now - transitionAt_ < fadeMs) {
-        float w = float(now - transitionAt_) / fadeMs;
-        pose = interpolate(from_, pose, w*w*(3-2*w));
+        const auto age = now - transitionAt_;
+        const bool onset = overlay_.track != nullptr;
+        // Enter promptly and take one extra beat to release.
+        const float weight = onset ? (age < 16 ? 0.f : age < 58 ? .81f : 1.f)
+                                   : (age < 27 ? 0.f : age < 65 ? .26f : .84f);
+        pose = interpolate(from_, pose, weight);
     }
     return pose;
 }
@@ -148,6 +152,7 @@ FaceFrame ExpressionEngine::frame(uint64_t now, Controls inputs, DisplayOptions 
     result.revision = revision_;
     result.icon = style.decorations ? active.track->icon : Icon::None;
     result.phaseMs = uint32_t(clock_ - active.start);
+    if (result.icon == Icon::Heart && result.phaseMs < 125) result.icon = Icon::None;
     result.iconColor = skin_.indicator;
     return result;
 }

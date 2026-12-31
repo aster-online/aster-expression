@@ -3,13 +3,15 @@
   "id": "build",
   "repeat": false,
   "decoration": "code",
-  "breathing": true,
+  "breathing": false,
   "blink": true,
+  "step_ms": 66,
   "pose": {
     "both": {
-      "height": 0.92708,
-      "radius": 0.67442,
-      "curvature": 0.22
+      "width": 1.00048,
+      "height": 0.88,
+      "radius": 0.68341,
+      "curvature": 0.32
     }
   },
   "keyframes": [
@@ -17,70 +19,98 @@
       "at_ms": 0,
       "easing": "linear",
       "both": {
-        "rise": -3.29683
+        "rise": -2.37372
       }
     },
     {
-      "at_ms": 96,
+      "at_ms": 66,
       "easing": "linear",
       "both": {
-        "rise": -4.48775
+        "rise": -2.96322
       }
     },
     {
-      "at_ms": 256,
+      "at_ms": 132,
       "easing": "linear",
       "both": {
-        "rise": -9.16871
+        "rise": -3.9895
       }
     },
     {
-      "at_ms": 320,
+      "at_ms": 198,
       "easing": "linear",
       "both": {
-        "rise": -10
+        "rise": -5.37974
       }
     },
     {
-      "at_ms": 384,
+      "at_ms": 264,
       "easing": "linear",
       "both": {
-        "rise": -9.16871
+        "rise": -6.67629
       }
     },
     {
-      "at_ms": 500,
+      "at_ms": 330,
       "easing": "linear",
       "both": {
-        "rise": -5.57516
+        "rise": -7.10648
       }
     },
     {
-      "at_ms": 560,
+      "at_ms": 396,
       "easing": "linear",
       "both": {
-        "rise": -4.18309
+        "rise": -6.33381
       }
     },
     {
-      "at_ms": 624,
+      "at_ms": 462,
       "easing": "linear",
       "both": {
-        "rise": -3.40396
+        "rise": -4.8617
       }
     },
     {
-      "at_ms": 712,
+      "at_ms": 528,
       "easing": "linear",
       "both": {
-        "rise": -3.061
+        "rise": -3.54638
+      }
+    },
+    {
+      "at_ms": 594,
+      "easing": "linear",
+      "both": {
+        "rise": -2.71381
+      }
+    },
+    {
+      "at_ms": 660,
+      "easing": "linear",
+      "both": {
+        "rise": -2.34983
+      }
+    },
+    {
+      "at_ms": 726,
+      "easing": "linear",
+      "both": {
+        "rise": -2.20378
+      }
+    },
+    {
+      "at_ms": 792,
+      "easing": "linear",
+      "both": {
+        "rise": -2.2031
       }
     },
     {
       "at_ms": 5000,
       "easing": "linear",
       "both": {
-        "rise": -3
+        "rise": -2.16
       }
     }
   ],

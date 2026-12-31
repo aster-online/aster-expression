@@ -9,6 +9,6 @@
   "source": "Device",
   "example": "A finger strokes the top of the head",
   "trigger": "The touch sensor detects a stroke.",
-  "visual": "Smiling eyes wiggle between tiny golden strokes.",
+  "visual": "Both eyes squeeze into a smile once between small gold marks.",
   "limit": "Return to rest when the touch ends."
 }

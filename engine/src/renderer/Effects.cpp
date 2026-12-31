@@ -24,7 +24,12 @@ void Effects::build(const FaceFrame& f, DisplayLayout layout, uint16_t backgroun
         ? std::min((area.width-2)/43.f,(area.height-2)/38.f)
         : std::min(area.width,area.height)/38.f;
     const float ax=wide?fit.center_x+128*fit.scale:area.x+area.width*.5f;
-    const float ay=wide?fit.center_y-68*fit.scale:area.y+area.height*.5f;
+    float ay=wide?fit.center_y-68*fit.scale:area.y+area.height*.5f;
+    if(wide){
+        if(f.icon==Icon::Bolt)ay+=14*scale;
+        if(f.icon==Icon::Broken||f.icon==Icon::Star)ay+=6*scale;
+        if(f.icon==Icon::Dizzy)ay+=7*scale;
+    }
     const uint16_t gold=pixel(0xffcf72),pink=pixel(0xff8fae),lime=pixel(0x9bf3cd);
     const uint16_t gray=pixel(0x93b1b8),ice=pixel(f.iconColor);
     auto add=[&](float x,float y,float X,float Y,float width,uint16_t color,float opacity=1) {
@@ -98,7 +103,7 @@ void Effects::build(const FaceFrame& f, DisplayLayout layout, uint16_t backgroun
             if (f.icon==Icon::Blush) {
                 for(int j=-1;j<=1;++j) {
                     const float x=e.cx+(s*16+j*10)*e.unit;
-                    add(x-2*e.unit,e.cy+39*e.unit,x+2*e.unit,e.cy+30*e.unit,4*e.unit,pink);
+                    add(x-2*e.unit,e.cy+53*e.unit,x+2*e.unit,e.cy+44*e.unit,4*e.unit,pink);
                 }
             } else for(int j=0;j<2;++j)
                 add(e.cx+s*53*e.unit,e.cy+j*11*e.unit,e.cx+s*61*e.unit,
@@ -142,12 +147,12 @@ void Effects::build(const FaceFrame& f, DisplayLayout layout, uint16_t backgroun
     }
     case Icon::Star: star(-4,wide?9:2,10+5*bounce);star(wide?-22:-13,-7,4+2*pulse);break;
     case Icon::Dizzy:
-        star(wide?-249+4*pulse:-9,2+5*std::sin(6*t),10);
-        star(wide?-7-4*pulse:9,2-5*std::sin(6*t),9);break;
+        star(wide?-249+2*pulse:-9,2+2*std::sin(4*t),10);
+        star(wide?-7-2*pulse:9,2-2*std::sin(4*t),9);break;
     case Icon::Heart: {
         // Leave room for the whole float cycle inside the upper-right slot.
         const float heartScale=std::min({scale,(area.width-3)/36.f,(area.height-3)/35.f});
-        const float y=ay+((wide?7.f:2.f)-2*pulse)*heartScale;
+        const float y=ay+(wide?7.f:2.f)*heartScale;
         fillColor=pink;
         auto pt=[&](float dx,float dy) {
             return Point{ax+dx*heartScale,y+dy*heartScale};
@@ -214,7 +219,7 @@ void Effects::build(const FaceFrame& f, DisplayLayout layout, uint16_t backgroun
             fill.line({ax+p.x*scale,ay+p.y*scale});
         break;
     case Icon::Note: {
-        float y=2+4*std::sin(t*6);
+        float y=2+2*std::sin(t*5.61f);
         dot(-8,y+6,6,pink);line(-3,y+6,-3,y-16,4,pink);line(-3,y-16,9,y-12,5,pink);break;
     }
     case Icon::Check: tick(nx,ny-2.34f*bounce,.78f);break;
@@ -227,7 +232,7 @@ void Effects::build(const FaceFrame& f, DisplayLayout layout, uint16_t backgroun
         tick(nx-1,ny,.546f);break;
     case Icon::Alarm: {
         // Ring in short bursts. Keep the dial legible between swings.
-        const float phase=(f.phaseMs%1160)*.001f;
+        const float phase=std::min(t,.70f);
         const float angle=.22f*std::sin(phase*36)*(1-ramp(phase,.24f,.64f));
         const float c=std::cos(angle),s=std::sin(angle);
         auto arm=[&](float x,float y,float X,float Y,float width) {

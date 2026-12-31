@@ -9,6 +9,6 @@
   "source": "Motion controller",
   "example": "A head shake is in progress",
   "trigger": "The controller confirms a side-to-side shake.",
-  "visual": "The eyes sweep left and right in short arcs.",
+  "visual": "The eyes glance to each side once and return to center.",
   "limit": "Stop on completion or cancellation."
 }

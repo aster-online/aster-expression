@@ -155,6 +155,11 @@
     "blink": {
       "type": "boolean"
     },
+    "step_ms": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000
+    },
     "breathing": {
       "type": "boolean"
     }

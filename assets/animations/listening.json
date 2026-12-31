@@ -3,7 +3,7 @@
   "id": "listening",
   "repeat": true,
   "decoration": "none",
-  "breathing": true,
+  "breathing": false,
   "blink": true,
   "pose": {
     "spacing": 0.96923,

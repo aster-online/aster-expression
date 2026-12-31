@@ -3,7 +3,7 @@
   "id": "interrupt",
   "repeat": false,
   "decoration": "none",
-  "breathing": true,
+  "breathing": false,
   "blink": false,
   "pose": {
     "both": {

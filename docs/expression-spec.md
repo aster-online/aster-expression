@@ -15,7 +15,7 @@ The [scene schema](../schema/expression.schema.json) includes human-readable tri
 
 ## Tracks
 
-Each [v2 track](../schema/animation.schema.json) defines an ID, repeat policy, optional color, decoration, default pose and 2–64 keyframes. Times increase strictly from zero to at most 60 seconds. Interpolate using the destination frame's linear or default smoothstep easing. Loop endpoints must match. A one-shot holds its final pose until the event expires.
+Each [v2 track](../schema/animation.schema.json) defines an ID, repeat policy, optional color, decoration, default pose and 2–64 keyframes. Times increase strictly from zero to at most 60 seconds. Interpolate using the destination frame's linear or default smoothstep easing. Loop endpoints must match. A one-shot holds its final pose until the event expires. Optional `step_ms` (1–1000 ms) samples the pose at the last whole step. Blink, breathing, icon timing and expiry keep their own clocks. Omit the field for continuous interpolation.
 
 Resolve each eye independently from skin defaults, pose for both eyes, pose per eye, frame for both and finally frame per eye. Omitted properties resolve afresh on each keyframe. Width, height, corner radius, eyelids, curvature, opacity, tint and axis scale shape the contour. Gaze and spacing position the pair. Shift and rise use design pixels. Close, cut, breathing and blinking animate the lids and pose.
 

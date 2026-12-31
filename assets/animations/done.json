@@ -3,13 +3,15 @@
   "id": "done",
   "repeat": false,
   "decoration": "check",
-  "breathing": true,
+  "breathing": false,
   "blink": true,
+  "step_ms": 66,
   "pose": {
     "both": {
-      "height": 0.61458,
-      "radius": 0.98305,
-      "curvature": 0.92
+      "width": 1.0171,
+      "height": 0.76,
+      "radius": 0.99989,
+      "curvature": 0.62
     }
   },
   "keyframes": [
@@ -21,59 +23,96 @@
       }
     },
     {
-      "at_ms": 96,
+      "at_ms": 66,
       "easing": "linear",
       "both": {
-        "rise": -4.27522
+        "rise": -3.95622
       }
     },
     {
-      "at_ms": 256,
+      "at_ms": 132,
       "easing": "linear",
       "both": {
-        "rise": -8.28747
+        "rise": -5.17798,
+        "close": 4e-05
       }
     },
     {
-      "at_ms": 320,
+      "at_ms": 198,
       "easing": "linear",
       "both": {
-        "rise": -9
+        "rise": -6.83303,
+        "close": 0.00352
       }
     },
     {
-      "at_ms": 384,
+      "at_ms": 264,
       "easing": "linear",
       "both": {
-        "rise": -8.28747
+        "rise": -8.37654,
+        "close": 0.08425
       }
     },
     {
-      "at_ms": 500,
+      "at_ms": 330,
       "easing": "linear",
       "both": {
-        "rise": -5.20728
+        "rise": -8.88867,
+        "close": 0.51738
       }
     },
     {
-      "at_ms": 560,
+      "at_ms": 396,
       "easing": "linear",
       "both": {
-        "rise": -4.01408
+        "rise": -7.96883,
+        "close": 0.81446
       }
     },
     {
-      "at_ms": 624,
+      "at_ms": 462,
       "easing": "linear",
       "both": {
-        "rise": -3.34625
+        "rise": -6.21631,
+        "close": 0.32866
       }
     },
     {
-      "at_ms": 712,
+      "at_ms": 528,
       "easing": "linear",
       "both": {
-        "rise": -3.05229
+        "rise": -4.65045,
+        "close": 0.034
+      }
+    },
+    {
+      "at_ms": 594,
+      "easing": "linear",
+      "both": {
+        "rise": -3.6593,
+        "close": 0.0009
+      }
+    },
+    {
+      "at_ms": 660,
+      "easing": "linear",
+      "both": {
+        "rise": -3.22599,
+        "close": 1e-05
+      }
+    },
+    {
+      "at_ms": 726,
+      "easing": "linear",
+      "both": {
+        "rise": -3.05212
+      }
+    },
+    {
+      "at_ms": 792,
+      "easing": "linear",
+      "both": {
+        "rise": -3.05131
       }
     },
     {

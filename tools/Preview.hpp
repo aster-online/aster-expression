@@ -49,8 +49,14 @@ inline int render(const Panel* panel, const Skin* skin, const Track* track,
             ? track_listening : track_idle;
         engine.submit({start,1,1,0},0);
         if (track->role == Role::Speaking) {
-            const float t=now*.001f;
-            inputs.voice=.65f*std::sin(17*t)+.35f*std::sin(27*t);
+            // The demo pauses between phrases. Device playback supplies its own energy.
+            const float t = float(now % 2740);
+            const auto word = [t](float at, float width) {
+                const float x = (t-at)/width;
+                return std::exp(-x*x);
+            };
+            inputs.voice = .54f*word(292,112) + .32f*word(576,90) + .63f*word(968,137)
+                         + .42f*word(1688,108) + .56f*word(2014,138);
         }
         if (!engine.submit({*track,1,2,0,1,60000},0)) return 3;
     }

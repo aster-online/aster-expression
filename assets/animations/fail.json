@@ -3,8 +3,9 @@
   "id": "fail",
   "repeat": false,
   "decoration": "cross",
-  "breathing": true,
+  "breathing": false,
   "blink": true,
+  "step_ms": 66,
   "pose": {
     "both": {
       "height": 0.71875,

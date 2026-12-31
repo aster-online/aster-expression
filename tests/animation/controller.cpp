@@ -63,16 +63,46 @@ int main() {
     assert(e.cancel(4,4,10000010000ULL));
     assert(!e.cancel(4,4,10000010001ULL));
     assert(id(10000010001ULL) == "listening");
-    assert(sample(track_connecting,800,skin_classic).left.rise > 1.8f);
-    assert(sample(track_connecting,3780,skin_classic).left.close > .95f);
+    // The indicator moves while the connecting eyes stay in place.
+    assert(sample(track_connecting,800,skin_classic).left.rise == 0);
+    Track breathing = track_connecting;
+    breathing.breathing = true;
+    assert(sample(breathing,800,skin_classic).left.rise > 1.8f);
+    assert(sample(track_connecting,3780,skin_classic).left.close == .79f);
     for (auto ms : {3780,8380}) {
-        assert(sample(track_muted,ms,skin_classic).left.close > .95f);
+        assert(sample(track_muted,ms,skin_classic).left.close == .79f);
         assert(sample(track_muted,ms+250,skin_classic).right.close < .001f);
     }
+    // A tap settles before the heart appears. Hold the pose through the timeout.
+    ExpressionEngine tap(skin_classic, display_k151, track_idle, track_listening);
+    assert(tap.submit({track_idle,1,1,0},0));
+    assert(tap.submit({track_cuddle,1,2,100},100));
+    assert(tap.frame(100).left.curvature == 0);
+    assert(tap.frame(140).left.curvature == .81f);
+    const auto settled = tap.frame(158);
+    assert(settled.left.curvature == 1 && settled.icon == Icon::None);
+    assert(tap.frame(225).icon == Icon::Heart);
+    assert(tap.frame(2040).left.cy == settled.left.cy);
+    assert(tap.frame(2100).icon == Icon::None);
+    assert(tap.frame(2204).left.curvature == 0);
+    for (auto track : {&track_tickle,&track_happy,&track_touch_shy,&track_done}) {
+        const auto a = sample(*track,396,skin_classic);
+        const auto b = sample(*track,461,skin_classic);
+        assert(a.left.close == b.left.close && a.left.rise == b.left.rise);
+        assert(a.left.close > sample(*track,660,skin_classic).left.close);
+        assert(sample(*track,1100,skin_classic).left.close == 0);
+    }
+    for (auto track : {&track_nod,&track_shake,&track_survey}) {
+        assert(!track->repeat);
+        const auto first = sample(*track,0,skin_classic);
+        const auto held = sample(*track,2650,skin_classic);
+        assert(first.shift == held.shift && first.left.rise == held.left.rise);
+    }
+    assert(track_dance.repeat);
     assert(track_muted.icon == Icon::Mic);
     assert(track_alarm.role == Role::Notification && track_alarm.icon == Icon::Alarm);
     assert(track_meeting.icon == Icon::Clock);
     assert(sample(track_interrupt,9999,skin_classic).left.close < .001f);
-    assert(sample(track_proud,390,skin_classic).left.close > .83f);
-    assert(sample(track_proud,390,skin_classic).right.close == 0);
+    assert(sample(track_proud,396,skin_classic).left.close > .83f);
+    assert(sample(track_proud,396,skin_classic).right.close == 0);
 }

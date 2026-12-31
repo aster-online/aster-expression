@@ -3,8 +3,9 @@
   "id": "alarm",
   "repeat": false,
   "decoration": "alarm",
-  "breathing": true,
+  "breathing": false,
   "blink": true,
+  "step_ms": 66,
   "pose": {
     "both": {
       "radius": 0.9
@@ -13,65 +14,130 @@
   "keyframes": [
     {
       "at_ms": 0,
+      "easing": "linear",
       "both": {
-        "height": 0.61,
-        "rise": 0
+        "height": 0.80505,
+        "rise": -0.16815
       }
     },
     {
-      "at_ms": 160,
+      "at_ms": 66,
+      "easing": "linear",
       "both": {
-        "height": 1.17,
-        "rise": -6
+        "height": 0.84122,
+        "rise": -0.5362
       }
     },
     {
-      "at_ms": 310,
+      "at_ms": 132,
+      "easing": "linear",
       "both": {
-        "height": 0.98,
-        "rise": 0
+        "height": 0.91979,
+        "rise": -1.31441
       }
     },
     {
-      "at_ms": 440,
+      "at_ms": 198,
+      "easing": "linear",
       "both": {
-        "height": 1.1,
-        "rise": -3
+        "height": 1.00403,
+        "rise": -2.47689
       }
     },
     {
-      "at_ms": 620,
+      "at_ms": 264,
+      "easing": "linear",
       "both": {
-        "height": 1,
-        "rise": 0
+        "height": 1.0645,
+        "rise": -3.58806
       }
     },
     {
-      "at_ms": 1160,
+      "at_ms": 330,
+      "easing": "linear",
       "both": {
-        "height": 1,
-        "rise": 0
+        "height": 1.08676,
+        "rise": -3.99566
       }
     },
     {
-      "at_ms": 1310,
+      "at_ms": 396,
+      "easing": "linear",
       "both": {
-        "height": 1.14,
-        "rise": -4
+        "height": 1.07208,
+        "rise": -3.42052
       }
     },
     {
-      "at_ms": 1480,
+      "at_ms": 462,
+      "easing": "linear",
       "both": {
-        "height": 1,
-        "rise": 0
+        "height": 1.03746,
+        "rise": -2.25098
+      }
+    },
+    {
+      "at_ms": 528,
+      "easing": "linear",
+      "both": {
+        "height": 1.00416,
+        "rise": -1.13874
+      }
+    },
+    {
+      "at_ms": 594,
+      "easing": "linear",
+      "both": {
+        "height": 0.98328,
+        "rise": -0.44285
+      }
+    },
+    {
+      "at_ms": 660,
+      "easing": "linear",
+      "both": {
+        "height": 0.97397,
+        "rise": -0.13239
+      }
+    },
+    {
+      "at_ms": 726,
+      "easing": "linear",
+      "both": {
+        "height": 0.97091,
+        "rise": -0.03043
+      }
+    },
+    {
+      "at_ms": 792,
+      "easing": "linear",
+      "both": {
+        "height": 0.97016,
+        "rise": -0.00537
+      }
+    },
+    {
+      "at_ms": 858,
+      "easing": "linear",
+      "both": {
+        "height": 0.97002,
+        "rise": -0.00073
+      }
+    },
+    {
+      "at_ms": 924,
+      "easing": "linear",
+      "both": {
+        "height": 0.97,
+        "rise": -8e-05
       }
     },
     {
       "at_ms": 5000,
+      "easing": "linear",
       "both": {
-        "height": 1,
-        "rise": 0
+        "height": 0.97,
+        "rise": -8e-05
       }
     }
   ]

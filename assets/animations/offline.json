@@ -3,7 +3,7 @@
   "id": "offline",
   "repeat": false,
   "decoration": "cloud",
-  "breathing": true,
+  "breathing": false,
   "blink": true,
   "pose": {
     "both": {

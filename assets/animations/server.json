@@ -3,8 +3,9 @@
   "id": "server",
   "repeat": false,
   "decoration": "server",
-  "breathing": true,
+  "breathing": false,
   "blink": true,
+  "step_ms": 66,
   "pose": {
     "both": {
       "rise": -3

@@ -34,7 +34,29 @@ struct PanelBuffer {
     }
 };
 
+static void checkSmile(EyeBackend backend) {
+    PanelBuffer panel{};
+    Renderer renderer(display_k151,caps_k151,backend);
+    const auto frame = layoutFace(sample(track_cuddle,620,skin_classic),
+                                  skin_classic,display_k151.face,{});
+    assert(renderer.draw(frame,panel.surface(),0)==Result::Presented);
+    for (const auto& eye : {frame.left,frame.right}) {
+        int center=0, bottom=0, tip=0;
+        for (int y=eye.bounds.y;y<eye.bounds.y+eye.bounds.height;++y) {
+            for (int x=eye.bounds.x;x<eye.bounds.x+eye.bounds.width;++x) {
+                if (((panel.pixels[320*y+x]>>5)&63)<32) continue;
+                tip=y;
+                if (x==int(eye.cx)) { ++center; bottom=y; }
+            }
+        }
+        assert(center>=55 && center<=58);
+        assert(tip-bottom>=18 && tip-bottom<=22);
+    }
+}
+
 int main() {
+    checkSmile(EyeBackend::Vector);
+    checkSmile(EyeBackend::Sdf);
     auto limited = caps_k151;
     limited.maxBufferBytes = 306;
     Renderer r(display_k151,limited);

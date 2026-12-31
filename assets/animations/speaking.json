@@ -3,7 +3,7 @@
   "id": "speaking",
   "repeat": false,
   "decoration": "none",
-  "breathing": true,
+  "breathing": false,
   "blink": true,
   "pose": {
     "both": {

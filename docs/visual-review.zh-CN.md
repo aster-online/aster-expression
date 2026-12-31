@@ -2,6 +2,10 @@
 
 # K151 视觉回归
 
+第四版使用[试稿图集](../tests/reference/take4/frames.png)和[时间索引](../tests/reference/take4/frames.json)。运行 `python tools/compare_reference.py` 可离线对比 43 个表情的 309 帧，加 `--quick` 可检查 20 个关键姿态。每帧的前景交并比至少为 99%。
+
+## 旧版移植记录
+
 ![同一场景的三版轮廓](visual-comparison.png)
 
 三列分别为原始 HTML 第二版、首次 C++ 移植和修订版。各行采样时刻依次为开心 260 ms、害羞 390 ms、委屈 620 ms、思考 390 ms、连接 260 ms、得意 390 ms、好奇 620 ms、惊讶 180 ms。图片按原始像素截取 y ∈ [32,198)，不含宿主 UI。
@@ -17,9 +21,9 @@
 按[构建说明](../README.zh-CN.md)生成 build/native/aster-preview。快速模式使用仓库中的 20 张原稿参考帧，无需浏览器。完整模式需要本地可解析的 playwright-core 和 Chromium 浏览器，CHROME_BIN 指向其可执行文件。
 
 ```sh
-python tools/compare_reference.py --quick
+python tools/compare_reference.py --canvas-v2 --quick
 node tools/capture_reference.cjs
-python tools/compare_reference.py
+python tools/compare_reference.py --canvas-v2
 ```
 
 完整模式将逐帧分数写入 build/reference/scores.json。此次采用的回归下限为 301 帧平均 96.5%，单帧 70%。快速模式对闭眼帧要求至少 70%，其余 19 帧至少 93%。这些阈值用于发现明显倒退，细小装饰仍需目视复核。额外指定 --before 和旧版程序路径可输出三列图。首次移植只在本地保留了临时二进制，三列图作为本次评审记录。

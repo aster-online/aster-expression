@@ -9,6 +9,6 @@
   "source": "Motion controller",
   "example": "A nod is in progress",
   "trigger": "The movement controller confirms a nod.",
-  "visual": "Both eyes compress, dip and return.",
+  "visual": "Both eyes dip once, compress and settle.",
   "limit": "The preview does not move hardware."
 }
